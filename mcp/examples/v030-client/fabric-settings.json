@@ -1,0 +1,12 @@
+{
+  "loader": "fabric",
+  "worldSession": "bb42a5cb-122f-43d6-8cdd-042f19958d54",
+  "serverInstance": "a314f76d-ebc6-44fa-bb3b-7436bd354e59",
+  "clientInstance": "0212f0b3-4bee-4ad6-993e-b5ec04691e8a",
+  "adaptiveOffSaved": true,
+  "adaptiveRestored": true,
+  "customPropertyPreserved": true,
+  "guiWidth": 854,
+  "guiHeight": 480,
+  "guiScale": 2
+}

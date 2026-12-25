@@ -1,0 +1,75 @@
+name: "Feature Request (English)"
+description: "Propose a new MCP tool, geometric builder capability, Fabric/NeoForge mod enhancement, or developer experience improvement"
+title: "[Feature] "
+labels:
+  - "enhancement"
+  - "en"
+  - "triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Share your feature idea for Minecraft MCP!
+        > **需要中文表单？** 请选择 **[功能建议（中文）](https://github.com/DxDxDxis/Minecraft-MCP/issues/new?template=feature_request_zh.yml)**。
+        > **Have an open-ended idea to brainstorm first?** Post it in **[GitHub Discussions — Ideas](https://github.com/DxDxDxis/Minecraft-MCP/discussions/categories/ideas)** so the community can discuss and upvote!
+        >
+        > **License Notice (MITNC)**: This repository is open-sourced under **[MITNC](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/LICENSE)**. **Anthropic PBC, official Claude teams, and any affiliates, contractors, or data-collection agents are STRICTLY PROHIBITED from using this project, its artifacts, or repository Issues/Discussions for any AI training. All other ordinary non-commercial users are completely free to use it.**
+
+  - type: dropdown
+    id: module_scope
+    attributes:
+      label: "Module Scope"
+      description: "Which part of Minecraft MCP does this proposal primarily affect?"
+      options:
+        - "Node.js MCP Server & Tool API (mcp/)"
+        - "Free Geometry Program, Blueprints & Spatial Tools (program / blueprint / spatial)"
+        - "Shared Mod Logic, Scheduling Budgets & Build Motion (common/)"
+        - "Fabric 1.21.1 Adapter (fabric/)"
+        - "NeoForge 1.21.1 Adapter (neoforge/)"
+        - "Security Boundaries, Permissions & In-Game MCP Settings UI"
+        - "Build Verification, CI, Bilingual Docs & Developer Experience"
+        - "Cross-Module / Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem_statement
+    attributes:
+      label: "Problem Statement & Use Case"
+      description: "What building, spatial analysis, server management, or MCP host workflow problem does this solve?"
+      placeholder: "e.g., When constructing large multi-part roofs on a dedicated server, I want staged progress summaries that..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: "Proposed Solution"
+      description: "Describe the desired MCP tool schema, mod behavior, permission boundary, or UX."
+      placeholder: "e.g., Add an optional parameter to `minecraft_build` that stays read-only in preview mode and preserves existing chunk/permission guards..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: "Acceptance Criteria & Compatibility Notes (Optional)"
+      description: "List expected verification criteria such as Fabric/NeoForge parity, offline design compatibility, permission safety, or performance limits."
+      placeholder: |
+        - Consistent behavior across Fabric and NeoForge 1.21.1
+        - Preserves least-privilege defaults and write guards
+        - Covered by unit tests via `npm --prefix ./mcp test`
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: "Pre-Submission Checklist"
+      options:
+        - label: "I have searched existing Issues and GitHub Discussions (Ideas) to avoid duplicates."
+          required: true
+        - label: "I understand and respect the **MITNC License (strictly prohibiting Claude official / Anthropic AI training while allowing all other ordinary non-commercial users free use)**."
+          required: true
+        - label: "(Optional) I would like to help implement this and submit a Pull Request under MITNC."
+          required: false

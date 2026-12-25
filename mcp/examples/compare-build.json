@@ -1,0 +1,820 @@
+{
+  "startedAt": "2026-12-24T12:24:26.425Z",
+  "runtime": {
+    "node": "v24.24.0",
+    "platform": "win32",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2666 v3 @ 2.90GHz"
+  },
+  "environment": {
+    "minecraft": "1.21.1",
+    "world": "new superflat per version, same seed and full-volume initialization checks",
+    "seed": 84349,
+    "players": 0,
+    "viewDistance": 4,
+    "simulationDistance": 3,
+    "jvm": [
+      "-Xms256m",
+      "-Xmx1350m",
+      "-XX:ActiveProcessorCount=4"
+    ]
+  },
+  "method": {
+    "scope": "Direct loopback HTTP to real loaded mods, no MCP discovery, model, UI, synthetic probes or rendering.",
+    "comparison": "Client monotonic elapsed until changed == 5000 is acknowledged, plus separate task completion and full-volume verification timings.",
+    "old": "Serial non-overlapping cuboids and single placements. First acknowledgement covers the first 500-cell slab.",
+    "current": "One 5000-position task, polled every 15 ms after each response. Internal server task timings reported separately.",
+    "independentCheck": "Both versions use the same legacy scan endpoint for five non-overlapping 2500-cell slices. Compare every block ID, coordinates and exact state strings across versions.",
+    "measuredRounds": 3,
+    "warmups": 1,
+    "alternatingOrder": true
+  },
+  "fixture": {
+    "from": {
+      "x": -12,
+      "y": 45,
+      "z": -10
+    },
+    "to": {
+      "x": 12,
+      "y": 69,
+      "z": 9
+    },
+    "volume": 12500,
+    "targets": 5000,
+    "materials": {
+      "minecraft:stone_bricks": 1000,
+      "minecraft:bricks": 656,
+      "minecraft:glass": 688,
+      "minecraft:dark_oak_planks": 344,
+      "minecraft:birch_planks": 688,
+      "minecraft:stripped_oak_log": 80,
+      "minecraft:sea_lantern": 44,
+      "minecraft:spruce_planks": 1500
+    },
+    "legacyFills": 101,
+    "legacySingles": 44,
+    "newBatch": 1,
+    "geometry": "Four levels, five slabs, glazed perimeter, door openings, two partitions, four posts and eleven lamps per level."
+  },
+  "loaders": [
+    {
+      "loader": "fabric",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "loaderVersion": "0.16.9",
+          "jar": "minecraft-mcp-fabric-1.21.1-0.1.0.jar",
+          "artifactBytes": 39962,
+          "artifactSha256": "d04b8b13b6214e37e325b5fd3ed79157b6b6834667532bf80de8c7b923ae4029",
+          "protocol": "1",
+          "runs": [
+            {
+              "round": 0,
+              "warmup": true,
+              "initial": {
+                "known": 12500,
+                "air": 12500,
+                "nonAir": 0,
+                "mismatches": 0,
+                "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+                "requests": 5,
+                "ms": 152.647
+              },
+              "final": {
+                "known": 12500,
+                "air": 7500,
+                "nonAir": 5000,
+                "mismatches": 0,
+                "stateDigest": "5a7413a9f5a0efc469213946e395a8d5ea55afabdb5c6e1061498fa213be6b1e",
+                "requests": 5,
+                "ms": 94.998
+              },
+              "changed": 5000,
+              "firstAckMs": 27.643,
+              "allWritesAckMs": 350.47,
+              "completionMs": 350.472,
+              "throughIndependentCheckMs": 445.492,
+              "serverTiming": null,
+              "writeRequests": 145,
+              "statusPolls": 0,
+              "timedRequests": 145,
+              "timedBodyBytes": 16338,
+              "includingFinalRead": 150
+            },
+            {
+              "round": 1,
+              "warmup": false,
+              "initial": {
+                "known": 12500,
+                "air": 12500,
+                "nonAir": 0,
+                "mismatches": 0,
+                "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+                "requests": 5,
+                "ms": 69.857
+              },
+              "final": {
+                "known": 12500,
+                "air": 7500,
+                "nonAir": 5000,
+                "mismatches": 0,
+                "stateDigest": "5a7413a9f5a0efc469213946e395a8d5ea55afabdb5c6e1061498fa213be6b1e",
+                "requests": 5,
+                "ms": 67.582
+              },
+              "changed": 5000,
+              "firstAckMs": 5.881,
+              "allWritesAckMs": 215.304,
+              "completionMs": 215.305,
+              "throughIndependentCheckMs": 282.894,
+              "serverTiming": null,
+              "writeRequests": 145,
+              "statusPolls": 0,
+              "timedRequests": 145,
+              "timedBodyBytes": 16338,
+              "includingFinalRead": 150
+            },
+            {
+              "round": 2,
+              "warmup": false,
+              "initial": {
+                "known": 12500,
+                "air": 12500,
+                "nonAir": 0,
+                "mismatches": 0,
+                "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+                "requests": 5,
+                "ms": 53.727
+              },
+              "final": {
+                "known": 12500,
+                "air": 7500,
+                "nonAir": 5000,
+                "mismatches": 0,
+                "stateDigest": "5a7413a9f5a0efc469213946e395a8d5ea55afabdb5c6e1061498fa213be6b1e",
+                "requests": 5,
+                "ms": 55.401
+              },
+              "changed": 5000,
+              "firstAckMs": 3.283,
+              "allWritesAckMs": 174.805,
+              "completionMs": 174.806,
+              "throughIndependentCheckMs": 230.213,
+              "serverTiming": null,
+              "writeRequests": 145,
+              "statusPolls": 0,
+              "timedRequests": 145,
+              "timedBodyBytes": 16338,
+              "includingFinalRead": 150
+            },
+            {
+              "round": 3,
+              "warmup": false,
+              "initial": {
+                "known": 12500,
+                "air": 12500,
+                "nonAir": 0,
+                "mismatches": 0,
+                "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+                "requests": 5,
+                "ms": 50
+              },
+              "final": {
+                "known": 12500,
+                "air": 7500,
+                "nonAir": 5000,
+                "mismatches": 0,
+                "stateDigest": "5a7413a9f5a0efc469213946e395a8d5ea55afabdb5c6e1061498fa213be6b1e",
+                "requests": 5,
+                "ms": 55.638
+              },
+              "changed": 5000,
+              "firstAckMs": 2.253,
+              "allWritesAckMs": 156.488,
+              "completionMs": 156.488,
+              "throughIndependentCheckMs": 212.132,
+              "serverTiming": null,
+              "writeRequests": 145,
+              "statusPolls": 0,
+              "timedRequests": 145,
+              "timedBodyBytes": 16338,
+              "includingFinalRead": 150
+            }
+          ],
+          "cleanup": {
+            "known": 12500,
+            "air": 12500,
+            "nonAir": 0,
+            "mismatches": 0,
+            "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+            "requests": 5,
+            "ms": 49.853
+          },
+          "median": {
+            "firstAckMs": 3.283,
+            "allWritesAckMs": 174.805,
+            "completionMs": 174.806,
+            "throughIndependentCheckMs": 230.213,
+            "writeRequests": 145,
+            "statusPolls": 0,
+            "timedRequests": 145,
+            "timedBodyBytes": 16338
+          },
+          "exitCode": 0
+        },
+        {
+          "version": "0.2.0",
+          "loaderVersion": "0.16.9",
+          "jar": "minecraft-mcp-fabric-1.21.1-0.2.0.jar",
+          "artifactBytes": 159855,
+          "artifactSha256": "c83fbde67f73077dec40dab529da1585498f17965ec9c9adc3c60d62587956f7",
+          "protocol": "2",
+          "limits": {
+            "tickBudgetMs": 7,
+            "incremental": false,
+            "adaptive": true,
+            "scanDetails": false,
+            "synchronousFillBlocks": 4096,
+            "scanStep": 1,
+            "maxScanBlocks": 10000,
+            "fillBlocksPerTick": 2048,
+            "maxFillBlocks": 100000,
+            "requestBytes": 1000000
+          },
+          "runs": [
+            {
+              "round": 0,
+              "warmup": true,
+              "initial": {
+                "known": 12500,
+                "air": 12500,
+                "nonAir": 0,
+                "mismatches": 0,
+                "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+                "requests": 5,
+                "ms": 156.449
+              },
+              "final": {
+                "known": 12500,
+                "air": 7500,
+                "nonAir": 5000,
+                "mismatches": 0,
+                "stateDigest": "5a7413a9f5a0efc469213946e395a8d5ea55afabdb5c6e1061498fa213be6b1e",
+                "requests": 5,
+                "ms": 85.783
+              },
+              "changed": 5000,
+              "firstAckMs": 281.55,
+              "allWritesAckMs": 1525.141,
+              "completionMs": 1711.965,
+              "throughIndependentCheckMs": 1797.757,
+              "serverTiming": {
+                "firstWriteMs": 201.969,
+                "writeFinishedMs": 1445.822,
+                "verificationFinishedMs": 1643.764,
+                "verifiedPositions": 5000,
+                "animation": "not_applicable"
+              },
+              "writeRequests": 1,
+              "statusPolls": 53,
+              "timedRequests": 54,
+              "timedBodyBytes": 261692,
+              "includingFinalRead": 59
+            },
+            {
+              "round": 1,
+              "warmup": false,
+              "initial": {
+                "known": 12500,
+                "air": 12500,
+                "nonAir": 0,
+                "mismatches": 0,
+                "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+                "requests": 5,
+                "ms": 90.177
+              },
+              "final": {
+                "known": 12500,
+                "air": 7500,
+                "nonAir": 5000,
+                "mismatches": 0,
+                "stateDigest": "5a7413a9f5a0efc469213946e395a8d5ea55afabdb5c6e1061498fa213be6b1e",
+                "requests": 5,
+                "ms": 59.585
+              },
+              "changed": 5000,
+              "firstAckMs": 159.557,
+              "allWritesAckMs": 596.364,
+              "completionMs": 803.132,
+              "throughIndependentCheckMs": 862.724,
+              "serverTiming": {
+                "firstWriteMs": 107.909,
+                "writeFinishedMs": 557.962,
+                "verificationFinishedMs": 755.786,
+                "verifiedPositions": 5000,
+                "animation": "not_applicable"
+              },
+              "writeRequests": 1,
+              "statusPolls": 22,
+              "timedRequests": 23,
+              "timedBodyBytes": 256391,
+              "includingFinalRead": 28
+            },
+            {
+              "round": 2,
+              "warmup": false,
+              "initial": {
+                "known": 12500,
+                "air": 12500,
+                "nonAir": 0,
+                "mismatches": 0,
+                "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+                "requests": 5,
+                "ms": 60.727
+              },
+              "final": {
+                "known": 12500,
+                "air": 7500,
+                "nonAir": 5000,
+                "mismatches": 0,
+                "stateDigest": "5a7413a9f5a0efc469213946e395a8d5ea55afabdb5c6e1061498fa213be6b1e",
+                "requests": 5,
+                "ms": 59.991
+              },
+              "changed": 5000,
+              "firstAckMs": 152.855,
+              "allWritesAckMs": 360.129,
+              "completionMs": 547.415,
+              "throughIndependentCheckMs": 607.412,
+              "serverTiming": {
+                "firstWriteMs": 116.758,
+                "writeFinishedMs": 318.723,
+                "verificationFinishedMs": 516.931,
+                "verifiedPositions": 5000,
+                "animation": "not_applicable"
+              },
+              "writeRequests": 1,
+              "statusPolls": 18,
+              "timedRequests": 19,
+              "timedBodyBytes": 255707,
+              "includingFinalRead": 24
+            },
+            {
+              "round": 3,
+              "warmup": false,
+              "initial": {
+                "known": 12500,
+                "air": 12500,
+                "nonAir": 0,
+                "mismatches": 0,
+                "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+                "requests": 5,
+                "ms": 57.767
+              },
+              "final": {
+                "known": 12500,
+                "air": 7500,
+                "nonAir": 5000,
+                "mismatches": 0,
+                "stateDigest": "5a7413a9f5a0efc469213946e395a8d5ea55afabdb5c6e1061498fa213be6b1e",
+                "requests": 5,
+                "ms": 71.113
+              },
+              "changed": 5000,
+              "firstAckMs": 175.617,
+              "allWritesAckMs": 329.756,
+              "completionMs": 546.501,
+              "throughIndependentCheckMs": 617.62,
+              "serverTiming": {
+                "firstWriteMs": 148.877,
+                "writeFinishedMs": 300.657,
+                "verificationFinishedMs": 499.446,
+                "verifiedPositions": 5000,
+                "animation": "not_applicable"
+              },
+              "writeRequests": 1,
+              "statusPolls": 17,
+              "timedRequests": 18,
+              "timedBodyBytes": 255536,
+              "includingFinalRead": 23
+            }
+          ],
+          "cleanup": {
+            "known": 12500,
+            "air": 12500,
+            "nonAir": 0,
+            "mismatches": 0,
+            "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+            "requests": 5,
+            "ms": 61.246
+          },
+          "median": {
+            "firstAckMs": 159.557,
+            "allWritesAckMs": 360.129,
+            "completionMs": 547.415,
+            "throughIndependentCheckMs": 617.62,
+            "writeRequests": 1,
+            "statusPolls": 18,
+            "timedRequests": 19,
+            "timedBodyBytes": 255707,
+            "serverTiming": {
+              "firstWriteMs": 116.758,
+              "writeFinishedMs": 318.723,
+              "verificationFinishedMs": 516.931
+            }
+          },
+          "exitCode": 0
+        }
+      ],
+      "sameInitialState": true,
+      "sameFinalState": true,
+      "newMinusOldMs": {
+        "firstAckMs": 156.274,
+        "allWritesAckMs": 185.324,
+        "completionMs": 372.609,
+        "throughIndependentCheckMs": 387.407
+      }
+    },
+    {
+      "loader": "neoforge",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "loaderVersion": "21.1.268",
+          "jar": "minecraft-mcp-neoforge-1.21.1-0.1.0.jar",
+          "artifactBytes": 37801,
+          "artifactSha256": "f86c92f270545af9ae8dd12896107a52d9fa067ce2dfb385c7e9b0cf3df414c9",
+          "protocol": "1",
+          "runs": [
+            {
+              "round": 0,
+              "warmup": true,
+              "initial": {
+                "known": 12500,
+                "air": 12500,
+                "nonAir": 0,
+                "mismatches": 0,
+                "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+                "requests": 5,
+                "ms": 135.825
+              },
+              "final": {
+                "known": 12500,
+                "air": 7500,
+                "nonAir": 5000,
+                "mismatches": 0,
+                "stateDigest": "5a7413a9f5a0efc469213946e395a8d5ea55afabdb5c6e1061498fa213be6b1e",
+                "requests": 5,
+                "ms": 94.057
+              },
+              "changed": 5000,
+              "firstAckMs": 30.682,
+              "allWritesAckMs": 309.593,
+              "completionMs": 309.594,
+              "throughIndependentCheckMs": 403.66,
+              "serverTiming": null,
+              "writeRequests": 145,
+              "statusPolls": 0,
+              "timedRequests": 145,
+              "timedBodyBytes": 16338,
+              "includingFinalRead": 150
+            },
+            {
+              "round": 1,
+              "warmup": false,
+              "initial": {
+                "known": 12500,
+                "air": 12500,
+                "nonAir": 0,
+                "mismatches": 0,
+                "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+                "requests": 5,
+                "ms": 75.352
+              },
+              "final": {
+                "known": 12500,
+                "air": 7500,
+                "nonAir": 5000,
+                "mismatches": 0,
+                "stateDigest": "5a7413a9f5a0efc469213946e395a8d5ea55afabdb5c6e1061498fa213be6b1e",
+                "requests": 5,
+                "ms": 57.06
+              },
+              "changed": 5000,
+              "firstAckMs": 4.735,
+              "allWritesAckMs": 182.718,
+              "completionMs": 182.718,
+              "throughIndependentCheckMs": 239.788,
+              "serverTiming": null,
+              "writeRequests": 145,
+              "statusPolls": 0,
+              "timedRequests": 145,
+              "timedBodyBytes": 16338,
+              "includingFinalRead": 150
+            },
+            {
+              "round": 2,
+              "warmup": false,
+              "initial": {
+                "known": 12500,
+                "air": 12500,
+                "nonAir": 0,
+                "mismatches": 0,
+                "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+                "requests": 5,
+                "ms": 93.07
+              },
+              "final": {
+                "known": 12500,
+                "air": 7500,
+                "nonAir": 5000,
+                "mismatches": 0,
+                "stateDigest": "5a7413a9f5a0efc469213946e395a8d5ea55afabdb5c6e1061498fa213be6b1e",
+                "requests": 5,
+                "ms": 57.964
+              },
+              "changed": 5000,
+              "firstAckMs": 2.836,
+              "allWritesAckMs": 184.859,
+              "completionMs": 184.86,
+              "throughIndependentCheckMs": 242.833,
+              "serverTiming": null,
+              "writeRequests": 145,
+              "statusPolls": 0,
+              "timedRequests": 145,
+              "timedBodyBytes": 16338,
+              "includingFinalRead": 150
+            },
+            {
+              "round": 3,
+              "warmup": false,
+              "initial": {
+                "known": 12500,
+                "air": 12500,
+                "nonAir": 0,
+                "mismatches": 0,
+                "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+                "requests": 5,
+                "ms": 53.151
+              },
+              "final": {
+                "known": 12500,
+                "air": 7500,
+                "nonAir": 5000,
+                "mismatches": 0,
+                "stateDigest": "5a7413a9f5a0efc469213946e395a8d5ea55afabdb5c6e1061498fa213be6b1e",
+                "requests": 5,
+                "ms": 54.365
+              },
+              "changed": 5000,
+              "firstAckMs": 2.906,
+              "allWritesAckMs": 149.152,
+              "completionMs": 149.153,
+              "throughIndependentCheckMs": 203.525,
+              "serverTiming": null,
+              "writeRequests": 145,
+              "statusPolls": 0,
+              "timedRequests": 145,
+              "timedBodyBytes": 16338,
+              "includingFinalRead": 150
+            }
+          ],
+          "cleanup": {
+            "known": 12500,
+            "air": 12500,
+            "nonAir": 0,
+            "mismatches": 0,
+            "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+            "requests": 5,
+            "ms": 61.664
+          },
+          "median": {
+            "firstAckMs": 2.906,
+            "allWritesAckMs": 182.718,
+            "completionMs": 182.718,
+            "throughIndependentCheckMs": 239.788,
+            "writeRequests": 145,
+            "statusPolls": 0,
+            "timedRequests": 145,
+            "timedBodyBytes": 16338
+          },
+          "exitCode": 0
+        },
+        {
+          "version": "0.2.0",
+          "loaderVersion": "21.1.268",
+          "jar": "minecraft-mcp-neoforge-1.21.1-0.2.0.jar",
+          "artifactBytes": 155870,
+          "artifactSha256": "6fb47f746d5a0a94d9dac27ce99acbc6b58347dfbf43ac14be720e818be250b6",
+          "protocol": "2",
+          "limits": {
+            "synchronousFillBlocks": 4096,
+            "scanDetails": false,
+            "adaptive": true,
+            "incremental": false,
+            "tickBudgetMs": 7,
+            "requestBytes": 1000000,
+            "maxFillBlocks": 100000,
+            "fillBlocksPerTick": 2048,
+            "maxScanBlocks": 10000,
+            "scanStep": 1
+          },
+          "runs": [
+            {
+              "round": 0,
+              "warmup": true,
+              "initial": {
+                "known": 12500,
+                "air": 12500,
+                "nonAir": 0,
+                "mismatches": 0,
+                "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+                "requests": 5,
+                "ms": 142.918
+              },
+              "final": {
+                "known": 12500,
+                "air": 7500,
+                "nonAir": 5000,
+                "mismatches": 0,
+                "stateDigest": "5a7413a9f5a0efc469213946e395a8d5ea55afabdb5c6e1061498fa213be6b1e",
+                "requests": 5,
+                "ms": 114.546
+              },
+              "changed": 5000,
+              "firstAckMs": 183.447,
+              "allWritesAckMs": 1431.44,
+              "completionMs": 1618.616,
+              "throughIndependentCheckMs": 1733.171,
+              "serverTiming": {
+                "firstWriteMs": 113.886,
+                "writeFinishedMs": 1359.226,
+                "verificationFinishedMs": 1553.092,
+                "verifiedPositions": 5000,
+                "animation": "not_applicable"
+              },
+              "writeRequests": 1,
+              "statusPolls": 50,
+              "timedRequests": 51,
+              "timedBodyBytes": 261179,
+              "includingFinalRead": 56
+            },
+            {
+              "round": 1,
+              "warmup": false,
+              "initial": {
+                "known": 12500,
+                "air": 12500,
+                "nonAir": 0,
+                "mismatches": 0,
+                "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+                "requests": 5,
+                "ms": 60.511
+              },
+              "final": {
+                "known": 12500,
+                "air": 7500,
+                "nonAir": 5000,
+                "mismatches": 0,
+                "stateDigest": "5a7413a9f5a0efc469213946e395a8d5ea55afabdb5c6e1061498fa213be6b1e",
+                "requests": 5,
+                "ms": 61.99
+              },
+              "changed": 5000,
+              "firstAckMs": 157.898,
+              "allWritesAckMs": 624.062,
+              "completionMs": 812.178,
+              "throughIndependentCheckMs": 874.176,
+              "serverTiming": {
+                "firstWriteMs": 116.914,
+                "writeFinishedMs": 570.232,
+                "verificationFinishedMs": 766.506,
+                "verifiedPositions": 5000,
+                "animation": "not_applicable"
+              },
+              "writeRequests": 1,
+              "statusPolls": 25,
+              "timedRequests": 26,
+              "timedBodyBytes": 256904,
+              "includingFinalRead": 31
+            },
+            {
+              "round": 2,
+              "warmup": false,
+              "initial": {
+                "known": 12500,
+                "air": 12500,
+                "nonAir": 0,
+                "mismatches": 0,
+                "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+                "requests": 5,
+                "ms": 63.335
+              },
+              "final": {
+                "known": 12500,
+                "air": 7500,
+                "nonAir": 5000,
+                "mismatches": 0,
+                "stateDigest": "5a7413a9f5a0efc469213946e395a8d5ea55afabdb5c6e1061498fa213be6b1e",
+                "requests": 5,
+                "ms": 71.426
+              },
+              "changed": 5000,
+              "firstAckMs": 144.256,
+              "allWritesAckMs": 357.816,
+              "completionMs": 543.081,
+              "throughIndependentCheckMs": 614.517,
+              "serverTiming": {
+                "firstWriteMs": 119.986,
+                "writeFinishedMs": 323.253,
+                "verificationFinishedMs": 520.613,
+                "verifiedPositions": 5000,
+                "animation": "not_applicable"
+              },
+              "writeRequests": 1,
+              "statusPolls": 17,
+              "timedRequests": 18,
+              "timedBodyBytes": 255536,
+              "includingFinalRead": 23
+            },
+            {
+              "round": 3,
+              "warmup": false,
+              "initial": {
+                "known": 12500,
+                "air": 12500,
+                "nonAir": 0,
+                "mismatches": 0,
+                "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+                "requests": 5,
+                "ms": 63.351
+              },
+              "final": {
+                "known": 12500,
+                "air": 7500,
+                "nonAir": 5000,
+                "mismatches": 0,
+                "stateDigest": "5a7413a9f5a0efc469213946e395a8d5ea55afabdb5c6e1061498fa213be6b1e",
+                "requests": 5,
+                "ms": 60.955
+              },
+              "changed": 5000,
+              "firstAckMs": 170.153,
+              "allWritesAckMs": 435.873,
+              "completionMs": 621.647,
+              "throughIndependentCheckMs": 682.61,
+              "serverTiming": {
+                "firstWriteMs": 138.897,
+                "writeFinishedMs": 389.09,
+                "verificationFinishedMs": 588.494,
+                "verifiedPositions": 5000,
+                "animation": "not_applicable"
+              },
+              "writeRequests": 1,
+              "statusPolls": 20,
+              "timedRequests": 21,
+              "timedBodyBytes": 256049,
+              "includingFinalRead": 26
+            }
+          ],
+          "cleanup": {
+            "known": 12500,
+            "air": 12500,
+            "nonAir": 0,
+            "mismatches": 0,
+            "stateDigest": "89eea8ef9f7de248897f8ce96722fef6849d710ce815b887d34e0764d32698fd",
+            "requests": 5,
+            "ms": 61.731
+          },
+          "median": {
+            "firstAckMs": 157.898,
+            "allWritesAckMs": 435.873,
+            "completionMs": 621.647,
+            "throughIndependentCheckMs": 682.61,
+            "writeRequests": 1,
+            "statusPolls": 20,
+            "timedRequests": 21,
+            "timedBodyBytes": 256049,
+            "serverTiming": {
+              "firstWriteMs": 119.986,
+              "writeFinishedMs": 389.09,
+              "verificationFinishedMs": 588.494
+            }
+          },
+          "exitCode": 0
+        }
+      ],
+      "sameInitialState": true,
+      "sameFinalState": true,
+      "newMinusOldMs": {
+        "firstAckMs": 154.992,
+        "allWritesAckMs": 253.155,
+        "completionMs": 438.929,
+        "throughIndependentCheckMs": 442.822
+      }
+    }
+  ],
+  "allInitialStatesEqual": true,
+  "allFinalStatesEqual": true,
+  "finishedAt": "2026-12-24T12:25:58.875Z"
+}

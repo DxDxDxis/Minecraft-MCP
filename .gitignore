@@ -1,0 +1,16 @@
+**/.gradle/
+**/build/
+mcp/node_modules/
+.gradle-home*/
+.tools/
+.testing/
+.tmp/
+**/.gradle-home*/
+.mcp-nio-fallback/
+release-dist/
+
+# Internal design and discussion drafts (kept local, excluded from public repo)
+Minecraft-MCP-需求与技术方案.md
+Minecraft-MCP-完整讨论纪要与问答实录.md
+Minecraft-MCP-0.2.0-建造与空间感知升级修改方案.md
+Minecraft-MCP-0.3.0-自由建造与自适应执行详细修改方案.md

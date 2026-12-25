@@ -1,0 +1,214 @@
+[
+  {
+    "loader": "fabric",
+    "upload": {
+      "uploadId": "7d887f8a-a86e-487a-aa28-512c7ff6a661",
+      "total": 2,
+      "bytes": 1086764
+    },
+    "result": {
+      "ok": true,
+      "taskId": "dd7d5d87-4586-4696-82a9-a4d9c6a2209f",
+      "type": "build",
+      "status": "completed",
+      "stage": "verifying",
+      "phase": "floor",
+      "dimension": "minecraft:overworld",
+      "worldSession": "dc7d877d-b4c3-45d5-8baf-4d358ca2a8ce",
+      "requested": 21000,
+      "changed": 21000,
+      "correct": 0,
+      "filtered": 0,
+      "skipped": 0,
+      "conflicts": 0,
+      "failed": 0,
+      "pending": 0,
+      "progress": 1,
+      "verifiedPositions": 21000,
+      "verificationErrors": 0,
+      "issueCount": 0,
+      "issues": [],
+      "truncatedIssues": 0,
+      "writtenBounds": {
+        "from": [
+          -15,
+          100,
+          -15
+        ],
+        "to": [
+          14,
+          123,
+          14
+        ]
+      },
+      "elapsedMs": 3299.8194,
+      "firstWriteMs": 1049.4066,
+      "writeFinishedMs": 2200.5958,
+      "verificationFinishedMs": 3299.8194,
+      "animation": "not_applicable",
+      "result": {
+        "dimension": "minecraft:overworld",
+        "ok": true,
+        "skipped": 0,
+        "requested": 21000,
+        "verified": 21000,
+        "changed": 21000
+      }
+    },
+    "undo": {
+      "ok": true,
+      "taskId": "e9909366-9c29-4562-8240-cad0116ea081",
+      "type": "undo",
+      "status": "completed",
+      "stage": "verifying",
+      "phase": "undo",
+      "dimension": "minecraft:overworld",
+      "worldSession": "dc7d877d-b4c3-45d5-8baf-4d358ca2a8ce",
+      "requested": 21000,
+      "changed": 21000,
+      "correct": 0,
+      "filtered": 0,
+      "skipped": 0,
+      "conflicts": 0,
+      "failed": 0,
+      "pending": 0,
+      "progress": 1,
+      "verifiedPositions": 21000,
+      "verificationErrors": 0,
+      "issueCount": 0,
+      "issues": [],
+      "truncatedIssues": 0,
+      "writtenBounds": {
+        "from": [
+          -15,
+          100,
+          -15
+        ],
+        "to": [
+          14,
+          123,
+          14
+        ]
+      },
+      "elapsedMs": 3214.4629,
+      "firstWriteMs": 1015.0598,
+      "writeFinishedMs": 2121.1566,
+      "verificationFinishedMs": 3214.4629,
+      "animation": "not_applicable",
+      "result": {
+        "dimension": "minecraft:overworld",
+        "ok": true,
+        "skipped": 0,
+        "requested": 21000,
+        "verified": 21000,
+        "changed": 21000
+      }
+    }
+  },
+  {
+    "loader": "neoforge",
+    "upload": {
+      "uploadId": "f2a3adea-f840-473c-a7f3-a946b5af0f41",
+      "total": 2,
+      "bytes": 1086764
+    },
+    "result": {
+      "ok": true,
+      "taskId": "ac81d7dd-786d-4f14-82bf-312ed9bd9b88",
+      "type": "build",
+      "status": "completed",
+      "stage": "verifying",
+      "phase": "floor",
+      "dimension": "minecraft:overworld",
+      "worldSession": "b7f5dde9-4bda-4e2e-8588-edfb052c7e4d",
+      "requested": 21000,
+      "changed": 21000,
+      "correct": 0,
+      "filtered": 0,
+      "skipped": 0,
+      "conflicts": 0,
+      "failed": 0,
+      "pending": 0,
+      "progress": 1,
+      "verifiedPositions": 21000,
+      "verificationErrors": 0,
+      "issueCount": 0,
+      "issues": [],
+      "truncatedIssues": 0,
+      "writtenBounds": {
+        "from": [
+          -15,
+          100,
+          -15
+        ],
+        "to": [
+          14,
+          123,
+          14
+        ]
+      },
+      "elapsedMs": 3312.6494,
+      "firstWriteMs": 1012.7408,
+      "writeFinishedMs": 2214.1677,
+      "verificationFinishedMs": 3312.6494,
+      "animation": "not_applicable",
+      "result": {
+        "changed": 21000,
+        "dimension": "minecraft:overworld",
+        "ok": true,
+        "skipped": 0,
+        "requested": 21000,
+        "verified": 21000
+      }
+    },
+    "undo": {
+      "ok": true,
+      "taskId": "446d0e54-d9db-43c9-b089-40167191aee7",
+      "type": "undo",
+      "status": "completed",
+      "stage": "verifying",
+      "phase": "undo",
+      "dimension": "minecraft:overworld",
+      "worldSession": "b7f5dde9-4bda-4e2e-8588-edfb052c7e4d",
+      "requested": 21000,
+      "changed": 21000,
+      "correct": 0,
+      "filtered": 0,
+      "skipped": 0,
+      "conflicts": 0,
+      "failed": 0,
+      "pending": 0,
+      "progress": 1,
+      "verifiedPositions": 21000,
+      "verificationErrors": 0,
+      "issueCount": 0,
+      "issues": [],
+      "truncatedIssues": 0,
+      "writtenBounds": {
+        "from": [
+          -15,
+          100,
+          -15
+        ],
+        "to": [
+          14,
+          123,
+          14
+        ]
+      },
+      "elapsedMs": 3267.8004,
+      "firstWriteMs": 1018.4483,
+      "writeFinishedMs": 2169.6159,
+      "verificationFinishedMs": 3267.8004,
+      "animation": "not_applicable",
+      "result": {
+        "changed": 21000,
+        "dimension": "minecraft:overworld",
+        "ok": true,
+        "skipped": 0,
+        "requested": 21000,
+        "verified": 21000
+      }
+    }
+  }
+]

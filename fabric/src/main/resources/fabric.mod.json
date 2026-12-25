@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "minecraft_mcp",
+  "version": "${version}",
+  "name": "Minecraft MCP",
+  "description": "A permission-aware MCP bridge for Minecraft worlds.",
+  "authors": [
+    "DxDxDxis"
+  ],
+  "contact": {
+    "homepage": "https://github.com/DxDxDxis/Minecraft-MCP",
+    "sources": "https://github.com/DxDxDxis/Minecraft-MCP",
+    "issues": "https://github.com/DxDxDxis/Minecraft-MCP/issues"
+  },
+  "license": "Custom (MITNC - No Claude AI Training; see LICENSE)",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.minecraftmcp.fabric.MinecraftMcpFabric"
+    ],
+    "client": [
+      "com.minecraftmcp.fabric.MinecraftMcpFabricClient"
+    ]
+  },
+  "mixins": ["minecraft_mcp.common.mixins.json", "minecraft_mcp.client.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": ">=0.115.0+1.21.1"
+  }
+}

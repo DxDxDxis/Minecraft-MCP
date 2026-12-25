@@ -1,0 +1,33 @@
+{
+  "kind": "SDK InMemoryTransport + simulated fetch, no game or model calls",
+  "legacySource": "Minecraft MCP 0.2.0 upgrade design §1.2",
+  "legacy": {
+    "hot100": 500,
+    "airTextBytes": 610393,
+    "airStructuredBytes": 331845,
+    "airFullBytes": 1020138
+  },
+  "discoveryRequests": 4,
+  "hot100": 100,
+  "extraProbes": 0,
+  "hot100Ms": 30.345100000000002,
+  "air": {
+    "count": 4096,
+    "fullBytes": 1446,
+    "textBytes": 651,
+    "structuredBytes": 651,
+    "requests": 4,
+    "lossless": true,
+    "unknown": 0,
+    "reductionPercent": 99.86
+  },
+  "checkerboard": {
+    "count": 4096,
+    "fullBytes": 24173,
+    "textBytes": 150,
+    "structuredBytes": 23945,
+    "requests": 4,
+    "lossless": true,
+    "unknown": 0
+  }
+}

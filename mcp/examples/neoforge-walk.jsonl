@@ -1,0 +1,16 @@
+{"label":"approach","position":{"z":1.5,"y":-60,"x":0.5},"server":[0,-60,1],"mode":"survival","gameTick":2040}
+{"label":"move 180 7","position":{"z":-0.22753066001825692,"y":-59,"x":0.5},"server":[0,-59,-1],"mode":"survival","gameTick":2056}
+{"label":"interact","position":{"z":-0.22753066001825692,"y":-59,"x":0.5},"server":[0,-59,-1],"mode":"survival","gameTick":2080}
+{"label":"move 180 14","position":{"z":-3.4660666860661973,"y":-59,"x":0.5},"server":[0,-59,-4],"mode":"survival","gameTick":2270}
+{"label":"move 180 9","position":{"z":-5.625309705055188,"y":-59,"x":0.5},"server":[0,-59,-6],"mode":"survival","gameTick":2287}
+{"label":"move -88.56199259477357 13","position":{"z":-5.593433650209283,"y":-59,"x":3.5217234453502804},"server":[3,-59,-6],"mode":"survival","gameTick":2309}
+{"label":"move 179.7654500669036 14","position":{"z":-8.831942078365477,"y":-55.5,"x":3.5160672904004078},"server":[3,-56,-9],"mode":"survival","gameTick":2331}
+{"label":"move 179.55486285151343 8","position":{"z":-10.775268061024507,"y":-55,"x":3.509903818951781},"server":[3,-55,-11],"mode":"survival","gameTick":2347}
+{"label":"move 0.10964578599822436 14","position":{"z":-7.612034706681248,"y":-56.73363200604248,"x":3.5079758362005724},"server":[3,-57,-8],"mode":"survival","gameTick":2730}
+{"label":"move 0.2271230000377112 8","position":{"z":-5.876273122860981,"y":-58.5,"x":3.5064349564877157},"server":[3,-59,-6],"mode":"survival","gameTick":2746}
+{"label":"move 1.3342926423415455 1","position":{"z":-5.3304038805266325,"y":-59,"x":3.5041614174066034},"server":[3,-59,-6],"mode":"survival","gameTick":2754}
+{"label":"move 179.15710845067852 1","position":{"z":-5.746914537836046,"y":-58.5,"x":3.5027145425539508},"server":[3,-59,-6],"mode":"survival","gameTick":2763}
+{"label":"move 87.19890932059178 13","position":{"z":-5.6112583036572286,"y":-59,"x":0.6590863878807607},"server":[0,-59,-6],"mode":"survival","gameTick":2784}
+{"label":"move 1.2218849838487509 14","position":{"z":-2.3734557981223907,"y":-59,"x":0.6267435003179297},"server":[0,-59,-3],"mode":"survival","gameTick":2807}
+{"label":"move 1.7821540079160896 14","position":{"z":0.9380179882009454,"y":-60,"x":0.52755603161213},"server":[0,-60,0],"mode":"survival","gameTick":2829}
+{"label":"move 2.07112051425523 2","position":{"z":1.5882994135544404,"y":-60,"x":0.508886311105795},"server":[0,-60,1],"mode":"survival","gameTick":2839}

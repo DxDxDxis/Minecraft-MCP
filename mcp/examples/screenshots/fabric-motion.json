@@ -1,0 +1,418 @@
+[
+  {
+    "block": "minecraft:oak_planks",
+    "changed": 15,
+    "series": [
+      {
+        "ms": 85,
+        "endMs": 148,
+        "motion": {
+          "lastFinishedMs": 0,
+          "received": 15,
+          "sequence": 7,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 4,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 224,
+        "endMs": 286,
+        "motion": {
+          "lastFinishedMs": 0,
+          "received": 15,
+          "sequence": 7,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 10,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 441,
+        "endMs": 503,
+        "motion": {
+          "lastFinishedMs": 0,
+          "received": 15,
+          "sequence": 7,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 22,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 722,
+        "endMs": 779,
+        "motion": {
+          "lastFinishedMs": 0,
+          "received": 15,
+          "sequence": 7,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 36,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 954,
+        "endMs": 1009,
+        "motion": {
+          "lastFinishedMs": 0,
+          "received": 15,
+          "sequence": 7,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 49,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 1400,
+        "endMs": 1454,
+        "motion": {
+          "lastFinishedMs": 1798114012572,
+          "received": 15,
+          "sequence": 7,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 0,
+          "meshReady": true,
+          "renderFrames": 72,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 1803,
+        "endMs": 1867,
+        "motion": {
+          "lastFinishedMs": 1798114012572,
+          "received": 15,
+          "sequence": 7,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 0,
+          "meshReady": true,
+          "renderFrames": 72,
+          "degraded": 0
+        }
+      }
+    ]
+  },
+  {
+    "block": "minecraft:oak_stairs",
+    "changed": 15,
+    "series": [
+      {
+        "ms": 88,
+        "endMs": 146,
+        "motion": {
+          "lastFinishedMs": 1798114012572,
+          "received": 30,
+          "sequence": 8,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 75,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 227,
+        "endMs": 293,
+        "motion": {
+          "lastFinishedMs": 1798114012572,
+          "received": 30,
+          "sequence": 8,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 82,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 445,
+        "endMs": 505,
+        "motion": {
+          "lastFinishedMs": 1798114012572,
+          "received": 30,
+          "sequence": 8,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 93,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 710,
+        "endMs": 780,
+        "motion": {
+          "lastFinishedMs": 1798114012572,
+          "received": 30,
+          "sequence": 8,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 106,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 958,
+        "endMs": 1010,
+        "motion": {
+          "lastFinishedMs": 1798114012572,
+          "received": 30,
+          "sequence": 8,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 117,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 1408,
+        "endMs": 1460,
+        "motion": {
+          "lastFinishedMs": 1798114014507,
+          "received": 30,
+          "sequence": 8,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 0,
+          "meshReady": true,
+          "renderFrames": 142,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 1806,
+        "endMs": 1862,
+        "motion": {
+          "lastFinishedMs": 1798114014507,
+          "received": 30,
+          "sequence": 8,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 0,
+          "meshReady": true,
+          "renderFrames": 142,
+          "degraded": 0
+        }
+      }
+    ]
+  },
+  {
+    "block": "minecraft:glass",
+    "changed": 15,
+    "series": [
+      {
+        "ms": 82,
+        "endMs": 148,
+        "motion": {
+          "lastFinishedMs": 1798114014507,
+          "received": 45,
+          "sequence": 9,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 146,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 222,
+        "endMs": 279,
+        "motion": {
+          "lastFinishedMs": 1798114014507,
+          "received": 45,
+          "sequence": 9,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 152,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 453,
+        "endMs": 523,
+        "motion": {
+          "lastFinishedMs": 1798114014507,
+          "received": 45,
+          "sequence": 9,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 164,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 717,
+        "endMs": 779,
+        "motion": {
+          "lastFinishedMs": 1798114014507,
+          "received": 45,
+          "sequence": 9,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 177,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 950,
+        "endMs": 1017,
+        "motion": {
+          "lastFinishedMs": 1798114014507,
+          "received": 45,
+          "sequence": 9,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 188,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 1415,
+        "endMs": 1479,
+        "motion": {
+          "lastFinishedMs": 1798114016321,
+          "received": 45,
+          "sequence": 9,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 0,
+          "meshReady": true,
+          "renderFrames": 211,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 1804,
+        "endMs": 1863,
+        "motion": {
+          "lastFinishedMs": 1798114016321,
+          "received": 45,
+          "sequence": 9,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 0,
+          "meshReady": true,
+          "renderFrames": 211,
+          "degraded": 0
+        }
+      }
+    ]
+  },
+  {
+    "block": "minecraft:air",
+    "changed": 15,
+    "series": [
+      {
+        "ms": 95,
+        "endMs": 164,
+        "motion": {
+          "lastFinishedMs": 1798114016321,
+          "received": 60,
+          "sequence": 10,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 217,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 233,
+        "endMs": 296,
+        "motion": {
+          "lastFinishedMs": 1798114016321,
+          "received": 60,
+          "sequence": 10,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 223,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 452,
+        "endMs": 514,
+        "motion": {
+          "lastFinishedMs": 1798114016321,
+          "received": 60,
+          "sequence": 10,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 234,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 717,
+        "endMs": 777,
+        "motion": {
+          "lastFinishedMs": 1798114016321,
+          "received": 60,
+          "sequence": 10,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 248,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 952,
+        "endMs": 1009,
+        "motion": {
+          "lastFinishedMs": 1798114016321,
+          "received": 60,
+          "sequence": 10,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 15,
+          "meshReady": true,
+          "renderFrames": 260,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 1404,
+        "endMs": 1456,
+        "motion": {
+          "lastFinishedMs": 1798114018170,
+          "received": 60,
+          "sequence": 10,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 0,
+          "meshReady": true,
+          "renderFrames": 283,
+          "degraded": 0
+        }
+      },
+      {
+        "ms": 1808,
+        "endMs": 1876,
+        "motion": {
+          "lastFinishedMs": 1798114018170,
+          "received": 60,
+          "sequence": 10,
+          "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+          "active": 0,
+          "meshReady": true,
+          "renderFrames": 283,
+          "degraded": 0
+        }
+      }
+    ]
+  }
+]

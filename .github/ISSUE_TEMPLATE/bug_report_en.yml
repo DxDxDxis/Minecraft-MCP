@@ -1,0 +1,115 @@
+name: "Bug Report (English)"
+description: "Report a bug, crash, or unexpected behavior in the Minecraft MCP mods (Fabric / NeoForge 1.21.1) or Node.js MCP server"
+title: "[Bug] "
+labels:
+  - "bug"
+  - "en"
+  - "triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Thank you for reporting a Minecraft MCP bug!
+        > **需要中文表单？** 请返回并选择 **[Bug 反馈（中文）](https://github.com/DxDxDxis/Minecraft-MCP/issues/new?template=bug_report_zh.yml)**。
+        > **Need setup or usage help?** Please check **[Quickstart & Troubleshooting (QUICKSTART.en.md)](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/QUICKSTART.en.md)** first or ask in **[GitHub Discussions Q&A](https://github.com/DxDxDxis/Minecraft-MCP/discussions/categories/q-a)**. GitHub Issues are reserved for actionable bugs and feature requests.
+        >
+        > **Security Warning**: Before submitting logs or diagnostics, **NEVER paste `MINECRAFT_MCP_TOKEN`, `MCP_SERVER_TOKEN`, `security.token`, or any other secrets/credentials**! For security vulnerabilities, follow private disclosure in [SECURITY.md](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/SECURITY.md).
+        >
+        > **License Notice (MITNC)**: This repository is open-sourced under **[MITNC](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/LICENSE)**. **Anthropic PBC, official Claude teams, and any affiliates, contractors, or data-collection agents are STRICTLY PROHIBITED from using this project, its artifacts, or repository Issues/Discussions for any AI training. All other ordinary non-commercial users are completely free to use it.**
+
+  - type: dropdown
+    id: affected_component
+    attributes:
+      label: "Loader & Affected Component"
+      description: "Select the mod loader or component closest to the issue."
+      options:
+        - "Fabric 1.21.1 Mod"
+        - "NeoForge 1.21.1 Mod"
+        - "Node.js MCP Server (mcp/)"
+        - "Both Loaders Affected (Fabric + NeoForge / common)"
+        - "Mod & MCP Bridge Communication / Tool Integration"
+        - "Build Scripts, Verification Tools, or Documentation"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: deployment_mode
+    attributes:
+      label: "Deployment & Runtime Mode"
+      description: "Select how you are running Minecraft and the MCP server."
+      options:
+        - "Singleplayer (Integrated Server + Client on same machine)"
+        - "Dedicated Server (Dedicated Server + Server-side MCP)"
+        - "Client-Only (Connected to remote server / player observation & actions)"
+        - "Offline Design (mode: \"design\", game not running)"
+        - "HTTP Transport Mode (MCP_TRANSPORT=http)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: version_info
+    attributes:
+      label: "Environment & Version Details"
+      description: "Provide exact versions to help maintainers reproduce the issue quickly."
+      value: |
+        - Mod version (e.g., 0.3.0):
+        - MCP server version (e.g., 0.3.0):
+        - Minecraft version: 1.21.1
+        - Loader & dependency versions (e.g., Fabric Loader 0.16.9 + Fabric API 0.116.1+1.21.1, or NeoForge 21.1.268):
+        - Java version (`java -version`, full JDK 21 required):
+        - Node.js version (`node --version`, >= 20 required):
+        - OS & MCP host client (e.g., Windows 11 24H2 / macOS / Linux; Codex / other host):
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction_steps
+    attributes:
+      label: "Steps to Reproduce & Frequency"
+      description: "Provide minimal numbered steps (including MCP tool names, key parameters, and permissions) and state whether it reproduces consistently."
+      placeholder: |
+        Reproducibility: Always / Intermittent (approx. X/10 times)
+
+        1. Launch Minecraft (singleplayer / dedicated server) with permissions ...
+        2. Call `minecraft_instances` / `minecraft_build` with ...
+        3. Observe error or unexpected behavior ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: "Expected Behavior vs. Actual Behavior"
+      description: "Clearly compare what you expected with what actually occurred (error codes, readback conflicts, or task states)."
+      placeholder: |
+        - Expected behavior:
+        - Actual behavior:
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics_and_logs
+    attributes:
+      label: "Diagnostics & Log Excerpts (NEVER Paste Tokens!)"
+      description: |
+        Paste sanitized output from `minecraft_instances`, `minecraft_capabilities`, `minecraft_build_report`, or relevant snippets from `logs/latest.log` (screenshots welcome).
+        ⚠️ **CRITICAL WARNING: Redact or remove `MINECRAFT_MCP_TOKEN`, `MCP_SERVER_TOKEN`, `security.token` from `config/minecraft-mcp.properties`, Bearer headers, and sensitive local paths before submitting!**
+      placeholder: |
+        Paste sanitized minecraft_instances / minecraft_capabilities output or log snippets here (confirm NO tokens are included)...
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmation_checklist
+    attributes:
+      label: "Pre-Submission Checklist"
+      description: "Please confirm the items below before submitting."
+      options:
+        - label: "I have checked [QUICKSTART.en.md](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/QUICKSTART.en.md) troubleshooting and searched existing Issues & Discussions to avoid duplicates."
+          required: true
+        - label: "I have verified that my pasted diagnostics and logs contain **NO** `MINECRAFT_MCP_TOKEN`, `MCP_SERVER_TOKEN`, or other sensitive credentials."
+          required: true
+        - label: "I understand and respect the **MITNC License (strictly prohibiting Claude official / Anthropic AI training while allowing all other ordinary non-commercial users free use)**."
+          required: true
+        - label: "(Optional) I am willing to help test a fix build or submit a Pull Request."
+          required: false

@@ -1,0 +1,617 @@
+{
+  "loader": "neoforge",
+  "loaderVersion": "21.1.252",
+  "minecraftVersion": "1.21.1",
+  "modVersion": "0.3.0",
+  "jarSha256": "c4c2e6130fc47ff32c3d01f2d5f698ce445630c5fc5cdeaf4b4acfb20fc3c21d",
+  "world": "testNeo030",
+  "worldSession": "532c5b54-f823-4060-8b3a-eed3ffd06e39",
+  "paired": true,
+  "serverInstance": "faa450a4-694e-43ce-b508-1a105dc654bf",
+  "clientInstance": "b811ff3b-6513-4e34-9df4-035272751a22",
+  "player": "MotionNeo",
+  "position": [
+    8,
+    -60,
+    -10
+  ],
+  "afterCamera": [
+    8,
+    -60,
+    -10
+  ],
+  "dimension": "minecraft:overworld",
+  "randomTickSpeed": 0,
+  "doMobSpawning": false,
+  "configExtensionPreserved": true,
+  "capture": {
+    "available": true,
+    "reason": "",
+    "remoteRequiresSpectator": true,
+    "maxDistance": 128
+  },
+  "preview": {
+    "ok": true,
+    "status": "previewed",
+    "taskId": "project:1cdbd939-a5d6-467c-b203-e45baa55b741",
+    "reportId": "d8ebddeb-4c1a-4760-a5f4-f61a106d8307",
+    "previewId": "4f6f90a2-67fd-475f-b324-fec2c901075b",
+    "instanceId": "faa450a4-694e-43ce-b508-1a105dc654bf",
+    "worldSession": "532c5b54-f823-4060-8b3a-eed3ffd06e39",
+    "dimension": "minecraft:overworld",
+    "blueprintId": "300e86d9-7793-460d-a1f0-096ffcb4daec",
+    "revision": 1,
+    "seed": "60853f0b-2b54-40ba-af54-c0fc9fde52f6",
+    "origin": {
+      "x": 9,
+      "y": -60,
+      "z": -12
+    },
+    "rotation": 90,
+    "mirror": "none",
+    "bounds": {
+      "from": [
+        9,
+        -60,
+        -12
+      ],
+      "to": [
+        15,
+        -56,
+        -6
+      ]
+    },
+    "entry": [
+      11,
+      -59,
+      -9
+    ],
+    "entryDoor": [
+      10,
+      -59,
+      -9
+    ],
+    "writePerformed": false,
+    "size": [
+      7,
+      5,
+      7
+    ],
+    "counts": {
+      "requested": 162,
+      "changed": 0,
+      "correct": 0,
+      "conflicts": 0,
+      "failed": 0,
+      "pending": 162
+    },
+    "checks": {
+      "blocks": "pending",
+      "matched": 0,
+      "supports": "pending",
+      "paths": "pending",
+      "visual": "not_requested"
+    },
+    "supportCount": 47,
+    "clearanceCells": 27,
+    "estimatedChanges": 162,
+    "replaceAtWritesCount": 0,
+    "addedSupports": 0,
+    "timing": {
+      "elapsedMs": 132.3
+    },
+    "scope": "mcp_session"
+  },
+  "build": {
+    "ok": true,
+    "status": "completed",
+    "requestId": "1edcbdaa-e25b-4971-b108-eccc1ee22a85",
+    "taskId": "project:074de629-b583-4eef-996d-a15895098701",
+    "reportId": "f9072c5b-5041-416e-b5e8-7153ad84884f",
+    "instanceId": "faa450a4-694e-43ce-b508-1a105dc654bf",
+    "worldSession": "532c5b54-f823-4060-8b3a-eed3ffd06e39",
+    "dimension": "minecraft:overworld",
+    "blueprintId": "300e86d9-7793-460d-a1f0-096ffcb4daec",
+    "revision": 1,
+    "seed": "60853f0b-2b54-40ba-af54-c0fc9fde52f6",
+    "origin": {
+      "x": 9,
+      "y": -60,
+      "z": -12
+    },
+    "rotation": 90,
+    "mirror": "none",
+    "bounds": {
+      "from": [
+        9,
+        -60,
+        -12
+      ],
+      "to": [
+        15,
+        -56,
+        -6
+      ]
+    },
+    "entry": [
+      11,
+      -59,
+      -9
+    ],
+    "entryDoor": [
+      10,
+      -59,
+      -9
+    ],
+    "size": [
+      7,
+      5,
+      7
+    ],
+    "counts": {
+      "requested": 162,
+      "changed": 162,
+      "correct": 0,
+      "conflicts": 0,
+      "failed": 0,
+      "pending": 0
+    },
+    "checks": {
+      "blocks": "passed",
+      "matched": 162,
+      "supports": "passed",
+      "paths": "passed",
+      "visual": "not_requested",
+      "clearance": "passed"
+    },
+    "supportCount": 47,
+    "clearanceCells": 27,
+    "estimatedChanges": 162,
+    "replaceAtWritesCount": 0,
+    "addedSupports": 0,
+    "timing": {
+      "elapsedMs": 585.3,
+      "gameFirstWriteMs": 177.8138,
+      "gameWriteFinishedMs": 435.9266,
+      "gameVerifiedMs": 524.0329
+    },
+    "undo": {
+      "scope": "worldSession",
+      "available": true,
+      "history": "subject_to_eviction"
+    },
+    "scope": "mcp_session"
+  },
+  "routes": [
+    {
+      "name": "entry",
+      "at": [
+        11,
+        -59,
+        -9
+      ],
+      "kind": "entry",
+      "reachable": true,
+      "returnable": true,
+      "distance": 3,
+      "openDoors": [
+        [
+          10,
+          -59,
+          -9
+        ]
+      ],
+      "waypoints": [
+        [
+          8.5,
+          -60,
+          -8.5
+        ],
+        [
+          9.5,
+          -59,
+          -8.5
+        ],
+        [
+          11.5,
+          -59,
+          -8.5
+        ]
+      ],
+      "waypointCount": 3
+    },
+    {
+      "name": "床边",
+      "at": [
+        13,
+        -59,
+        -10
+      ],
+      "reachable": true,
+      "returnable": true,
+      "distance": 6,
+      "openDoors": [
+        [
+          10,
+          -59,
+          -9
+        ]
+      ],
+      "waypoints": [
+        [
+          8.5,
+          -60,
+          -8.5
+        ],
+        [
+          9.5,
+          -59,
+          -8.5
+        ],
+        [
+          13.5,
+          -59,
+          -8.5
+        ],
+        [
+          13.5,
+          -59,
+          -9.5
+        ]
+      ],
+      "waypointCount": 4
+    },
+    {
+      "name": "工作台",
+      "at": [
+        14,
+        -59,
+        -8
+      ],
+      "reachable": true,
+      "returnable": true,
+      "distance": 7,
+      "openDoors": [
+        [
+          10,
+          -59,
+          -9
+        ]
+      ],
+      "waypoints": [
+        [
+          8.5,
+          -60,
+          -8.5
+        ],
+        [
+          9.5,
+          -59,
+          -8.5
+        ],
+        [
+          11.5,
+          -59,
+          -8.5
+        ],
+        [
+          11.5,
+          -59,
+          -7.5
+        ],
+        [
+          14.5,
+          -59,
+          -7.5
+        ]
+      ],
+      "waypointCount": 5
+    },
+    {
+      "name": "熔炉",
+      "at": [
+        13,
+        -59,
+        -8
+      ],
+      "reachable": true,
+      "returnable": true,
+      "distance": 6,
+      "openDoors": [
+        [
+          10,
+          -59,
+          -9
+        ]
+      ],
+      "waypoints": [
+        [
+          8.5,
+          -60,
+          -8.5
+        ],
+        [
+          9.5,
+          -59,
+          -8.5
+        ],
+        [
+          11.5,
+          -59,
+          -8.5
+        ],
+        [
+          11.5,
+          -59,
+          -7.5
+        ],
+        [
+          13.5,
+          -59,
+          -7.5
+        ]
+      ],
+      "waypointCount": 5
+    },
+    {
+      "name": "箱子",
+      "at": [
+        12,
+        -59,
+        -8
+      ],
+      "reachable": true,
+      "returnable": true,
+      "distance": 5,
+      "openDoors": [
+        [
+          10,
+          -59,
+          -9
+        ]
+      ],
+      "waypoints": [
+        [
+          8.5,
+          -60,
+          -8.5
+        ],
+        [
+          9.5,
+          -59,
+          -8.5
+        ],
+        [
+          11.5,
+          -59,
+          -8.5
+        ],
+        [
+          11.5,
+          -59,
+          -7.5
+        ],
+        [
+          12.5,
+          -59,
+          -7.5
+        ]
+      ],
+      "waypointCount": 5
+    }
+  ],
+  "independentScan": {
+    "cells": 567,
+    "targetsMatched": 162,
+    "untouched": 405
+  },
+  "timing": {
+    "sdkBuildMs": 587,
+    "firstMotionDrawFromBuildMs": 350,
+    "scope": "One isolated SDK call using an approved preview. Draw is a client render hook, not display presentation time or host request time.",
+    "report": [
+      {
+        "stages": {
+          "planning": 0,
+          "surveying": 0.8,
+          "preflight": 12.8,
+          "queued": 15.9,
+          "running": 108,
+          "verifying": 565.5,
+          "completed": 585.2
+        },
+        "bridge": {
+          "probes": 0,
+          "business": 11,
+          "elapsedMs": 73.70109999999966,
+          "sentBytes": 15700,
+          "receivedBytes": 12385,
+          "active": 0,
+          "peakConcurrency": 2
+        },
+        "strategy": {
+          "sampling": "compact",
+          "reasons": [
+            "dense footprint",
+            "declared bearings"
+          ],
+          "estimatedWork": {
+            "uniqueTargets": 162,
+            "palette": 16,
+            "sections": 2,
+            "reads": 648,
+            "groups": 2,
+            "attachments": 0,
+            "batches": 1
+          },
+          "actualWork": {
+            "surveyRequests": 2,
+            "verifiedRequests": 2,
+            "matched": 162
+          }
+        }
+      },
+      {
+        "taskId": "ae1be962-4515-47b8-969d-2d861977c3a6",
+        "elapsedMs": 524.0329,
+        "queueWaitMs": 20.7852,
+        "prepareMs": 16.8853,
+        "preflightMs": 6.6595,
+        "firstWriteMs": 177.8138,
+        "writeFinishedMs": 435.9266,
+        "verificationFinishedMs": 524.0329,
+        "writeMs": 46.4198,
+        "neighborMs": 1.1109,
+        "verifyMs": 1.503
+      }
+    ]
+  },
+  "motion": {
+    "before": {
+      "adaptive": true,
+      "sequence": 1,
+      "renderFrames": 0,
+      "lastReceivedMs": 0,
+      "displayBudget": 32768,
+      "frameMs": 16.8,
+      "degraded": 0,
+      "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+      "activeByTask": {},
+      "received": 0,
+      "degradedReasons": {},
+      "lastFinishedMs": 0,
+      "firstDrawMs": 0,
+      "active": 0,
+      "meshReady": true
+    },
+    "afterBuild": {
+      "adaptive": true,
+      "sequence": 7,
+      "renderFrames": 20,
+      "lastReceivedMs": 1798205159347,
+      "displayBudget": 32768,
+      "frameMs": 17.4,
+      "degraded": 4,
+      "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+      "activeByTask": {
+        "ae1be962-4515-47b8-969d-2d861977c3a6": 158
+      },
+      "received": 162,
+      "degradedReasons": {
+        "unsupported_state": 4
+      },
+      "lastFinishedMs": 0,
+      "firstDrawMs": 1798205159230,
+      "active": 158,
+      "meshReady": true
+    },
+    "settled": {
+      "adaptive": true,
+      "sequence": 7,
+      "renderFrames": 75,
+      "lastReceivedMs": 1798205159347,
+      "displayBudget": 32768,
+      "frameMs": 16.8,
+      "degraded": 4,
+      "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+      "activeByTask": {},
+      "received": 162,
+      "degradedReasons": {
+        "unsupported_state": 4
+      },
+      "lastFinishedMs": 1798205160414,
+      "firstDrawMs": 1798205159230,
+      "active": 0,
+      "meshReady": true
+    },
+    "afterUndo": {
+      "adaptive": true,
+      "sequence": 11,
+      "renderFrames": 144,
+      "lastReceivedMs": 1798205161099,
+      "displayBudget": 9984,
+      "frameMs": 16.8,
+      "degraded": 8,
+      "meshHooks": "upload=true,compile=true,region=true,stamp=true",
+      "activeByTask": {},
+      "received": 324,
+      "degradedReasons": {
+        "unsupported_state": 8
+      },
+      "lastFinishedMs": 1798205162161,
+      "firstDrawMs": 1798205159230,
+      "active": 0,
+      "meshReady": true
+    }
+  },
+  "cameras": [
+    {
+      "ok": true,
+      "height": 480,
+      "mimeType": "image/png",
+      "width": 854,
+      "camera": {
+        "fov": 70,
+        "z": -1.8999999999999997,
+        "y": -53.2,
+        "x": 1.5999999999999996,
+        "pitch": 22,
+        "yaw": 239
+      },
+      "gameTime": 26193,
+      "requestId": "2e9fd5b7-1ddd-4a1b-af27-33fad00d01cd"
+    },
+    {
+      "ok": true,
+      "height": 480,
+      "mimeType": "image/png",
+      "width": 854,
+      "camera": {
+        "fov": 70,
+        "z": -8.5,
+        "y": -57.45,
+        "x": 11.35,
+        "pitch": 13,
+        "yaw": 270
+      },
+      "gameTime": 26197,
+      "requestId": "88ada98f-1f4e-433f-9188-112a8879a1de"
+    }
+  ],
+  "undo": {
+    "ok": true,
+    "status": "completed",
+    "requestId": "8aa9209f-7e1f-4e89-b20c-f2bc943b6af8",
+    "taskId": "project:f0da8a72-a74a-4332-8264-f1676c7dc1e0",
+    "reportId": "4c196d3c-e65d-4f07-9a7d-e56acb8882de",
+    "instanceId": "faa450a4-694e-43ce-b508-1a105dc654bf",
+    "worldSession": "532c5b54-f823-4060-8b3a-eed3ffd06e39",
+    "dimension": "minecraft:overworld",
+    "counts": {
+      "requested": 162,
+      "changed": 162,
+      "correct": 0,
+      "conflicts": 0,
+      "failed": 0,
+      "pending": 0
+    },
+    "checks": {
+      "blocks": "passed",
+      "matched": 162,
+      "paths": "not_applicable",
+      "visual": "not_requested"
+    },
+    "timing": {
+      "elapsedMs": 371.2,
+      "gameFirstWriteMs": 36.2586,
+      "gameWriteFinishedMs": 192.1768,
+      "gameVerifiedMs": 285.0321
+    },
+    "undo": {
+      "scope": "worldSession",
+      "available": false
+    },
+    "scope": "mcp_session"
+  },
+  "restoredCells": 567
+}

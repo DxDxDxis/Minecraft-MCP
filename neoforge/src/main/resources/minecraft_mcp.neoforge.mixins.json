@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.minecraftmcp.neoforge.clientmixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["NeoSectionCompilerMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

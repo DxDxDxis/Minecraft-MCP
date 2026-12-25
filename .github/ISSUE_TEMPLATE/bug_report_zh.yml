@@ -1,0 +1,115 @@
+name: "Bug 反馈（中文）"
+description: "报告 Minecraft MCP 模组（Fabric / NeoForge 1.21.1）或 Node.js MCP 服务中的缺陷、崩溃或行为异常"
+title: "[Bug] "
+labels:
+  - "bug"
+  - "zh-CN"
+  - "triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 感谢提交 Minecraft MCP Bug 反馈！
+        > **Looking for English?** Please go back and choose **[Bug Report (English)](https://github.com/DxDxDxis/Minecraft-MCP/issues/new?template=bug_report_en.yml)**.
+        > **安装配置或使用疑问？** 请先查阅 **[快速开始与排查（QUICKSTART.md）](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/QUICKSTART.md)**，或前往 **[GitHub Discussions 问答区（Q&A）](https://github.com/DxDxDxis/Minecraft-MCP/discussions/categories/q-a)** 提问；Issue 区仅用于可追踪的 Bug 反馈与功能建议。
+        >
+        > **安全提醒**：粘贴诊断结果或日志前，**严禁包含 `MINECRAFT_MCP_TOKEN`、`MCP_SERVER_TOKEN`、`security.token` 或任何私密凭据**！若发现安全漏洞，请按 [SECURITY.md](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/SECURITY.md) 私密报告。
+        >
+        > **许可提示（MITNC）**：本项目采用 **[MITNC 协议](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/LICENSE)**（[中文参考](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/LICENSE-ZH.md)）开源。**明确禁止 Claude 官方（Anthropic PBC 及其关联方、受托方与数据采集代理）将本项目代码、构建产物及本仓库 Issue/讨论区内容用于任何 AI 训练；其他所有普通非商业用户均可免费自由使用。**
+
+  - type: dropdown
+    id: affected_component
+    attributes:
+      label: "加载器与涉及模块"
+      description: "请选择最符合当前问题所在的加载器或组件。"
+      options:
+        - "Fabric 1.21.1 模组"
+        - "NeoForge 1.21.1 模组"
+        - "Node.js MCP 服务（mcp/）"
+        - "双端均受影响（Fabric + NeoForge / common 共享逻辑）"
+        - "模组与 MCP 服务桥接通信 / 工具协同"
+        - "构建脚本、验包工具或文档"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: deployment_mode
+    attributes:
+      label: "部署与运行模式"
+      description: "请选择遇到问题时的运行拓扑与模式。"
+      options:
+        - "单人模式（内置服务器 + 客户端同机运行）"
+        - "独立服（Dedicated Server + 服务端 MCP）"
+        - "仅客户端（连接远程服务器 / 仅玩家观测或操作）"
+        - "离线设计（mode: \"design\"，未启动游戏）"
+        - "HTTP 传输模式（MCP_TRANSPORT=http）"
+    validations:
+      required: true
+
+  - type: textarea
+    id: version_info
+    attributes:
+      label: "环境与版本信息"
+      description: "请尽可能完整地填写以下各项版本，帮助我们快速复现。"
+      value: |
+        - Mod 版本（如 0.3.0）：
+        - MCP 服务版本（如 0.3.0）：
+        - Minecraft 版本：1.21.1
+        - 加载器与依赖版本（如 Fabric Loader 0.16.9 + Fabric API 0.116.1+1.21.1，或 NeoForge 21.1.268）：
+        - Java 版本（`java -version`，需完整 JDK 21）：
+        - Node.js 版本（`node --version`，需 >= 20）：
+        - 操作系统与 MCP 宿主（如 Windows 11 24H2 / macOS / Linux；Codex / 其他宿主）：
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction_steps
+    attributes:
+      label: "复现步骤与复现频率"
+      description: "请按顺序列出最小可复现步骤（含调用的 MCP 工具名、参数或操作流程），并注明必现还是偶现。"
+      placeholder: |
+        复现频率：必现 / 偶现（约 X/10 次）
+
+        1. 启动游戏（单人 / 独立服）并确认权限设置……
+        2. 调用 `minecraft_instances` / `minecraft_build`（参数摘要）……
+        3. 观察到报错或异常结果……
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: "预期行为 vs 实际行为"
+      description: "请分别说明您预期的正常结果，以及实际观察到的现象（含错误码、回读冲突或任务状态）。"
+      placeholder: |
+        - 预期行为：
+        - 实际行为：
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics_and_logs
+    attributes:
+      label: "诊断输出与日志片段（严禁粘贴任何令牌 / Token！）"
+      description: |
+        可粘贴 `minecraft_instances`、`minecraft_capabilities`、`minecraft_build_report` 输出或游戏 `logs/latest.log` 相关片段，也可拖入截图。
+        ⚠️ **强烈警告：提交前务必删除或打码 `MINECRAFT_MCP_TOKEN`、`MCP_SERVER_TOKEN`、`config/minecraft-mcp.properties` 中的 `security.token`、Bearer 请求头及个人敏感路径！**
+      placeholder: |
+        在此粘贴已脱敏的 minecraft_instances / minecraft_capabilities 输出或错误日志片段（请确认不含任何 Token）...
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmation_checklist
+    attributes:
+      label: "提交前确认清单"
+      description: "请逐项确认后再提交。"
+      options:
+        - label: "我已查阅 [QUICKSTART.md](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/QUICKSTART.md) 常见问题排查，并搜索现有 Issues 与 Discussions 确认非重复反馈。"
+          required: true
+        - label: "我已仔细检查所粘贴的诊断信息和日志，确认**不包含** `MINECRAFT_MCP_TOKEN`、`MCP_SERVER_TOKEN` 等任何敏感令牌或私密凭据。"
+          required: true
+        - label: "我知悉并遵守本仓库的 **MITNC 开源协议（明确禁止 Claude / Anthropic 官方将本项目及社区内容用于 AI 训练，其他所有普通非商业用户均可免费自由使用）**。"
+          required: true
+        - label: "（可选）我愿意协助验证修复构建或提交 Pull Request。"
+          required: false

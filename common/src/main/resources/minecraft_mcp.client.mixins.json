@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.minecraftmcp.common.motionmixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["BeforeBroadcastMixin"],
+  "client": ["RenderRegionMixin", "SectionInstalledMixin", "CompiledMaskMixin", "CompilerMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

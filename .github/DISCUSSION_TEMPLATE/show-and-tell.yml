@@ -1,0 +1,34 @@
+title: "[展示 / Showcase] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 建筑作品与蓝图展示 / Show and Tell
+        - 欢迎晒出您用 **Minecraft MCP** 让 AI 设计与建造的作品：宏伟建筑截图、施工动效录屏、可复用的蓝图与自由几何程序（`program` JSON）、多视角预览或提示词工作流！
+        - Show off your **Minecraft MCP** creations: AI-built structures, multi-angle screenshots, build-motion videos, reusable blueprints & geometric `program` JSON recipes, or MITNC community tools!
+        - ⚠️ 分享 JSON、配置或日志前请务必删除 `MINECRAFT_MCP_TOKEN`、`MCP_SERVER_TOKEN` 等私密凭据；请共同遵守 **[MITNC 许可协议](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/LICENSE)**（**禁止 Claude / Anthropic 官方用于 AI 训练，普通非商业用户均可免费自由使用**）。
+
+  - type: dropdown
+    id: showcase_type
+    attributes:
+      label: "分享类型 / Showcase Type"
+      options:
+        - "AI 建造作品与实景截图 / AI-Built Structure & Screenshots"
+        - "蓝图或自由几何程序（program JSON） / Blueprint or Geometric Program"
+        - "施工动效与延时录屏 / Build Motion & Timelapse Video"
+        - "宿主提示词、工作流或实战教程 / Prompt Workflow or Guide"
+        - "基于 MITNC 的社区工具或二次开发 / MITNC Community Tool or Fork"
+    validations:
+      required: true
+
+  - type: textarea
+    id: showcase_body
+    attributes:
+      label: "作品介绍、截图与蓝图片段 / Showcase Details, Screenshots & Blueprints"
+      description: "直接拖入游戏截图或录屏，并欢迎附上使用的加载器（Fabric / NeoForge）、版本号、建造思路或可复用的几何程序 JSON！"
+      placeholder: |
+        版本与加载器 / Version & Loader: Minecraft 1.21.1 + Fabric / NeoForge + Minecraft MCP 0.3.0
+        作品亮点 / Highlights: ...
+        （欢迎拖入截图或粘贴不含敏感信息的 program JSON / Drag-and-drop screenshots or paste sanitized program JSON）
+    validations:
+      required: true

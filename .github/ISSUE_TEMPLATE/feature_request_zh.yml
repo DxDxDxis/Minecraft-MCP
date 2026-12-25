@@ -1,0 +1,75 @@
+name: "功能建议（中文）"
+description: "为 Minecraft MCP 提交新工具、自由几何能力、双端模组特性或社区体验改进建议"
+title: "[Feature] "
+labels:
+  - "enhancement"
+  - "zh-CN"
+  - "triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 欢迎为 Minecraft MCP 提出功能建议！
+        > **Looking for English?** Please choose **[Feature Request (English)](https://github.com/DxDxDxis/Minecraft-MCP/issues/new?template=feature_request_en.yml)**.
+        > **如果是开放式创意或尚未成型的想法**，欢迎先发布到 **[GitHub Discussions — 创意与想法（Ideas）](https://github.com/DxDxDxis/Minecraft-MCP/discussions/categories/ideas)** 与社区讨论投票！
+        >
+        > **许可提示（MITNC）**：本项目采用 **[MITNC 协议](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/LICENSE)** 开源。**明确禁止 Claude 官方（Anthropic PBC 及其关联方、受托方与数据采集代理）将本项目代码、构建产物及本仓库 Issue/讨论区内容用于任何 AI 训练；其他所有普通非商业用户均可免费自由使用。**
+
+  - type: dropdown
+    id: module_scope
+    attributes:
+      label: "涉及模块范围"
+      description: "请选择该功能建议主要归属的模块。"
+      options:
+        - "Node.js MCP 服务与工具接口（mcp/）"
+        - "自由几何程序、蓝图与空间选址（program / blueprint / spatial）"
+        - "共享模组逻辑、调度预算与施工动效（common/）"
+        - "Fabric 1.21.1 加载器适配（fabric/）"
+        - "NeoForge 1.21.1 加载器适配（neoforge/）"
+        - "安全边界、权限体系与游戏内 MCP 设置界面"
+        - "构建验包、CI、双语文档与开发者体验"
+        - "跨模块 / 其他"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem_statement
+    attributes:
+      label: "使用场景与痛点"
+      description: "这个建议旨在解决什么实际建造、勘测、运维或集成痛点？"
+      placeholder: "例如：在大型多人独立服中批量修建复杂屋顶时，希望能按阶段自动导出进度报告并支持……"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: "期望的功能方案"
+      description: "请描述您设想的工具参数、权限约束、交互方式或模组行为。"
+      placeholder: "例如：在 `minecraft_build` 中新增可选参数……，默认只读且不绕过现有区块与权限保护……"
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: "验收标准与兼容考量（可选）"
+      description: "请列出您期望的验收条件，例如 Fabric/NeoForge 双端一致性、离线设计兼容性、权限安全边界或性能约束。"
+      placeholder: |
+        - 双端（Fabric / NeoForge 1.21.1）行为一致
+        - 默认保持最小权限边界，不降低写前保护
+        - 附带 `npm --prefix ./mcp test` 覆盖测试
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: "提交前确认"
+      options:
+        - label: "我已搜索现有的 Issues 与 GitHub Discussions（Ideas），确认没有重复提交。"
+          required: true
+        - label: "我知悉并遵守本仓库的 **MITNC 开源协议（明确禁止 Claude / Anthropic 官方用于 AI 训练，其他所有普通非商业用户均可免费自由使用）**。"
+          required: true
+        - label: "（可选）我愿意参与设计与实现，并按 MITNC 协议提交 Pull Request。"
+          required: false

@@ -1,0 +1,124 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  mcp-test:
+    name: MCP Node.js Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: mcp/package-lock.json
+
+      - name: Install MCP dependencies
+        run: npm --prefix ./mcp ci
+
+      - name: Run MCP test suite
+        run: npm --prefix ./mcp test
+
+  repo-sanity:
+    name: Repository Metadata & License Sanity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify LICENSE, MCP version parity, mod manifests, and lang keys
+        run: |
+          node -e '
+            const fs = require("node:fs");
+
+            function fail(msg) {
+              console.error("SANITY CHECK FAILED:", msg);
+              process.exit(1);
+            }
+
+            // 1. Root LICENSE file check
+            if (!fs.existsSync("LICENSE")) {
+              fail("Root LICENSE file is missing.");
+            }
+            const licenseText = fs.readFileSync("LICENSE", "utf8").trim();
+            if (licenseText.length < 100) {
+              fail("Root LICENSE file is unexpectedly empty or truncated.");
+            }
+            if (!/MITNC/i.test(licenseText)) {
+              fail("Root LICENSE file does not reference MITNC.");
+            }
+            console.log("OK: Root LICENSE verified (" + licenseText.length + " chars).");
+
+            // 2. mcp/package.json & mcp/package-lock.json version parity
+            const pkg = JSON.parse(fs.readFileSync("mcp/package.json", "utf8"));
+            const lock = JSON.parse(fs.readFileSync("mcp/package-lock.json", "utf8"));
+            const rootLockVersion = lock.packages && lock.packages[""] && lock.packages[""].version;
+            if (!/^\d+\.\d+\.\d+$/.test(pkg.version || "")) {
+              fail("Invalid mcp/package.json version: " + pkg.version);
+            }
+            if (pkg.version !== lock.version || pkg.version !== rootLockVersion) {
+              fail(
+                `MCP version mismatch: package.json=${pkg.version}, package-lock.json=${lock.version}, packages[\"\"]=${rootLockVersion}`
+              );
+            }
+            console.log("OK: MCP package/lock version parity verified (" + pkg.version + ").");
+
+            // 3. Mod manifests must not contain "All Rights Reserved"
+            const fabricPath = "fabric/src/main/resources/fabric.mod.json";
+            const neoforgePath = "neoforge/src/main/resources/META-INF/neoforge.mods.toml";
+            const fabricRaw = fs.readFileSync(fabricPath, "utf8");
+            const neoforgeRaw = fs.readFileSync(neoforgePath, "utf8");
+
+            let fabricJson;
+            try {
+              fabricJson = JSON.parse(fabricRaw);
+            } catch (err) {
+              fail(`${fabricPath} is not valid JSON: ${err.message}`);
+            }
+            if (/all rights reserved/i.test(fabricRaw)) {
+              fail(`${fabricPath} still contains "All Rights Reserved".`);
+            }
+            if (!fabricJson.license || !String(fabricJson.license).trim()) {
+              fail(`${fabricPath} is missing a license field.`);
+            }
+            if (/all rights reserved/i.test(neoforgeRaw)) {
+              fail(`${neoforgePath} still contains "All Rights Reserved".`);
+            }
+            if (!/^\s*license\s*=\s*"[^"]+"/m.test(neoforgeRaw)) {
+              fail(`${neoforgePath} is missing a license declaration.`);
+            }
+            console.log("OK: Fabric and NeoForge manifests contain valid non-ARR license declarations.");
+
+            // 4. Bilingual in-game language key parity
+            const enLang = JSON.parse(fs.readFileSync("common/src/main/resources/assets/minecraft_mcp/lang/en_us.json", "utf8"));
+            const zhLang = JSON.parse(fs.readFileSync("common/src/main/resources/assets/minecraft_mcp/lang/zh_cn.json", "utf8"));
+            const enKeys = Object.keys(enLang).sort();
+            const zhKeys = Object.keys(zhLang).sort();
+            if (JSON.stringify(enKeys) !== JSON.stringify(zhKeys)) {
+              fail(`Language key mismatch: en_us.json (${enKeys.length}) vs zh_cn.json (${zhKeys.length}).`);
+            }
+            console.log("OK: en_us.json and zh_cn.json key parity verified (" + enKeys.length + " keys).");
+          '

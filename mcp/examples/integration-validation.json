@@ -1,0 +1,1424 @@
+[
+  {
+    "loader": "fabric",
+    "loaderVersion": "0.16.9",
+    "world": "validation",
+    "players": 0,
+    "worldSession": "dc7d877d-b4c3-45d5-8baf-4d358ca2a8ce",
+    "limits": {
+      "requestBytes": 1000000,
+      "maxFillBlocks": 100000,
+      "fillBlocksPerTick": 1024,
+      "maxScanBlocks": 3000,
+      "scanStep": 1,
+      "synchronousFillBlocks": 4096,
+      "scanDetails": false,
+      "adaptive": true,
+      "incremental": false,
+      "tickBudgetMs": 7
+    },
+    "checkedAt": "2026-12-24T12:14:37.412Z",
+    "cabin": {
+      "taskId": "9bc2fe46-7f08-4ff2-ad15-e7cabca1ce3a",
+      "origin": {
+        "x": -7,
+        "y": -60,
+        "z": -15
+      },
+      "rotation": 0,
+      "changed": 1113,
+      "verified": 1113,
+      "firstWriteMs": 69.7809,
+      "writeFinishedMs": 914.5326,
+      "verificationFinishedMs": 1062.5119,
+      "toolElapsedMs": 1307.0351,
+      "http": 39,
+      "structure": {
+        "ok": true,
+        "snapshotId": "3d9fa502-5761-4197-ae2f-f61479c42558",
+        "kind": "snapshot",
+        "dimension": "minecraft:overworld",
+        "worldSession": "dc7d877d-b4c3-45d5-8baf-4d358ca2a8ce",
+        "from": [
+          -7,
+          -61,
+          -15
+        ],
+        "to": [
+          7,
+          -42,
+          0
+        ],
+        "count": 4800,
+        "known": 4800,
+        "unknown": 0,
+        "coverage": 1,
+        "missingChunks": [],
+        "sampledTicks": [
+          6834,
+          6834
+        ],
+        "capturedAt": "2026-12-24T12:14:38.693Z",
+        "requests": 4,
+        "support": {
+          "checked": 172,
+          "supported": 172
+        },
+        "clearanceCount": 50,
+        "paths": [
+          {
+            "name": "entry",
+            "at": [
+              0,
+              -59,
+              -2
+            ],
+            "kind": "entry",
+            "reachable": true,
+            "returnable": true,
+            "distance": 2,
+            "openDoors": [],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -1.5
+              ]
+            ],
+            "waypointCount": 3
+          },
+          {
+            "name": "楼梯平台 2",
+            "at": [
+              3,
+              -55,
+              -11
+            ],
+            "kind": "landing",
+            "reachable": true,
+            "returnable": true,
+            "distance": 14,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -5.5
+              ],
+              [
+                3.5,
+                -55,
+                -9.5
+              ],
+              [
+                3.5,
+                -55,
+                -10.5
+              ]
+            ],
+            "waypointCount": 7
+          },
+          {
+            "name": "1 层客厅与厨房",
+            "at": [
+              0,
+              -59,
+              -5
+            ],
+            "kind": "room",
+            "reachable": true,
+            "returnable": true,
+            "distance": 5,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -4.5
+              ]
+            ],
+            "waypointCount": 3
+          },
+          {
+            "name": "1 层储物",
+            "at": [
+              -4,
+              -59,
+              -9
+            ],
+            "kind": "interaction",
+            "reachable": true,
+            "returnable": true,
+            "distance": 13,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -8.5
+              ],
+              [
+                -3.5,
+                -59,
+                -8.5
+              ]
+            ],
+            "waypointCount": 4
+          },
+          {
+            "name": "1 层工作台",
+            "at": [
+              -1,
+              -59,
+              -12
+            ],
+            "kind": "interaction",
+            "reachable": true,
+            "returnable": true,
+            "distance": 13,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -11.5
+              ],
+              [
+                -0.5,
+                -59,
+                -11.5
+              ]
+            ],
+            "waypointCount": 4
+          },
+          {
+            "name": "厨房炉灶",
+            "at": [
+              -4,
+              -59,
+              -12
+            ],
+            "kind": "interaction",
+            "reachable": true,
+            "returnable": true,
+            "distance": 16,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -11.5
+              ],
+              [
+                -3.5,
+                -59,
+                -11.5
+              ]
+            ],
+            "waypointCount": 4
+          },
+          {
+            "name": "2 层卧室",
+            "at": [
+              0,
+              -55,
+              -5
+            ],
+            "kind": "room",
+            "reachable": true,
+            "returnable": true,
+            "distance": 20,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -5.5
+              ],
+              [
+                3.5,
+                -55.5,
+                -9
+              ],
+              [
+                3,
+                -55,
+                -9
+              ],
+              [
+                3,
+                -55,
+                -4.5
+              ],
+              [
+                0.5,
+                -55,
+                -4.5
+              ]
+            ],
+            "waypointCount": 9
+          },
+          {
+            "name": "2 层储物",
+            "at": [
+              -4,
+              -55,
+              -9
+            ],
+            "kind": "interaction",
+            "reachable": true,
+            "returnable": true,
+            "distance": 22,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -5.5
+              ],
+              [
+                3.5,
+                -55,
+                -9.5
+              ],
+              [
+                3.5,
+                -55,
+                -10
+              ],
+              [
+                2,
+                -55,
+                -10
+              ],
+              [
+                2,
+                -55,
+                -8.5
+              ],
+              [
+                -3.5,
+                -55,
+                -8.5
+              ]
+            ],
+            "waypointCount": 10
+          },
+          {
+            "name": "2 层工作台",
+            "at": [
+              -1,
+              -55,
+              -12
+            ],
+            "kind": "interaction",
+            "reachable": true,
+            "returnable": true,
+            "distance": 19,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -5.5
+              ],
+              [
+                3.5,
+                -55,
+                -9.5
+              ],
+              [
+                3.5,
+                -55,
+                -11.5
+              ],
+              [
+                -0.5,
+                -55,
+                -11.5
+              ]
+            ],
+            "waypointCount": 8
+          },
+          {
+            "name": "2 层床侧",
+            "at": [
+              -3,
+              -55,
+              -11
+            ],
+            "kind": "interaction",
+            "reachable": true,
+            "returnable": true,
+            "distance": 20,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -5.5
+              ],
+              [
+                3.5,
+                -55,
+                -9.5
+              ],
+              [
+                3.5,
+                -55,
+                -10.5
+              ],
+              [
+                -2.5,
+                -55,
+                -10.5
+              ]
+            ],
+            "waypointCount": 8
+          }
+        ],
+        "pathsChecked": true,
+        "issueCount": 0,
+        "issues": [],
+        "evidence": "server_collision_shapes",
+        "visualVerified": false
+      }
+    },
+    "repeat": {
+      "changed": 0,
+      "correct": 1113
+    },
+    "gap": {
+      "missing": [
+        0,
+        120
+      ],
+      "oldestCursor": 121,
+      "nextCursor": 123
+    },
+    "undo": {
+      "changed": 1113,
+      "conflicts": 0,
+      "verified": 1113
+    },
+    "unbound": "foundation_not_found",
+    "upload": {
+      "outOfOrder": true,
+      "duplicate": true,
+      "conflictRejected": true,
+      "incompleteRejected": true,
+      "commitReplay": true
+    },
+    "sessionRejected": "session_changed",
+    "cancel": {
+      "pausedAt": 0,
+      "cancelledAt": 0,
+      "restored": 0
+    },
+    "selectiveUndo": {
+      "changed": 1,
+      "conflicts": 2,
+      "emeralds": 3
+    },
+    "command": {
+      "confirmed": true,
+      "actual": 1,
+      "failure": "command_unconfirmed"
+    },
+    "repair": {
+      "previewChanged": 0,
+      "previewStatus": "failed",
+      "differences": 1,
+      "repaired": 1,
+      "verified": true
+    },
+    "mixed5000": {
+      "runs": [
+        {
+          "warmup": true,
+          "firstWriteMs": 250.7249,
+          "writeFinishedMs": 1005.7943,
+          "verificationFinishedMs": 1349.1875,
+          "totalMs": 1468.8998000000001,
+          "metrics": {
+            "changed": 0,
+            "budget": 1024,
+            "active": 0,
+            "queueMs": 0.0011,
+            "averageMspt": 0.697283,
+            "p95Mspt": 1.2553,
+            "visited": 0,
+            "maxMspt": 20.7916
+          }
+        },
+        {
+          "warmup": false,
+          "firstWriteMs": 250.3998,
+          "writeFinishedMs": 551.842,
+          "verificationFinishedMs": 850.4941,
+          "totalMs": 918.4921999999997,
+          "metrics": {
+            "changed": 0,
+            "budget": 1024,
+            "active": 0,
+            "queueMs": 0.352,
+            "averageMspt": 0.286988,
+            "p95Mspt": 0.402,
+            "visited": 904,
+            "maxMspt": 1.9614
+          }
+        },
+        {
+          "warmup": false,
+          "firstWriteMs": 226.9472,
+          "writeFinishedMs": 529.2782,
+          "verificationFinishedMs": 826.8697,
+          "totalMs": 900.0110999999997,
+          "metrics": {
+            "changed": 0,
+            "budget": 1024,
+            "active": 0,
+            "queueMs": 0.2889,
+            "averageMspt": 0.275633,
+            "p95Mspt": 0.3269,
+            "visited": 904,
+            "maxMspt": 1.9614
+          }
+        },
+        {
+          "warmup": false,
+          "firstWriteMs": 229.9598,
+          "writeFinishedMs": 483.3722,
+          "verificationFinishedMs": 780.5792,
+          "totalMs": 882.6380000000008,
+          "metrics": {
+            "changed": 0,
+            "budget": 1024,
+            "active": 0,
+            "queueMs": 0.0004,
+            "averageMspt": 0.521828,
+            "p95Mspt": 1.0492,
+            "visited": 0,
+            "maxMspt": 17.1802
+          }
+        }
+      ],
+      "medianWriteMs": 529.2782
+    }
+  },
+  {
+    "loader": "neoforge",
+    "loaderVersion": "21.1.268",
+    "world": "validation",
+    "players": 0,
+    "worldSession": "b7f5dde9-4bda-4e2e-8588-edfb052c7e4d",
+    "limits": {
+      "incremental": false,
+      "tickBudgetMs": 7,
+      "requestBytes": 1000000,
+      "maxFillBlocks": 100000,
+      "fillBlocksPerTick": 1024,
+      "maxScanBlocks": 3000,
+      "scanStep": 1,
+      "synchronousFillBlocks": 4096,
+      "scanDetails": false,
+      "adaptive": true
+    },
+    "checkedAt": "2026-12-24T12:14:49.467Z",
+    "cabin": {
+      "taskId": "f8c0b80d-c668-4416-86c5-d6ea27591f17",
+      "origin": {
+        "x": -7,
+        "y": -60,
+        "z": -15
+      },
+      "rotation": 0,
+      "changed": 1113,
+      "verified": 1113,
+      "firstWriteMs": 53.4397,
+      "writeFinishedMs": 404.0445,
+      "verificationFinishedMs": 552.8683,
+      "toolElapsedMs": 681.8812999999991,
+      "http": 32,
+      "structure": {
+        "ok": true,
+        "snapshotId": "7a7cae5e-b85b-478e-8e67-3a1efe747875",
+        "kind": "snapshot",
+        "dimension": "minecraft:overworld",
+        "worldSession": "b7f5dde9-4bda-4e2e-8588-edfb052c7e4d",
+        "from": [
+          -7,
+          -61,
+          -15
+        ],
+        "to": [
+          7,
+          -42,
+          0
+        ],
+        "count": 4800,
+        "known": 4800,
+        "unknown": 0,
+        "coverage": 1,
+        "missingChunks": [],
+        "sampledTicks": [
+          7982,
+          7982
+        ],
+        "capturedAt": "2026-12-24T12:14:50.114Z",
+        "requests": 4,
+        "support": {
+          "checked": 172,
+          "supported": 172
+        },
+        "clearanceCount": 50,
+        "paths": [
+          {
+            "name": "entry",
+            "at": [
+              0,
+              -59,
+              -2
+            ],
+            "kind": "entry",
+            "reachable": true,
+            "returnable": true,
+            "distance": 2,
+            "openDoors": [],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -1.5
+              ]
+            ],
+            "waypointCount": 3
+          },
+          {
+            "name": "楼梯平台 2",
+            "at": [
+              3,
+              -55,
+              -11
+            ],
+            "kind": "landing",
+            "reachable": true,
+            "returnable": true,
+            "distance": 14,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -5.5
+              ],
+              [
+                3.5,
+                -55,
+                -9.5
+              ],
+              [
+                3.5,
+                -55,
+                -10.5
+              ]
+            ],
+            "waypointCount": 7
+          },
+          {
+            "name": "1 层客厅与厨房",
+            "at": [
+              0,
+              -59,
+              -5
+            ],
+            "kind": "room",
+            "reachable": true,
+            "returnable": true,
+            "distance": 5,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -4.5
+              ]
+            ],
+            "waypointCount": 3
+          },
+          {
+            "name": "1 层储物",
+            "at": [
+              -4,
+              -59,
+              -9
+            ],
+            "kind": "interaction",
+            "reachable": true,
+            "returnable": true,
+            "distance": 13,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -8.5
+              ],
+              [
+                -3.5,
+                -59,
+                -8.5
+              ]
+            ],
+            "waypointCount": 4
+          },
+          {
+            "name": "1 层工作台",
+            "at": [
+              -1,
+              -59,
+              -12
+            ],
+            "kind": "interaction",
+            "reachable": true,
+            "returnable": true,
+            "distance": 13,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -11.5
+              ],
+              [
+                -0.5,
+                -59,
+                -11.5
+              ]
+            ],
+            "waypointCount": 4
+          },
+          {
+            "name": "厨房炉灶",
+            "at": [
+              -4,
+              -59,
+              -12
+            ],
+            "kind": "interaction",
+            "reachable": true,
+            "returnable": true,
+            "distance": 16,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -11.5
+              ],
+              [
+                -3.5,
+                -59,
+                -11.5
+              ]
+            ],
+            "waypointCount": 4
+          },
+          {
+            "name": "2 层卧室",
+            "at": [
+              0,
+              -55,
+              -5
+            ],
+            "kind": "room",
+            "reachable": true,
+            "returnable": true,
+            "distance": 20,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -5.5
+              ],
+              [
+                3.5,
+                -55.5,
+                -9
+              ],
+              [
+                3,
+                -55,
+                -9
+              ],
+              [
+                3,
+                -55,
+                -4.5
+              ],
+              [
+                0.5,
+                -55,
+                -4.5
+              ]
+            ],
+            "waypointCount": 9
+          },
+          {
+            "name": "2 层储物",
+            "at": [
+              -4,
+              -55,
+              -9
+            ],
+            "kind": "interaction",
+            "reachable": true,
+            "returnable": true,
+            "distance": 22,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -5.5
+              ],
+              [
+                3.5,
+                -55,
+                -9.5
+              ],
+              [
+                3.5,
+                -55,
+                -10
+              ],
+              [
+                2,
+                -55,
+                -10
+              ],
+              [
+                2,
+                -55,
+                -8.5
+              ],
+              [
+                -3.5,
+                -55,
+                -8.5
+              ]
+            ],
+            "waypointCount": 10
+          },
+          {
+            "name": "2 层工作台",
+            "at": [
+              -1,
+              -55,
+              -12
+            ],
+            "kind": "interaction",
+            "reachable": true,
+            "returnable": true,
+            "distance": 19,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -5.5
+              ],
+              [
+                3.5,
+                -55,
+                -9.5
+              ],
+              [
+                3.5,
+                -55,
+                -11.5
+              ],
+              [
+                -0.5,
+                -55,
+                -11.5
+              ]
+            ],
+            "waypointCount": 8
+          },
+          {
+            "name": "2 层床侧",
+            "at": [
+              -3,
+              -55,
+              -11
+            ],
+            "kind": "interaction",
+            "reachable": true,
+            "returnable": true,
+            "distance": 20,
+            "openDoors": [
+              [
+                0,
+                -59,
+                -3
+              ]
+            ],
+            "waypoints": [
+              [
+                0.5,
+                -60,
+                0.5
+              ],
+              [
+                0.5,
+                -59,
+                -0.5
+              ],
+              [
+                0.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -3.5
+              ],
+              [
+                3.5,
+                -59,
+                -5.5
+              ],
+              [
+                3.5,
+                -55,
+                -9.5
+              ],
+              [
+                3.5,
+                -55,
+                -10.5
+              ],
+              [
+                -2.5,
+                -55,
+                -10.5
+              ]
+            ],
+            "waypointCount": 8
+          }
+        ],
+        "pathsChecked": true,
+        "issueCount": 0,
+        "issues": [],
+        "evidence": "server_collision_shapes",
+        "visualVerified": false
+      }
+    },
+    "repeat": {
+      "changed": 0,
+      "correct": 1113
+    },
+    "gap": {
+      "missing": [
+        0,
+        2356
+      ],
+      "oldestCursor": 2357,
+      "nextCursor": 2359
+    },
+    "undo": {
+      "changed": 1113,
+      "conflicts": 0,
+      "verified": 1113
+    },
+    "unbound": "foundation_not_found",
+    "upload": {
+      "outOfOrder": true,
+      "duplicate": true,
+      "conflictRejected": true,
+      "incompleteRejected": true,
+      "commitReplay": true
+    },
+    "sessionRejected": "session_changed",
+    "cancel": {
+      "pausedAt": 0,
+      "cancelledAt": 0,
+      "restored": 0
+    },
+    "selectiveUndo": {
+      "changed": 1,
+      "conflicts": 2,
+      "emeralds": 3
+    },
+    "command": {
+      "confirmed": true,
+      "actual": 1,
+      "failure": "command_unconfirmed"
+    },
+    "repair": {
+      "previewChanged": 0,
+      "previewStatus": "failed",
+      "differences": 1,
+      "repaired": 1,
+      "verified": true
+    },
+    "mixed5000": {
+      "runs": [
+        {
+          "warmup": true,
+          "firstWriteMs": 212.5518,
+          "writeFinishedMs": 912.2487,
+          "verificationFinishedMs": 1212.3363,
+          "totalMs": 1290.4995999999992,
+          "metrics": {
+            "changed": 0,
+            "budget": 1024,
+            "active": 0,
+            "queueMs": 0.5839,
+            "averageMspt": 0.579486,
+            "p95Mspt": 1.9784,
+            "visited": 904,
+            "maxMspt": 15.9711
+          }
+        },
+        {
+          "warmup": false,
+          "firstWriteMs": 208.5593,
+          "writeFinishedMs": 508.1363,
+          "verificationFinishedMs": 807.5053,
+          "totalMs": 900.0857999999971,
+          "metrics": {
+            "changed": 0,
+            "budget": 1024,
+            "active": 0,
+            "queueMs": 0.0013,
+            "averageMspt": 0.248056,
+            "p95Mspt": 0.339,
+            "visited": 0,
+            "maxMspt": 3.1712
+          }
+        },
+        {
+          "warmup": false,
+          "firstWriteMs": 244.7367,
+          "writeFinishedMs": 500.464,
+          "verificationFinishedMs": 795.2988,
+          "totalMs": 905.9118999999992,
+          "metrics": {
+            "changed": 0,
+            "budget": 1024,
+            "active": 0,
+            "queueMs": 0.0006,
+            "averageMspt": 0.209373,
+            "p95Mspt": 0.2992,
+            "visited": 0,
+            "maxMspt": 1.3019
+          }
+        },
+        {
+          "warmup": false,
+          "firstWriteMs": 234.3045,
+          "writeFinishedMs": 586.7989,
+          "verificationFinishedMs": 884.9197,
+          "totalMs": 968.4850000000006,
+          "metrics": {
+            "changed": 0,
+            "budget": 1024,
+            "active": 0,
+            "queueMs": 0.0004,
+            "averageMspt": 0.233685,
+            "p95Mspt": 0.2611,
+            "visited": 0,
+            "maxMspt": 3.2989
+          }
+        }
+      ],
+      "medianWriteMs": 508.1363
+    }
+  }
+]

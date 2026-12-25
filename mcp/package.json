@@ -1,0 +1,39 @@
+{
+  "name": "minecraft-mcp",
+  "version": "0.3.0",
+  "private": true,
+  "description": "One MCP server for Minecraft Fabric and NeoForge bridges",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "DxDxDxis",
+  "homepage": "https://github.com/DxDxDxis/Minecraft-MCP#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DxDxDxis/Minecraft-MCP.git",
+    "directory": "mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/DxDxDxis/Minecraft-MCP/issues"
+  },
+  "keywords": [
+    "minecraft",
+    "mcp",
+    "model-context-protocol",
+    "fabric",
+    "neoforge",
+    "ai-agent"
+  ],
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test test/*.test.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
+    "integration": "node scripts/integration.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  }
+}

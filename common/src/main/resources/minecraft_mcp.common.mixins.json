@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.minecraftmcp.common.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ChangeCaptureMixin", "PlayerIntentMixin"],
+  "client": ["CaptureCameraMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

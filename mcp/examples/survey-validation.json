@@ -1,0 +1,996 @@
+{
+  "recordedAt": "2026-12-24T12:07:27.418Z",
+  "minecraft": "1.21.1",
+  "loader": "fabric",
+  "loaderVersion": "0.16.9",
+  "world": "validation",
+  "players": 1,
+  "mode": "MCP SDK in-memory transport to real HTTP game bridge, dedicated isolated server",
+  "worldSession": "3db316f3-8abf-4400-81c5-ca0ac8387111",
+  "maxScanBlocks": 3000,
+  "writeBounds": {
+    "from": {
+      "x": 2,
+      "y": -60,
+      "z": 4
+    },
+    "to": {
+      "x": 16,
+      "y": -50,
+      "z": 16
+    }
+  },
+  "initialAir": 2145,
+  "T04": {
+    "gaps": {
+      "ok": true,
+      "snapshotId": "01a96d32-4639-4ff3-9f41-cb28bd346455",
+      "kind": "snapshot",
+      "dimension": "minecraft:overworld",
+      "worldSession": "3db316f3-8abf-4400-81c5-ca0ac8387111",
+      "from": [
+        -128,
+        64,
+        1
+      ],
+      "to": [
+        128,
+        64,
+        1
+      ],
+      "count": 257,
+      "known": 208,
+      "unknown": 49,
+      "coverage": 0.8093385214007782,
+      "missingChunks": [
+        [
+          -8,
+          0
+        ],
+        [
+          -7,
+          0
+        ],
+        [
+          -6,
+          0
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      "sampledTicks": [
+        9220,
+        9221
+      ],
+      "capturedAt": "2026-12-24T12:07:27.422Z",
+      "requests": 17,
+      "materials": {
+        "minecraft:air": 208
+      },
+      "materialCount": 1,
+      "detailTool": "minecraft_read_snapshot",
+      "encoding": "xyz-rle-v1",
+      "palette": [
+        {
+          "block": "minecraft:air",
+          "state": {},
+          "collision": [],
+          "sturdy": false,
+          "replaceable": true,
+          "air": true,
+          "blockEntity": false,
+          "fluid": ""
+        }
+      ],
+      "runs": [
+        [
+          -1,
+          48
+        ],
+        [
+          0,
+          208
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "cursor": 0,
+      "pageCount": 257,
+      "nextCursor": null
+    },
+    "legacyLimit": {
+      "message": "limit_exceeded: 3000",
+      "ok": false,
+      "error": "limit_exceeded"
+    },
+    "tiled": {
+      "ok": true,
+      "snapshotId": "f9b7d2ac-59be-43e9-acdb-2ca1804ae385",
+      "kind": "snapshot",
+      "dimension": "minecraft:overworld",
+      "worldSession": "3db316f3-8abf-4400-81c5-ca0ac8387111",
+      "from": [
+        0,
+        64,
+        0
+      ],
+      "to": [
+        15,
+        79,
+        15
+      ],
+      "count": 4096,
+      "known": 4096,
+      "unknown": 0,
+      "coverage": 1,
+      "missingChunks": [],
+      "sampledTicks": [
+        9221,
+        9221
+      ],
+      "capturedAt": "2026-12-24T12:07:27.462Z",
+      "requests": 2,
+      "materials": {
+        "minecraft:air": 4096
+      },
+      "materialCount": 1,
+      "detailTool": "minecraft_read_snapshot",
+      "encoding": "xyz-rle-v1",
+      "palette": [
+        {
+          "block": "minecraft:air",
+          "state": {},
+          "collision": [],
+          "sturdy": false,
+          "replaceable": true,
+          "air": true,
+          "blockEntity": false,
+          "fluid": ""
+        }
+      ],
+      "runs": [
+        [
+          0,
+          4096
+        ]
+      ],
+      "cursor": 0,
+      "pageCount": 4096,
+      "nextCursor": null
+    },
+    "ambiguous": {
+      "ok": false,
+      "error": "foundation_ambiguous",
+      "snapshotId": "4151ab8f-09a2-4314-bf15-6452dd3346b8",
+      "kind": "snapshot",
+      "dimension": "minecraft:overworld",
+      "worldSession": "3db316f3-8abf-4400-81c5-ca0ac8387111",
+      "from": [
+        1,
+        -63,
+        1
+      ],
+      "to": [
+        15,
+        -57,
+        15
+      ],
+      "count": 1575,
+      "known": 1575,
+      "unknown": 0,
+      "coverage": 1,
+      "missingChunks": [],
+      "sampledTicks": [
+        9223,
+        9223
+      ],
+      "capturedAt": "2026-12-24T12:07:27.560Z",
+      "requests": 1,
+      "candidates": [
+        {
+          "origin": {
+            "x": 4,
+            "y": -59,
+            "z": 6
+          },
+          "rotation": 0,
+          "width": 3,
+          "depth": 3,
+          "from": [
+            4,
+            -60,
+            6
+          ],
+          "to": [
+            6,
+            -60,
+            8
+          ],
+          "area": 9,
+          "coverage": 1,
+          "closed": true,
+          "hitInside": false,
+          "edgeUnknown": false,
+          "overhead": 0,
+          "unknownAbove": false,
+          "materialCounts": {
+            "minecraft:yellow_concrete": 9
+          },
+          "sizeMatches": true,
+          "supports": [],
+          "fillBlocks": 0
+        },
+        {
+          "origin": {
+            "x": 11,
+            "y": -59,
+            "z": 6
+          },
+          "rotation": 0,
+          "width": 3,
+          "depth": 3,
+          "from": [
+            11,
+            -60,
+            6
+          ],
+          "to": [
+            13,
+            -60,
+            8
+          ],
+          "area": 9,
+          "coverage": 1,
+          "closed": true,
+          "hitInside": false,
+          "edgeUnknown": false,
+          "overhead": 0,
+          "unknownAbove": false,
+          "materialCounts": {
+            "minecraft:yellow_concrete": 9
+          },
+          "sizeMatches": true,
+          "supports": [],
+          "fillBlocks": 0
+        }
+      ],
+      "evidence": "connected_sturdy_layer",
+      "writePerformed": false
+    },
+    "hit": {
+      "ok": true,
+      "snapshotId": "869d5116-12db-436d-a3f7-1c2a9e61026e",
+      "kind": "snapshot",
+      "dimension": "minecraft:overworld",
+      "worldSession": "3db316f3-8abf-4400-81c5-ca0ac8387111",
+      "from": [
+        1,
+        -64,
+        1
+      ],
+      "to": [
+        15,
+        -58,
+        15
+      ],
+      "count": 1575,
+      "known": 1575,
+      "unknown": 0,
+      "coverage": 1,
+      "missingChunks": [],
+      "sampledTicks": [
+        9223,
+        9223
+      ],
+      "capturedAt": "2026-12-24T12:07:27.570Z",
+      "requests": 1,
+      "candidates": [
+        {
+          "origin": {
+            "x": 4,
+            "y": -59,
+            "z": 6
+          },
+          "rotation": 0,
+          "width": 3,
+          "depth": 3,
+          "from": [
+            4,
+            -60,
+            6
+          ],
+          "to": [
+            6,
+            -60,
+            8
+          ],
+          "area": 9,
+          "coverage": 1,
+          "closed": true,
+          "hitInside": true,
+          "edgeUnknown": false,
+          "overhead": 0,
+          "unknownAbove": false,
+          "materialCounts": {
+            "minecraft:yellow_concrete": 9
+          },
+          "sizeMatches": true,
+          "supports": [],
+          "fillBlocks": 0
+        }
+      ],
+      "evidence": "connected_sturdy_layer",
+      "writePerformed": false
+    },
+    "afterReadNonAir": 18
+  },
+  "T05": {
+    "layout": {
+      "edits": [
+        {
+          "at": [
+            8,
+            -60,
+            10
+          ]
+        },
+        {
+          "at": [
+            8,
+            -60,
+            9
+          ]
+        },
+        {
+          "at": [
+            8,
+            -60,
+            6
+          ]
+        },
+        {
+          "at": [
+            8,
+            -59,
+            6
+          ]
+        },
+        {
+          "at": [
+            8,
+            -58,
+            6
+          ]
+        },
+        {
+          "at": [
+            8,
+            -59,
+            8
+          ]
+        },
+        {
+          "at": [
+            8,
+            -58,
+            7
+          ]
+        }
+      ],
+      "supports": [
+        [
+          8,
+          -58,
+          6
+        ]
+      ],
+      "entry": [
+        8,
+        -59,
+        10
+      ],
+      "targets": [
+        {
+          "name": "upper landing",
+          "kind": "landing",
+          "at": [
+            8,
+            -57,
+            6
+          ]
+        }
+      ],
+      "keepClear": [
+        {
+          "from": [
+            8,
+            -58,
+            8
+          ],
+          "to": [
+            8,
+            -57,
+            8
+          ],
+          "reason": "stairs headroom"
+        }
+      ]
+    },
+    "baseline": {
+      "ok": true,
+      "snapshotId": "1160784b-6150-459c-bb8e-3ea240c4a123",
+      "kind": "snapshot",
+      "dimension": "minecraft:overworld",
+      "worldSession": "3db316f3-8abf-4400-81c5-ca0ac8387111",
+      "from": [
+        8,
+        -61,
+        6
+      ],
+      "to": [
+        8,
+        -54,
+        10
+      ],
+      "count": 40,
+      "known": 40,
+      "unknown": 0,
+      "coverage": 1,
+      "missingChunks": [],
+      "sampledTicks": [
+        9225,
+        9225
+      ],
+      "capturedAt": "2026-12-24T12:07:27.677Z",
+      "requests": 1,
+      "floors": [
+        {
+          "floorY": -61,
+          "standableCells": 1
+        },
+        {
+          "floorY": -60,
+          "standableCells": 2
+        },
+        {
+          "floorY": -58,
+          "standableCells": 1
+        }
+      ],
+      "rooms": [],
+      "doors": [],
+      "doorCount": 0,
+      "windows": [],
+      "windowCount": 0,
+      "paths": {
+        "ok": true,
+        "checked": true,
+        "visited": 9,
+        "paths": [
+          {
+            "name": "upper landing",
+            "at": [
+              8,
+              -57,
+              6
+            ],
+            "kind": "landing",
+            "reachable": true,
+            "returnable": true,
+            "distance": 4,
+            "openDoors": [],
+            "waypoints": [
+              [
+                8.5,
+                -59,
+                10.5
+              ],
+              [
+                8.5,
+                -59,
+                9.5
+              ],
+              [
+                8.5,
+                -57,
+                7.5
+              ],
+              [
+                8.5,
+                -57,
+                6.5
+              ]
+            ],
+            "waypointCount": 4
+          }
+        ],
+        "issues": []
+      },
+      "legend": "? unknown, space air, D door, = glass, > stairs, @ block entity, # solid, ~ fluid, . decoration",
+      "floorPlans": [
+        {
+          "y": -59,
+          "rows": [
+            "#",
+            " ",
+            ">",
+            " ",
+            " "
+          ]
+        },
+        {
+          "y": -57,
+          "rows": [
+            " ",
+            " ",
+            " ",
+            " ",
+            " "
+          ]
+        }
+      ],
+      "section": {
+        "axis": "x",
+        "at": 8,
+        "rows": [
+          "     ",
+          "     ",
+          "     ",
+          "     ",
+          "#>   ",
+          "# >  ",
+          "#  ##",
+          "#####"
+        ]
+      }
+    },
+    "verified": {
+      "ok": true,
+      "snapshotId": "23aa2f98-1c93-4af8-86a4-50aac858816c",
+      "kind": "snapshot",
+      "dimension": "minecraft:overworld",
+      "worldSession": "3db316f3-8abf-4400-81c5-ca0ac8387111",
+      "from": [
+        8,
+        -61,
+        6
+      ],
+      "to": [
+        8,
+        -55,
+        10
+      ],
+      "count": 35,
+      "known": 35,
+      "unknown": 0,
+      "coverage": 1,
+      "missingChunks": [],
+      "sampledTicks": [
+        9225,
+        9225
+      ],
+      "capturedAt": "2026-12-24T12:07:27.685Z",
+      "requests": 1,
+      "support": {
+        "checked": 1,
+        "supported": 1
+      },
+      "clearanceCount": 2,
+      "paths": [
+        {
+          "name": "upper landing",
+          "at": [
+            8,
+            -57,
+            6
+          ],
+          "kind": "landing",
+          "reachable": true,
+          "returnable": true,
+          "distance": 4,
+          "openDoors": [],
+          "waypoints": [
+            [
+              8.5,
+              -59,
+              10.5
+            ],
+            [
+              8.5,
+              -59,
+              9.5
+            ],
+            [
+              8.5,
+              -57,
+              7.5
+            ],
+            [
+              8.5,
+              -57,
+              6.5
+            ]
+          ],
+          "waypointCount": 4
+        }
+      ],
+      "pathsChecked": true,
+      "issueCount": 0,
+      "issues": [],
+      "evidence": "server_collision_shapes",
+      "visualVerified": false
+    },
+    "lowBeam": {
+      "ok": false,
+      "snapshotId": "8f808894-9787-4196-9da8-086a4db786da",
+      "kind": "snapshot",
+      "dimension": "minecraft:overworld",
+      "worldSession": "3db316f3-8abf-4400-81c5-ca0ac8387111",
+      "from": [
+        8,
+        -61,
+        6
+      ],
+      "to": [
+        8,
+        -55,
+        10
+      ],
+      "count": 35,
+      "known": 35,
+      "unknown": 0,
+      "coverage": 1,
+      "missingChunks": [],
+      "sampledTicks": [
+        9225,
+        9225
+      ],
+      "capturedAt": "2026-12-24T12:07:27.692Z",
+      "requests": 1,
+      "support": {
+        "checked": 1,
+        "supported": 1
+      },
+      "clearanceCount": 2,
+      "paths": [
+        {
+          "name": "upper landing",
+          "at": [
+            8,
+            -57,
+            6
+          ],
+          "reachable": false
+        }
+      ],
+      "pathsChecked": true,
+      "issueCount": 2,
+      "issues": [
+        {
+          "reason": "clearance_blocked",
+          "at": [
+            8,
+            -57,
+            8
+          ],
+          "suggestion": "Clear the reserved passage after checking for player changes.",
+          "block": "minecraft:stone",
+          "target": "stairs headroom"
+        },
+        {
+          "at": [
+            8,
+            -57,
+            8
+          ],
+          "reason": "low_headroom",
+          "block": "minecraft:stone",
+          "target": "upper landing",
+          "destination": [
+            8,
+            -57,
+            6
+          ],
+          "suggestion": "Raise the beam or widen the stair opening."
+        }
+      ],
+      "evidence": "server_collision_shapes",
+      "visualVerified": false
+    },
+    "blockedPath": {
+      "ok": true,
+      "snapshotId": "846373ad-a122-47f5-99c6-f7acec516078",
+      "kind": "snapshot",
+      "dimension": "minecraft:overworld",
+      "worldSession": "3db316f3-8abf-4400-81c5-ca0ac8387111",
+      "from": [
+        8,
+        -61,
+        6
+      ],
+      "to": [
+        8,
+        -54,
+        10
+      ],
+      "count": 40,
+      "known": 40,
+      "unknown": 0,
+      "coverage": 1,
+      "missingChunks": [],
+      "sampledTicks": [
+        9226,
+        9226
+      ],
+      "capturedAt": "2026-12-24T12:07:27.696Z",
+      "requests": 1,
+      "floors": [
+        {
+          "floorY": -61,
+          "standableCells": 1
+        },
+        {
+          "floorY": -60,
+          "standableCells": 2
+        },
+        {
+          "floorY": -58,
+          "standableCells": 1
+        },
+        {
+          "floorY": -57,
+          "standableCells": 1
+        }
+      ],
+      "rooms": [],
+      "doors": [],
+      "doorCount": 0,
+      "windows": [],
+      "windowCount": 0,
+      "paths": {
+        "ok": false,
+        "checked": true,
+        "visited": 3,
+        "paths": [
+          {
+            "name": "upper landing",
+            "at": [
+              8,
+              -57,
+              6
+            ],
+            "reachable": false
+          }
+        ],
+        "issues": [
+          {
+            "at": [
+              8,
+              -57,
+              8
+            ],
+            "reason": "low_headroom",
+            "block": "minecraft:stone",
+            "target": "upper landing",
+            "destination": [
+              8,
+              -57,
+              6
+            ],
+            "suggestion": "Raise the beam or widen the stair opening."
+          }
+        ]
+      },
+      "legend": "? unknown, space air, D door, = glass, > stairs, @ block entity, # solid, ~ fluid, . decoration",
+      "floorPlans": [
+        {
+          "y": -59,
+          "rows": [
+            "#",
+            " ",
+            ">",
+            " ",
+            " "
+          ]
+        },
+        {
+          "y": -57,
+          "rows": [
+            " ",
+            " ",
+            "#",
+            " ",
+            " "
+          ]
+        }
+      ],
+      "section": {
+        "axis": "x",
+        "at": 8,
+        "rows": [
+          "     ",
+          "     ",
+          "     ",
+          "  #  ",
+          "#>   ",
+          "# >  ",
+          "#  ##",
+          "#####"
+        ]
+      }
+    },
+    "hollow": {
+      "ok": false,
+      "snapshotId": "b59c39fb-8567-4544-aecc-62432446852d",
+      "kind": "snapshot",
+      "dimension": "minecraft:overworld",
+      "worldSession": "3db316f3-8abf-4400-81c5-ca0ac8387111",
+      "from": [
+        8,
+        -61,
+        6
+      ],
+      "to": [
+        8,
+        -55,
+        10
+      ],
+      "count": 35,
+      "known": 35,
+      "unknown": 0,
+      "coverage": 1,
+      "missingChunks": [],
+      "sampledTicks": [
+        9226,
+        9226
+      ],
+      "capturedAt": "2026-12-24T12:07:27.712Z",
+      "requests": 1,
+      "support": {
+        "checked": 1,
+        "supported": 0
+      },
+      "clearanceCount": 2,
+      "paths": [
+        {
+          "name": "upper landing",
+          "at": [
+            8,
+            -57,
+            6
+          ],
+          "kind": "landing",
+          "reachable": true,
+          "returnable": true,
+          "distance": 4,
+          "openDoors": [],
+          "waypoints": [
+            [
+              8.5,
+              -59,
+              10.5
+            ],
+            [
+              8.5,
+              -59,
+              9.5
+            ],
+            [
+              8.5,
+              -57,
+              7.5
+            ],
+            [
+              8.5,
+              -57,
+              6.5
+            ]
+          ],
+          "waypointCount": 4
+        }
+      ],
+      "pathsChecked": true,
+      "issueCount": 1,
+      "issues": [
+        {
+          "reason": "support_missing",
+          "at": [
+            8,
+            -59,
+            6
+          ],
+          "suggestion": "Restore solid support below this foundation.",
+          "block": "minecraft:air"
+        }
+      ],
+      "evidence": "server_collision_shapes",
+      "visualVerified": false
+    },
+    "repaired": {
+      "ok": true,
+      "snapshotId": "b8476d0c-f8c2-4d46-adad-9344d9b61482",
+      "kind": "snapshot",
+      "dimension": "minecraft:overworld",
+      "worldSession": "3db316f3-8abf-4400-81c5-ca0ac8387111",
+      "from": [
+        8,
+        -61,
+        6
+      ],
+      "to": [
+        8,
+        -55,
+        10
+      ],
+      "count": 35,
+      "known": 35,
+      "unknown": 0,
+      "coverage": 1,
+      "missingChunks": [],
+      "sampledTicks": [
+        9226,
+        9226
+      ],
+      "capturedAt": "2026-12-24T12:07:27.718Z",
+      "requests": 1,
+      "support": {
+        "checked": 1,
+        "supported": 1
+      },
+      "clearanceCount": 2,
+      "paths": [
+        {
+          "name": "upper landing",
+          "at": [
+            8,
+            -57,
+            6
+          ],
+          "kind": "landing",
+          "reachable": true,
+          "returnable": true,
+          "distance": 4,
+          "openDoors": [],
+          "waypoints": [
+            [
+              8.5,
+              -59,
+              10.5
+            ],
+            [
+              8.5,
+              -59,
+              9.5
+            ],
+            [
+              8.5,
+              -57,
+              7.5
+            ],
+            [
+              8.5,
+              -57,
+              6.5
+            ]
+          ],
+          "waypointCount": 4
+        }
+      ],
+      "pathsChecked": true,
+      "issueCount": 0,
+      "issues": [],
+      "evidence": "server_collision_shapes",
+      "visualVerified": false
+    }
+  },
+  "passed": true,
+  "cleanup": {
+    "known": 2145,
+    "count": 2145,
+    "differentFromBefore": 0
+  }
+}

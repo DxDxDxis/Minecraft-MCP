@@ -1,0 +1,56 @@
+title: "[问答 / Q&A] "
+labels:
+  - "question"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Minecraft MCP 使用问答与求助 / Q&A & Troubleshooting Help
+        - 遇到模组安装、Codex/MCP 宿主配置、权限授权、区块加载或 Windows 回环报错？欢迎在此提问！建议先浏览 **[快速开始（中文）](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/QUICKSTART.md)** / **[Quickstart (English)](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/QUICKSTART.en.md)**。
+        - Need help with mod installation, Codex/MCP host config, permissions, chunk loading, or bridge connectivity? Ask here and mark the helpful reply as **Answer** once solved!
+        - 若确认为可复现的代码缺陷或崩溃，请改用 **[中文 Bug 反馈](https://github.com/DxDxDxis/Minecraft-MCP/issues/new?template=bug_report_zh.yml)** / **[English Bug Report](https://github.com/DxDxDxis/Minecraft-MCP/issues/new?template=bug_report_en.yml)**。
+        - ⚠️ **安全提醒 / Security Warning**：**严禁在提问或日志中粘贴 `MINECRAFT_MCP_TOKEN`、`MCP_SERVER_TOKEN`、`security.token` 或任何私密凭据！/ NEVER paste `MINECRAFT_MCP_TOKEN`, `MCP_SERVER_TOKEN`, `security.token`, or any secrets!**
+        - **MITNC 声明 / Notice**：本项目采用 **[MITNC](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/LICENSE)** 开源，**禁止 Claude / Anthropic 官方用于 AI 训练，普通非商业用户可免费使用**。
+
+  - type: dropdown
+    id: loader
+    attributes:
+      label: "游戏加载器 / Mod Loader"
+      options:
+        - "Fabric 1.21.1"
+        - "NeoForge 1.21.1"
+        - "离线设计（未使用游戏模组 / Offline Design Only）"
+        - "尚未安装 / Not Installed Yet"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: runtime_mode
+    attributes:
+      label: "运行模式 / Runtime Mode"
+      options:
+        - "单人模式 / Singleplayer (Integrated Server + Client)"
+        - "独立服 / Dedicated Server"
+        - "仅客户端 / Client-Only"
+        - "离线设计 / Offline Design (mode: design)"
+        - "HTTP 传输模式 / HTTP Transport (MCP_TRANSPORT=http)"
+    validations:
+      required: true
+
+  - type: input
+    id: env_versions
+    attributes:
+      label: "版本信息 / Versions (Mod, MCP, Loader, Java, Node.js, OS)"
+      description: "请填写关键版本信息，方便大家快速定位 / Include key versions for faster answers."
+      placeholder: "例如 / e.g.: Mod 0.3.0, MCP 0.3.0, MC 1.21.1, Fabric 0.16.9 + API 0.116.1, JDK 21, Node 20, Win 11"
+    validations:
+      required: true
+
+  - type: textarea
+    id: question_details
+    attributes:
+      label: "问题描述与已尝试的操作（请务必隐去所有 Token！）/ Question & What You Tried (Redact Tokens!)"
+      description: "说明您的目标、报错现象及已尝试的排查步骤（可贴脱敏后的 `minecraft_instances` / `minecraft_capabilities` 输出或截图）。"
+      placeholder: "请描述您的疑问（切勿粘贴 MINECRAFT_MCP_TOKEN 或 MCP_SERVER_TOKEN） / Describe your question here (NEVER paste tokens)..."
+    validations:
+      required: true

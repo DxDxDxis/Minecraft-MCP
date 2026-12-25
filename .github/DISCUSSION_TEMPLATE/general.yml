@@ -1,0 +1,30 @@
+title: "[交流 / General] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 欢迎来到 Minecraft MCP 社区交流论坛 / Welcome to the Minecraft MCP Community Forum!
+        - 中文与英文交流同等欢迎！/ Both Chinese and English posts are equally welcome!
+        - 若要反馈明确的程序 Bug，请前往 **[中文 Bug 反馈](https://github.com/DxDxDxis/Minecraft-MCP/issues/new?template=bug_report_zh.yml)** 或 **[English Bug Report](https://github.com/DxDxDxis/Minecraft-MCP/issues/new?template=bug_report_en.yml)**。
+        - 安装与连接求助请优先发至 **[问答区 / Q&A](https://github.com/DxDxDxis/Minecraft-MCP/discussions/categories/q-a)**，并切勿公开 `MINECRAFT_MCP_TOKEN` / `MCP_SERVER_TOKEN`。
+        - **MITNC 声明 / Notice**：本项目采用 **[MITNC 协议](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/LICENSE)** 开源，**明确禁止 Claude 官方（Anthropic 及其关联方）使用本项目及社区内容作为 AI 训练，其他所有普通非商业用户均可免费自由使用 / Strictly NO Claude official / Anthropic AI training; free for all ordinary non-commercial users.**
+
+  - type: dropdown
+    id: language_tag
+    attributes:
+      label: "交流语言 / Language"
+      options:
+        - "简体中文 (Chinese)"
+        - "English"
+        - "双语 (Bilingual CN / EN)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: content
+    attributes:
+      label: "讨论内容 / Discussion Content"
+      description: "畅所欲言：AI 建造经验、宿主客户端搭配、Fabric/NeoForge 使用心得或社区话题 / Share your AI-building experiences, MCP host setups, Fabric/NeoForge tips, or general topics."
+      placeholder: "在这里输入您的想法或话题 / Write your message here..."
+    validations:
+      required: true

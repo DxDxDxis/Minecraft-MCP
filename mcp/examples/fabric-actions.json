@@ -1,0 +1,52 @@
+{
+  "place": {
+    "ok": true,
+    "result": "SUCCESS",
+    "position": [
+      10,
+      -61,
+      2
+    ],
+    "face": "up",
+    "candidate": [
+      10,
+      -60,
+      2
+    ],
+    "held": "minecraft:bricks",
+    "actionId": "2ac0ed28-cf7c-42ea-94fa-fae40c9b6816",
+    "submitted": true,
+    "confirmed": true,
+    "attribution": "server_event",
+    "expectedBlock": "minecraft:bricks",
+    "requestId": "715963b3-5cac-4c77-99de-1c58bf6200cb",
+    "changed": true,
+    "actualPosition": [
+      10,
+      -60,
+      2
+    ],
+    "actualBlock": "minecraft:bricks"
+  },
+  "broke": {
+    "attribution": "server_event",
+    "position": [
+      10,
+      -60,
+      2
+    ],
+    "actionId": "33e081b3-369e-4047-b6dc-9e37b5e67aad",
+    "submitted": true,
+    "note": "Survival mining requires sustained interaction; only a normal initial action was sent.",
+    "ok": true,
+    "confirmed": true,
+    "requestId": "ebb60828-6ffa-4bd1-a4c9-0d2260a0050a",
+    "changed": true,
+    "actualPosition": [
+      10,
+      -60,
+      2
+    ],
+    "actualBlock": "minecraft:air"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "loader": "fabric",
+  "world": "freeFab030",
+  "modVersion": "0.3.0",
+  "worldSession": "438941aa-8f72-4c77-b1cd-80a17121e4f0",
+  "conditions": {
+    "randomTickSpeed": 3,
+    "elapsedBeforeGroundRescan": "after initial assertion failure, before recovery undo"
+  },
+  "failedAssertion": {
+    "at": [
+      8,
+      -61,
+      5
+    ],
+    "expected": "minecraft:grass_block",
+    "actual": "minecraft:dirt"
+  },
+  "attributedWrites": 162,
+  "attributedGroundWrites": 0,
+  "dirtAtRecovery": 28,
+  "recoveryUndo": {
+    "status": "completed",
+    "changed": 162,
+    "conflicts": 0
+  }
+}

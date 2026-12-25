@@ -1,0 +1,55 @@
+{
+  "mode": "build",
+  "requestId": "example-original-01",
+  "placement": {
+    "kind": "near_player",
+    "allowRotations": [0, 90, 180, 270],
+    "replaceAtWrites": ["minecraft:short_grass"]
+  },
+  "program": {
+    "version": 1,
+    "palette": {
+      "base": "stone_bricks",
+      "wall": "oak_planks",
+      "post": "stripped_spruce_log",
+      "pane": "glass"
+    },
+    "ops": [
+      {"op":"plane","from":[0,0,0],"to":[6,0,5],"use":"birch_planks"},
+      {"op":"outline","from":[0,0,0],"to":[6,0,5],"use":"base","replacePlan":true},
+      {"op":"line","from":[2,0,6],"to":[4,0,6],"use":"spruce_stairs","state":{"facing":"north","half":"bottom"}},
+      {"op":"put","at":[1,0,6],"use":"base","alsoMirrorX":3},
+      {"op":"shell","faces":"sides","from":[0,1,0],"to":[6,3,5],"use":"wall"},
+      {"op":"corners","from":[0,1,0],"to":[6,3,5],"use":"post","replacePlan":true},
+      {"op":"pair","at":[3,1,5],"use":"oak_door","state":{"facing":"north","hinge":"left"},"replacePlan":true},
+      {"op":"line","from":[1,2,5],"to":[2,2,5],"use":"pane","alsoMirrorX":3,"replacePlan":true},
+      {"op":"plane","from":[0,2,2],"to":[0,3,3],"use":"pane","alsoMirrorX":3,"replacePlan":true},
+      {"op":"line","from":[2,2,0],"to":[4,2,0],"use":"pane","replacePlan":true},
+      {"op":"plane","from":[0,4,0],"to":[6,4,5],"use":"spruce_planks"},
+      {"op":"put","at":[3,4,2],"use":"ochre_froglight","replacePlan":true},
+      {"op":"pair","at":[1,1,2],"use":"red_bed","state":{"facing":"north"}},
+      {"op":"put","at":[5,1,1],"use":"crafting_table"},
+      {"op":"put","at":[5,1,2],"use":"furnace","state":{"facing":"west"}},
+      {"op":"put","at":[5,1,3],"use":"chest","state":{"facing":"west"}},
+      {"op":"put","at":[1,1,6],"use":"lantern","alsoMirrorX":3}
+    ]
+  },
+  "constraints": {
+    "supports": {"select":"planned_bottom_faces","y":0},
+    "keepClear": [
+      {"from":[2,1,1],"to":[4,2,4]},
+      {"from":[3,1,6],"to":[3,3,6]}
+    ]
+  },
+  "checks": {
+    "approach":[3,0,7],
+    "entry":[3,1,4],
+    "targets":[
+      {"name":"床边","at":[2,1,2]},
+      {"name":"工作台","at":[4,1,1]},
+      {"name":"熔炉","at":[4,1,2]},
+      {"name":"箱子","at":[4,1,3]}
+    ]
+  },
+  "response":"summary"
+}

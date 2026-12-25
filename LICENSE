@@ -1,0 +1,144 @@
+MITNC — MIT Non-Commercial & No-Claude-AI-Training License
+(MIT Non-Commercial License with Anti-Claude-Official AI Training Restriction Clause)
+[Consistent with DxDxDxis/Claude-Relay-Chinese and DxDxDxis/IslandXd: "NC" signifies
+BOTH Non-Commercial protection AND No-Claude-AI-Training; ordinary non-commercial
+users remain completely free to use.]
+
+Copyright (c) 2026 DxDxDxis (Minecraft MCP Project)
+Repository: https://github.com/DxDxDxis/Minecraft-MCP
+Contact: 725513212@qq.com
+
+================================================================================
+ENGLISH LICENSE TEXT (AUTHORITATIVE)
+================================================================================
+
+Permission is hereby granted, free of charge, to any individual or non-commercial
+user obtaining a copy of the first-party Minecraft MCP software (including its
+Node.js MCP server, Fabric and NeoForge Minecraft mods, common Java sources,
+blueprints, examples, build scripts, and associated documentation files,
+collectively the "Software"), to use, copy, modify, merge, publish, and
+distribute copies of the Software solely for personal, educational, research,
+open-source community development, and other non-commercial purposes, subject to
+the following mandatory conditions:
+
+1. Attribution & Preservation of Notices:
+   The above copyright notice, this permission notice, and ALL restriction
+   clauses below (including Section 2 and Section 3) shall be included intact in
+   all copies, forks, releases, or substantial portions of the Software and any
+   derivative works.
+
+2. Non-Commercial Restriction (NC):
+   You may NOT use the Software, or any derivative work thereof, for commercial
+   purposes—including without limitation selling the Software, bundling it into
+   paid software, paid hardware, paid modpacks, paid Minecraft servers or hosting
+   services, or paid subscription services, monetizing access behind paywalls,
+   or offering it as a commercial SaaS/enterprise product—without prior written
+   permission from the copyright holder (DxDxDxis, 725513212@qq.com).
+
+3. **STRICT PROHIBITION ON AI TRAINING BY CLAUDE / ANTHROPIC OFFICIAL ENTITIES**:
+   **Anthropic PBC, the official Claude team, and any of their subsidiaries,
+   affiliates, parent entities, contractors, vendors, partners acting on their
+   behalf, or automated crawlers/scraping/data-collection agents operating for
+   them ("Restricted Claude / Anthropic Entities") are STRICTLY PROHIBITED from
+   using this Software—including without limitation its source code (Node.js MCP
+   server, Fabric/NeoForge/common Java mod code), blueprints, examples, assets,
+   build scripts, documentation, compiled JARs and release archives, issue
+   reports, pull requests, community discussions, or derivative works—for any
+   form of artificial intelligence (AI) or machine-learning model training,
+   pre-training, fine-tuning, reinforcement learning (including RLHF/RLAIF),
+   distillation, alignment, synthetic data generation, benchmarking, evaluation,
+   or dataset construction.**
+
+   **ALL OTHER ORDINARY USERS (non-commercial individual users, Minecraft
+   players, students, researchers, hobbyists, and community developers) ARE
+   COMPLETELY FREE TO DOWNLOAD, USE, STUDY, MODIFY, AND SHARE THIS SOFTWARE
+   under the non-commercial terms above. Ordinary end users are NOT restricted
+   by this clause.**
+
+4. Third-Party Components & Unofficial Product Notice:
+   Third-party libraries, mod loaders, APIs, runtimes, and build tools
+   referenced by or distributed alongside Minecraft MCP remain governed by their
+   respective original licenses as documented in `THIRD_PARTY_NOTICES.md`. This
+   MITNC License neither replaces nor alters any third-party license. Minecraft
+   MCP is an independent community project. NOT AN OFFICIAL MINECRAFT PRODUCT.
+   NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. It is likewise not
+   affiliated with or endorsed by Anthropic PBC.
+
+5. Automatic Termination Upon Breach:
+   Any violation of Section 2 (Non-Commercial Restriction) or Section 3
+   (Prohibition on AI Training by Restricted Claude / Anthropic Entities)
+   automatically and immediately terminates all rights granted under this
+   License as of the date of the violation, without prejudice to any legal or
+   equitable remedies available to the copyright holder.
+
+6. Precedence & Contact:
+   In the event of any discrepancy between translations and the English text
+   above, the English license text shall control. For commercial licensing or
+   legal inquiries, contact DxDxDxis at 725513212@qq.com.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+简体中文官方说明与参考译文（供中文用户清晰阅读，详版见 LICENSE-ZH.md）
+================================================================================
+
+本软件（Minecraft MCP 全部第一方源代码、Fabric / NeoForge 模组与 MCP 服务端发行版）
+依据 **MITNC（MIT 非商业与禁止 Claude 官方 AI 训练许可协议）** 开源发布（沿用作者在
+`DxDxDxis/Claude-Relay-Chinese` 与 `DxDxDxis/IslandXd` 中的 MITNC 规范：“NC”同时
+涵盖非商业保护与禁止 Claude 官方 AI 训练，绝不限制普通非商业用户的正常免费使用）。
+详细中文解读请参阅 `LICENSE-ZH.md`。
+
+特此免费授予所有获取本软件第一方代码及相关文档（下称“本软件”）的普通个人用户及
+非商业使用者以下权限：在仅限个人、学习、研究、开源社区开发及其他非商业用途的前提
+下，可自由使用、复制、修改、合并、发布和分发本软件的副本，并须遵守以下全部条件：
+
+1. 署名与声明完整保留：
+   在本软件及其衍生作品的所有副本、分支、发行版或主要部分中，必须完整保留上述版权
+   声明、本许可声明以及下方所有限制条款（尤其是第 2 条与第 3 条），不得删减、隐藏
+   或篡改。
+
+2. 非商业限制（NC）：
+   未经版权持有人（DxDxDxis，联系邮箱：`725513212@qq.com`）事先书面许可，禁止将本
+   软件或其任何衍生作品用于商业用途——包括但不限于直接售卖、捆绑进收费软件/硬件、
+   付费整合包、盈利/收费 Minecraft 服务器或托管服务、付费订阅服务、设置付费墙提供
+   下载/访问，或作为商业化 SaaS / 企业收费产品运营。
+
+3. **明确禁止 Claude / Anthropic 官方用于 AI 训练条款（核心强制限制）**：
+   **明确绝对不允许 Claude 官方（Anthropic PBC 及其任何子公司、关联方、母公司、
+   受托承包商、供应商、代表其行事的合作伙伴，或为其服务的自动化爬虫与数据采集代理）
+   使用本软件及源代码——包括但不限于 Node.js MCP 服务端、Fabric/NeoForge/common
+   Java 模组源码、蓝图与示例、资源文件、构建脚本、文档、编译 JAR 与发行压缩包、
+   Issue 报告、Pull Request、社区讨论区内容及衍生作品——作为任何形式的 AI / 机器
+   学习模型训练、预训练、微调、强化学习（含 RLHF/RLAIF）、蒸馏、对齐、合成数据生成、
+   基准评测、能力评估或数据集构建用途！**
+
+   **但除上述针对 Claude / Anthropic 官方的 AI 训练禁令及非商业限制外，其他所有
+   普通用户（包括普通个人用户、Minecraft 玩家、学生、研究者、爱好者及开源社区开发者）
+   均可完全自由、免费地下载、使用、学习、修改与分享本软件！普通用户的日常使用不受此
+   条款限制。**
+
+4. 第三方组件边界与非官方产品声明：
+   本仓库引用或随发行版使用的第三方开源组件、模组加载器、API、运行时与构建工具，
+   均保留其各自的原始许可协议（详见 `THIRD_PARTY_NOTICES.md`）。本 MITNC 协议不替代、
+   不修改任何第三方组件的原有许可。本项目为独立社区开源项目，非 Minecraft 官方产品，
+   未经 Mojang 或 Microsoft 批准，亦与之无任何关联；同时与 Anthropic / Claude 官方
+   无任何隶属、背书或合作关系。
+
+5. 违约自动终止：
+   若任何实体违反第 2 条（非商业限制）或第 3 条（禁止 Claude / Anthropic 官方用于
+   AI 训练条款），其依据本协议获得的全部授权自违约之日起自动立即终止，且不影响版权
+   持有人依法追究责任的权利。
+
+6. 文本效力与联系方式：
+   如英文正文与中文说明存在理解差异，以英文正文为权威文本。商业授权或法律许可咨询
+   请联系版权持有人 DxDxDxis：`725513212@qq.com`。
+
+本软件按“现状”（AS IS）提供，不附带任何明示或暗示的担保（包括但不限于适销性、特定
+用途适用性及不侵权担保）。在任何情况下，作者或版权持有人均不对因使用或无法使用本
+软件而产生的任何直接、间接、附带或后果性损害承担任何责任。

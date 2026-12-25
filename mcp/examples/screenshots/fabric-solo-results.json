@@ -1,0 +1,156 @@
+{
+  "loader": "fabric",
+  "world": "soloFabric",
+  "loaderVersion": "0.19.3",
+  "minecraftVersion": "1.21.1",
+  "players": 1,
+  "worldSession": "c118d7cc-8806-4108-8525-71072d7461e8",
+  "paired": true,
+  "clientInstance": "8f496485-77f6-4f84-9dc3-20ae5ce3ec3b",
+  "serverInstance": "081bea7b-1616-4e43-8c41-b8eb8d4e563f",
+  "single": {
+    "before": {
+      "active": 0,
+      "meshReady": true,
+      "renderFrames": 0,
+      "degraded": 0,
+      "lastFinishedMs": 0,
+      "received": 0,
+      "sequence": 1,
+      "meshHooks": "upload=true,compile=true,region=true,stamp=true"
+    },
+    "during": {
+      "active": 1,
+      "meshReady": true,
+      "renderFrames": 17,
+      "degraded": 0,
+      "lastFinishedMs": 0,
+      "received": 1,
+      "sequence": 2,
+      "meshHooks": "upload=true,compile=true,region=true,stamp=true"
+    },
+    "after": {
+      "active": 0,
+      "meshReady": true,
+      "renderFrames": 72,
+      "degraded": 0,
+      "lastFinishedMs": 1798114920710,
+      "received": 1,
+      "sequence": 2,
+      "meshHooks": "upload=true,compile=true,region=true,stamp=true"
+    },
+    "firstChanged": true,
+    "repeatChanged": false,
+    "receivedDelta": 1
+  },
+  "preview": {
+    "known": 4050,
+    "total": 4050,
+    "conflictCount": 0,
+    "estimatedChanges": 1113
+  },
+  "build": {
+    "status": "completed",
+    "taskId": "fe1f429c-0f54-46bb-94af-fc0ebd608d6e",
+    "changed": 1113,
+    "correct": 0,
+    "conflicts": 0,
+    "failed": 0,
+    "verifiedPositions": 1113,
+    "verificationErrors": 0,
+    "writeFinishedMs": 735.7331,
+    "verificationFinishedMs": 832.966
+  },
+  "verification": {
+    "verified": true,
+    "matches": true,
+    "paths": true,
+    "issues": [],
+    "known": 4050,
+    "total": 4050
+  },
+  "motionAfterBuild": {
+    "active": 0,
+    "meshReady": true,
+    "renderFrames": 269,
+    "degraded": 7,
+    "lastFinishedMs": 1798114924901,
+    "received": 1118,
+    "sequence": 44,
+    "meshHooks": "upload=true,compile=true,region=true,stamp=true"
+  },
+  "undo": {
+    "status": "completed",
+    "taskId": "0b50089d-5543-4bff-a59d-d3c99dccb6ab",
+    "changed": 1113,
+    "correct": 0,
+    "conflicts": 0,
+    "failed": 0,
+    "verifiedPositions": 1113,
+    "verificationErrors": 0,
+    "writeFinishedMs": 394.9794,
+    "verificationFinishedMs": 490.9611
+  },
+  "afterUndo": {
+    "known": 4050,
+    "total": 4050,
+    "estimatedChanges": 1113,
+    "conflictCount": 0,
+    "supportLayer": {
+      "sampled": 225,
+      "nonGrass": [
+        {
+          "position": [
+            -5,
+            -61,
+            -14
+          ],
+          "block": "minecraft:dirt"
+        },
+        {
+          "position": [
+            -2,
+            -61,
+            -14
+          ],
+          "block": "minecraft:dirt"
+        },
+        {
+          "position": [
+            2,
+            -61,
+            -4
+          ],
+          "block": "minecraft:dirt"
+        },
+        {
+          "position": [
+            -6,
+            -61,
+            -3
+          ],
+          "block": "minecraft:dirt"
+        },
+        {
+          "position": [
+            -6,
+            -61,
+            -2
+          ],
+          "block": "minecraft:dirt"
+        }
+      ]
+    }
+  },
+  "motionAfterUndo": {
+    "active": 0,
+    "meshReady": true,
+    "renderFrames": 369,
+    "degraded": 15,
+    "lastFinishedMs": 1798114927203,
+    "received": 2234,
+    "sequence": 62,
+    "meshHooks": "upload=true,compile=true,region=true,stamp=true"
+  },
+  "settingsSavedWithoutRestart": true
+}
