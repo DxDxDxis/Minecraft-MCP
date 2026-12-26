@@ -5,16 +5,22 @@ contact_links:
     about: "中文与英文社区自由交流、使用体验、建筑作品展示与官方公告 | Bilingual community forum for general chat, showcases, ideas, and announcements."
   - name: "使用求助与问答 / Q&A Help Center"
     url: https://github.com/DxDxDxis/Minecraft-MCP/discussions/categories/q-a
-    about: "安装配置、Fabric/NeoForge 模组加载、MCP 连接或权限设置问题请在此提问 | Ask setup, Fabric/NeoForge loader, MCP connection, or permission questions here."
+    about: "咨询 Fabric、NeoForge 或 Forge 安装、MCP 连接与权限设置 | Ask about Fabric, NeoForge or Forge setup, MCP connections and permissions."
   - name: "快速开始与故障排查（中文）/ Quickstart & Troubleshooting (ZH)"
     url: https://github.com/DxDxDxis/Minecraft-MCP/blob/main/QUICKSTART.md
     about: "首次安装、Codex 配置、只读自检、权限授权与常见报错排查（简体中文） | First-time setup, Codex config, read-only check, and troubleshooting (Chinese)."
   - name: "Quickstart & Troubleshooting (English)"
     url: https://github.com/DxDxDxis/Minecraft-MCP/blob/main/QUICKSTART.en.md
-    about: "First-time setup, Fabric/NeoForge requirements, Codex config, read-only check, and common troubleshooting in English."
+    about: "First-time setup, Fabric, NeoForge and Forge requirements, Codex config, read-only checks and troubleshooting in English."
+  - name: "兼容矩阵与 Forge 说明（中文）/ Compatibility Matrix (ZH)"
+    url: https://github.com/DxDxDxis/Minecraft-MCP/blob/main/COMPATIBILITY.md
+    about: "查看 1.20.1–1.21.1 与 26.1–26.4 的 30 份 Fabric / NeoForge / Forge 模组对照表与 Java 版本要求（简体中文）。"
+  - name: "Compatibility Matrix & Forge Notes (English)"
+    url: https://github.com/DxDxDxis/Minecraft-MCP/blob/main/COMPATIBILITY.en.md
+    about: "View the 30-JAR Fabric / NeoForge / Forge version table (1.20.1–1.21.1 & 26.1–26.4), Java 17/21/25 requirements, and Forge notes in English."
   - name: "版本发布与模组下载 / Releases & Mod Downloads"
     url: https://github.com/DxDxDxis/Minecraft-MCP/releases
-    about: "下载官方 Fabric / NeoForge 1.21.1 模组 JAR、MCP 服务端发行包与 SHA256SUMS.txt | Download official Fabric/NeoForge 1.21.1 JARs, MCP server archives, and SHA256SUMS.txt."
+    about: "按游戏版本下载 Fabric、NeoForge 或 Forge 模组、MCP 服务包与校验清单 | Find the matching mod JAR, MCP server archives and SHA256SUMS.txt."
   - name: "MITNC 开源协议 / MITNC License"
     url: https://github.com/DxDxDxis/Minecraft-MCP/blob/main/LICENSE
     about: "本项目采用 MITNC 协议开源：明确禁止 Claude / Anthropic 官方用于 AI 训练，其他所有普通非商业用户均可免费自由使用 | Open-sourced under MITNC: strictly NO Claude/Anthropic AI training; free for all ordinary non-commercial users."

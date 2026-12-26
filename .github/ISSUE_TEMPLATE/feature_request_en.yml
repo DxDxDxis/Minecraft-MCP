@@ -1,5 +1,5 @@
 name: "Feature Request (English)"
-description: "Propose a new MCP tool, geometric builder capability, Fabric/NeoForge mod enhancement, or developer experience improvement"
+description: "Suggest an MCP tool, geometry feature, Fabric, NeoForge or Forge improvement, or developer tooling change"
 title: "[Feature] "
 labels:
   - "enhancement"
@@ -24,8 +24,9 @@ body:
         - "Node.js MCP Server & Tool API (mcp/)"
         - "Free Geometry Program, Blueprints & Spatial Tools (program / blueprint / spatial)"
         - "Shared Mod Logic, Scheduling Budgets & Build Motion (common/)"
-        - "Fabric 1.21.1 Adapter (fabric/)"
-        - "NeoForge 1.21.1 Adapter (neoforge/)"
+        - "Fabric Adapter (fabric/)"
+        - "NeoForge Adapter (neoforge/)"
+        - "Forge Adapter (forge/, 1.20.1 or 1.21.1)"
         - "Security Boundaries, Permissions & In-Game MCP Settings UI"
         - "Build Verification, CI, Bilingual Docs & Developer Experience"
         - "Cross-Module / Other"
@@ -54,9 +55,9 @@ body:
     id: acceptance_criteria
     attributes:
       label: "Acceptance Criteria & Compatibility Notes (Optional)"
-      description: "List expected verification criteria such as Fabric/NeoForge parity, offline design compatibility, permission safety, or performance limits."
+      description: "For mod changes, name the exact Minecraft versions and loaders. Include relevant expectations for offline design, permissions or performance."
       placeholder: |
-        - Consistent behavior across Fabric and NeoForge 1.21.1
+        - Same behavior on Fabric, NeoForge and Forge for Minecraft 1.20.1 and 1.21.1
         - Preserves least-privilege defaults and write guards
         - Covered by unit tests via `npm --prefix ./mcp test`
     validations:

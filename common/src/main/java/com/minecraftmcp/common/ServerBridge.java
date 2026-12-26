@@ -110,9 +110,9 @@ public final class ServerBridge implements GameBridge {
         log.addLast(e);if(log.size()>1000)log.removeFirst();
     }
     private Map<String,Object> events(Map<String,Object> req){
-        int limit=Math.clamp(number(req,"limit",50),1,200);long oldest=cursor-log.size();
+        int limit=Math.max(1,Math.min(200,number(req,"limit",50)));long oldest=cursor-log.size();
         long start=req.get("cursor") instanceof Number n?Math.max(0,n.longValue()):Math.max(0,cursor-limit);
-        long next=Math.clamp(start,oldest,cursor);var out=new ArrayList<Map<String,Object>>();
+        long next=Math.max(oldest,Math.min(cursor,start));var out=new ArrayList<Map<String,Object>>();
         for(var e:log)if((long)e.get("cursor")>=next&&out.size()<limit)out.add(e);
         var r=ok();r.put("cursor",start);r.put("nextCursor",next+out.size());r.put("events",out);r.put("worldSession",session);r.put("oldestCursor",oldest);
         if(start<oldest||start>cursor){r.put("gap",true);r.put("missing",List.of(Math.min(start,next),Math.max(start,next)-1));r.put("resync","Rescan affected regions. Events only cover attributed MCP changes.");}

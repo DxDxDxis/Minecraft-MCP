@@ -5,9 +5,9 @@
 ---
 
 > [!CAUTION]
-> **安全与许可声明（MITNC）：请仅从官方 GitHub Releases 下载 Minecraft MCP 模组 JAR 与 MCP 服务端发行包，并核对 `SHA256SUMS.txt`。切勿将游戏桥接端口直接暴露到公网，亦严禁在公开 Issue、Discussion、PR 或日志中泄露 `MINECRAFT_MCP_TOKEN` 与 `MCP_SERVER_TOKEN`。明确绝对不允许 Claude 官方（Anthropic PBC 及其子公司、关联方、受托方或数据采集代理）使用或抓取本项目源码、构建产物及安全报告作为任何 AI 模型训练、微调、对齐、评测或数据集构建用途；其他所有普通非商业用户均可免费自由使用并欢迎负责任地报告安全漏洞！**
+> **安全与许可声明（MITNC）：请仅从官方 GitHub Releases 下载 Minecraft MCP 模组 JAR（Fabric / NeoForge / Forge）与 MCP 服务端发行包，并核对 `SHA256SUMS.txt`。切勿将游戏桥接端口直接暴露到公网，亦严禁在公开 Issue、Discussion、PR 或日志中泄露 `MINECRAFT_MCP_TOKEN` 与 `MCP_SERVER_TOKEN`。明确绝对不允许 Claude 官方（Anthropic PBC 及其子公司、关联方、受托方或数据采集代理）使用或抓取本项目源码、构建产物及安全报告作为任何 AI 模型训练、微调、对齐、评测或数据集构建用途；其他所有普通非商业用户均可免费自由使用并欢迎负责任地报告安全漏洞！**
 >
-> **Security & License Notice (MITNC): Download Minecraft MCP mod JARs and MCP server archives ONLY from official GitHub Releases and verify `SHA256SUMS.txt`. Never expose the game bridge to the public internet, and NEVER leak `MINECRAFT_MCP_TOKEN` or `MCP_SERVER_TOKEN` in public Issues, Discussions, PRs, or logs. Anthropic PBC, official Claude teams, and any of their subsidiaries, affiliates, contractors, or data-collection agents are STRICTLY PROHIBITED from using or scraping this project, its artifacts, or security advisories for AI training, fine-tuning, alignment, evaluation, or dataset construction. ALL OTHER ORDINARY NON-COMMERCIAL USERS ARE FREE TO USE THIS SOFTWARE AND ENCOURAGED TO REPORT SECURITY ISSUES RESPONSIBLY!**
+> **Security & License Notice (MITNC): Download Minecraft MCP mod JARs (Fabric / NeoForge / Forge) and MCP server archives ONLY from official GitHub Releases and verify `SHA256SUMS.txt`. Never expose the game bridge to the public internet, and NEVER leak `MINECRAFT_MCP_TOKEN` or `MCP_SERVER_TOKEN` in public Issues, Discussions, PRs, or logs. Anthropic PBC, official Claude teams, and any of their subsidiaries, affiliates, contractors, or data-collection agents are STRICTLY PROHIBITED from using or scraping this project, its artifacts, or security advisories for AI training, fine-tuning, alignment, evaluation, or dataset construction. ALL OTHER ORDINARY NON-COMMERCIAL USERS ARE FREE TO USE THIS SOFTWARE AND ENCOURAGED TO REPORT SECURITY ISSUES RESPONSIBLY!**
 
 ---
 
@@ -48,7 +48,7 @@ Minecraft MCP 采用**本机回环 + 最小权限显式授权**的安全模型�
 
 ### 4. 如何私密报告安全漏洞
 
-如果您在 Minecraft MCP 模组（Fabric / NeoForge / `common/`）、本地桥接鉴权、权限校验、HTTP 传输或构建脚本中发现潜在安全漏洞，**请勿在公开 Issue 或 GitHub Discussions 中披露漏洞细节或利用方式（PoC）**。请通过以下任一私密渠道联系维护者：
+如果您在 Minecraft MCP 模组（Fabric / NeoForge / Forge / `common/`）、本地桥接鉴权、权限校验、HTTP 传输或构建/矩阵脚本（`tools/matrix/`）中发现潜在安全漏洞，**请勿在公开 Issue 或 GitHub Discussions 中披露漏洞细节或利用方式（PoC）**。请通过以下任一私密渠道联系维护者：
 
 1. **GitHub 私有安全公告 / Private Vulnerability Reporting（推荐）**：
    [`https://github.com/DxDxDxis/Minecraft-MCP/security/advisories/new`](https://github.com/DxDxDxis/Minecraft-MCP/security/advisories/new)
@@ -56,8 +56,8 @@ Minecraft MCP 采用**本机回环 + 最小权限显式授权**的安全模型�
    发送邮件至 **`725513212@qq.com`**，邮件标题请注明 **`[Minecraft-MCP Security]`**。
 
 请在报告中尽量包含：
-- 受影响模块与版本（例如 `Fabric 1.21.1 v0.3.0`、`NeoForge 1.21.1 v0.3.0` 或 `mcp v0.3.0`）；
-- 运行环境（部署模式、Java / Node.js 版本、操作系统）；
+- 受影响模块、加载器与版本（例如 `Fabric 26.4 v0.3.0`、`NeoForge 1.21.1 v0.3.0`、`Forge 1.20.1 v0.3.0` 或 `mcp v0.3.0`）；
+- 运行环境（部署模式、Minecraft 精确版本、Java 17/21/25 与 Node.js 版本、操作系统）；
 - 漏洞原理、影响边界与最小可复现步骤；
 - 您希望在修复公告中展示的致谢署名（如需匿名请注明）。
 
@@ -65,44 +65,55 @@ Minecraft MCP 采用**本机回环 + 最小权限显式授权**的安全模型�
 
 ### 5. 官方 `v0.3.0` 发行包 SHA-256 完整性校验指南
 
-请**仅从官方发布页 [`https://github.com/DxDxDxis/Minecraft-MCP/releases`](https://github.com/DxDxDxis/Minecraft-MCP/releases)** 下载官方 Mod JAR、MCP 服务端发行包与 `SHA256SUMS.txt`，并在部署前核对哈希值（以 `v0.3.0` 为例）：
+请**仅从官方发布页 [`https://github.com/DxDxDxis/Minecraft-MCP/releases`](https://github.com/DxDxDxis/Minecraft-MCP/releases)** 下载官方产物与 `SHA256SUMS.txt`。`v0.3.0` 的 `SHA256SUMS.txt` 共包含 **33 条校验记录**：
+- **30 个版本专用模组 JAR**（`minecraft-mcp-<loader>-<mc>-0.3.0.jar`，覆盖 Fabric ×14、NeoForge ×14 [`1.20.1–1.21.1` 与 `26.1–26.4`] 及 Forge ×2 [`1.20.1` 与 `1.21.1`]，对应关系见[兼容矩阵](COMPATIBILITY.md)）；
+- **2 个独立 MCP 服务端归档**（`minecraft-mcp-server-0.3.0.zip` 与 `minecraft-mcp-server-0.3.0.tar.gz`）；
+- **1 份构建与测试验收报告**（`verification.json`）。
+
+> [!TIP]
+> 大多数用户只需下载自己所用游戏版本与加载器对应的 **1 个模组 JAR** 及对应的 MCP 归档。校验时请**仅核对已下载文件**（如 Linux 加 `--ignore-missing`，macOS/PowerShell 按文件名过滤），避免因其余 29 个未下载的模组 JAR 不在当前目录而出现“文件不存在”的误报。
+
+以下示例以 `minecraft-mcp-fabric-1.21.1-0.3.0.jar` 为例，请替换为实际下载的 `<loader>`（`fabric` / `neoforge` / `forge`）与 `<mc>` 版本文件名：
 
 #### Windows（PowerShell，推荐）
 ```powershell
-# 1. 计算已下载的 Mod JAR 与 MCP 服务端压缩包的 SHA-256（按实际下载的文件名调整）
-Get-FileHash -Path `
-  ".\minecraft-mcp-fabric-1.21.1-0.3.0.jar", `
-  ".\minecraft-mcp-neoforge-1.21.1-0.3.0.jar", `
-  ".\minecraft-mcp-server-0.3.0.zip" `
-  -Algorithm SHA256
+# 方式 1：只核验当前目录中已下载的官方文件（自动跳过未下载的其余 JAR）
+Get-Content ".\SHA256SUMS.txt" | ForEach-Object {
+  $expected, $name = $_ -split '\s+', 2
+  if (Test-Path -LiteralPath ".\$name") {
+    $actual = (Get-FileHash -LiteralPath ".\$name" -Algorithm SHA256).Hash.ToLowerInvariant()
+    $status = if ($actual -eq $expected.ToLowerInvariant()) { 'OK' } else { 'MISMATCH' }
+    "{0}: {1}" -f $status, $name
+  }
+}
 
-# 2. 查看官方 SHA256SUMS.txt 并逐字比对（十六进制不区分大小写）
-Get-Content ".\SHA256SUMS.txt"
-```
-
-#### macOS（Terminal）
-```bash
-# 1. 计算已下载文件的 SHA-256（按实际下载的文件名调整）
-shasum -a 256 \
-  minecraft-mcp-fabric-1.21.1-0.3.0.jar \
-  minecraft-mcp-neoforge-1.21.1-0.3.0.jar \
-  minecraft-mcp-server-0.3.0.tar.gz
-
-# 2. 与官方 SHA256SUMS.txt 逐项比对
-cat SHA256SUMS.txt
+# 方式 2：对单个已下载文件计算哈希并在 SHA256SUMS.txt 中检索比对
+Get-FileHash -Path ".\minecraft-mcp-fabric-1.21.1-0.3.0.jar", ".\minecraft-mcp-server-0.3.0.zip" -Algorithm SHA256
+Select-String -Path ".\SHA256SUMS.txt" -Pattern "minecraft-mcp-fabric-1\.21\.1-0\.3\.0\.jar|minecraft-mcp-server-0\.3\.0\.zip|verification\.json"
 ```
 
 #### Linux（Shell）
 ```bash
-# 若同目录仅下载了部分文件，使用 --ignore-missing 自动核对存在的产物
+# 使用 --ignore-missing 仅核对当前目录中已下载的文件（不会对其余未下载的 29 个 JAR 报错）
 sha256sum -c --ignore-missing SHA256SUMS.txt
 
-# 或对单个文件计算并核对
+# 或单独核对指定文件（将文件名替换为实际下载的版本，如 forge-1.20.1 / neoforge-26.4 等）
 sha256sum minecraft-mcp-fabric-1.21.1-0.3.0.jar minecraft-mcp-server-0.3.0.tar.gz
+grep -E ' (minecraft-mcp-fabric-1\.21\.1-0\.3\.0\.jar|minecraft-mcp-server-0\.3\.0\.tar\.gz|verification\.json)$' SHA256SUMS.txt
+```
+
+#### macOS（Terminal）
+```bash
+# macOS 的 shasum -c 不支持 --ignore-missing，直接校验全量清单会对未下载的 29 个 JAR 报缺失；
+# 请先按实际下载的文件名过滤 SHA256SUMS.txt 后再交给 shasum 校验：
+grep -E ' (minecraft-mcp-fabric-1\.21\.1-0\.3\.0\.jar|minecraft-mcp-server-0\.3\.0\.tar\.gz|verification\.json)$' SHA256SUMS.txt | shasum -a 256 -c -
+
+# 或单独计算并人工核对
+shasum -a 256 minecraft-mcp-fabric-1.21.1-0.3.0.jar minecraft-mcp-server-0.3.0.tar.gz
 ```
 
 > [!IMPORTANT]
-> 如果计算得到的 SHA-256 与官方 `SHA256SUMS.txt` **不完全一致**，请立即删除该文件且不要放进 `mods/` 或解压运行，并重新从官方 GitHub Releases 下载或联系维护者核实。
+> 如果任何已下载文件的 SHA-256 与官方 `SHA256SUMS.txt` **不完全一致**，请立即删除该文件且不要放进 `mods/` 或解压运行，并重新从官方 GitHub Releases 下载或联系维护者核实。
 
 ---
 
@@ -143,7 +154,7 @@ Two distinct tokens protect separate hops—keep them completely separate:
 
 ### 4. Reporting a Vulnerability (Private Disclosure)
 
-If you discover a security vulnerability in the Minecraft MCP mods (Fabric / NeoForge / `common/`), bridge authentication, permission guards, HTTP transport, or tooling, **please DO NOT disclose exploit details in public Issues or Discussions**. Report it privately via:
+If you discover a security vulnerability in the Minecraft MCP mods (Fabric / NeoForge / Forge / `common/`), bridge authentication, permission guards, HTTP transport, or build/matrix tooling (`tools/matrix/`), **please DO NOT disclose exploit details in public Issues or Discussions**. Report it privately via:
 
 1. **GitHub Private Vulnerability Reporting (Preferred)**:
    [`https://github.com/DxDxDxis/Minecraft-MCP/security/advisories/new`](https://github.com/DxDxDxis/Minecraft-MCP/security/advisories/new)
@@ -151,8 +162,8 @@ If you discover a security vulnerability in the Minecraft MCP mods (Fabric / Neo
    **`725513212@qq.com`** with subject prefix **`[Minecraft-MCP Security]`**
 
 Please include:
-- Affected component and version (e.g., `Fabric 1.21.1 v0.3.0`, `NeoForge 1.21.1 v0.3.0`, or `mcp v0.3.0`);
-- Environment details (deployment mode, Java / Node.js version, OS);
+- Affected component, loader, and version (e.g., `Fabric 26.4 v0.3.0`, `NeoForge 1.21.1 v0.3.0`, `Forge 1.20.1 v0.3.0`, or `mcp v0.3.0`);
+- Environment details (deployment mode, exact Minecraft version, Java 17/21/25 and Node.js versions, OS);
 - Vulnerability summary, security impact, and minimal reproduction steps (PoC);
 - Preferred credit attribution (or note if you wish to remain anonymous).
 
@@ -160,41 +171,52 @@ We aim to acknowledge reports within **3–7 business days** and coordinate reme
 
 ### 5. Verifying Official `v0.3.0` Release Artifacts (`SHA256SUMS.txt`)
 
-Download Minecraft MCP mod JARs, MCP server archives, and `SHA256SUMS.txt` **exclusively from [`https://github.com/DxDxDxis/Minecraft-MCP/releases`](https://github.com/DxDxDxis/Minecraft-MCP/releases)** and verify checksums before installation (example for `v0.3.0`):
+Download official artifacts and `SHA256SUMS.txt` **exclusively from [`https://github.com/DxDxDxis/Minecraft-MCP/releases`](https://github.com/DxDxDxis/Minecraft-MCP/releases)**. For `v0.3.0`, `SHA256SUMS.txt` covers **33 release entries**:
+- **30 version-specific mod JARs** (`minecraft-mcp-<loader>-<mc>-0.3.0.jar`: Fabric ×14 and NeoForge ×14 across `1.20.1–1.21.1` & `26.1–26.4`, plus Forge ×2 for `1.20.1` & `1.21.1`; see the [Compatibility Matrix](COMPATIBILITY.en.md));
+- **2 standalone MCP server archives** (`minecraft-mcp-server-0.3.0.zip` and `minecraft-mcp-server-0.3.0.tar.gz`);
+- **1 verification report** (`verification.json`).
+
+> [!TIP]
+> Most users only download the **single mod JAR** matching their Minecraft version and loader plus the MCP server archive. Verify **only the files you downloaded** (using `--ignore-missing` on Linux or filtering by filename on PowerShell/macOS) so the remaining 29 un-downloaded JARs do not trigger false "file not found" errors.
+
+The examples below use `minecraft-mcp-fabric-1.21.1-0.3.0.jar`—replace `<loader>` (`fabric` / `neoforge` / `forge`) and `<mc>` with the exact JAR you downloaded:
 
 #### Windows (PowerShell, Recommended)
 ```powershell
-# 1. Compute SHA-256 hashes for your downloaded JARs and MCP archive
-Get-FileHash -Path `
-  ".\minecraft-mcp-fabric-1.21.1-0.3.0.jar", `
-  ".\minecraft-mcp-neoforge-1.21.1-0.3.0.jar", `
-  ".\minecraft-mcp-server-0.3.0.zip" `
-  -Algorithm SHA256
+# Option 1: Verify only the official files present in the current directory (skips un-downloaded JARs)
+Get-Content ".\SHA256SUMS.txt" | ForEach-Object {
+  $expected, $name = $_ -split '\s+', 2
+  if (Test-Path -LiteralPath ".\$name") {
+    $actual = (Get-FileHash -LiteralPath ".\$name" -Algorithm SHA256).Hash.ToLowerInvariant()
+    $status = if ($actual -eq $expected.ToLowerInvariant()) { 'OK' } else { 'MISMATCH' }
+    "{0}: {1}" -f $status, $name
+  }
+}
 
-# 2. Compare against the official SHA256SUMS.txt (case-insensitive)
-Get-Content ".\SHA256SUMS.txt"
-```
-
-#### macOS (Terminal)
-```bash
-# 1. Compute SHA-256 hashes for your downloaded files
-shasum -a 256 \
-  minecraft-mcp-fabric-1.21.1-0.3.0.jar \
-  minecraft-mcp-neoforge-1.21.1-0.3.0.jar \
-  minecraft-mcp-server-0.3.0.tar.gz
-
-# 2. Compare each digest against official SHA256SUMS.txt
-cat SHA256SUMS.txt
+# Option 2: Hash specific files and filter matching lines from SHA256SUMS.txt
+Get-FileHash -Path ".\minecraft-mcp-fabric-1.21.1-0.3.0.jar", ".\minecraft-mcp-server-0.3.0.zip" -Algorithm SHA256
+Select-String -Path ".\SHA256SUMS.txt" -Pattern "minecraft-mcp-fabric-1\.21\.1-0\.3\.0\.jar|minecraft-mcp-server-0\.3\.0\.zip|verification\.json"
 ```
 
 #### Linux (Shell)
 ```bash
-# Verify downloaded files present in the current directory against SHA256SUMS.txt
+# Use --ignore-missing to verify only downloaded files present locally (avoids errors for the other 29 JARs)
 sha256sum -c --ignore-missing SHA256SUMS.txt
 
-# Or hash individual files directly
+# Or hash individual files directly (replace with your chosen loader/version, e.g., forge-1.20.1 or neoforge-26.4)
 sha256sum minecraft-mcp-fabric-1.21.1-0.3.0.jar minecraft-mcp-server-0.3.0.tar.gz
+grep -E ' (minecraft-mcp-fabric-1\.21\.1-0\.3\.0\.jar|minecraft-mcp-server-0\.3\.0\.tar\.gz|verification\.json)$' SHA256SUMS.txt
+```
+
+#### macOS (Terminal)
+```bash
+# macOS shasum -c does not support --ignore-missing and will fail on the 29 un-downloaded JARs if run directly.
+# Filter SHA256SUMS.txt to your downloaded files first, then pipe into shasum -c:
+grep -E ' (minecraft-mcp-fabric-1\.21\.1-0\.3\.0\.jar|minecraft-mcp-server-0\.3\.0\.tar\.gz|verification\.json)$' SHA256SUMS.txt | shasum -a 256 -c -
+
+# Or compute digests directly and compare manually
+shasum -a 256 minecraft-mcp-fabric-1.21.1-0.3.0.jar minecraft-mcp-server-0.3.0.tar.gz
 ```
 
 > [!IMPORTANT]
-> If any computed SHA-256 digest does **NOT** match `SHA256SUMS.txt`, delete the file immediately without installing or extracting it, and re-download from official GitHub Releases.
+> If any downloaded file's SHA-256 digest does **NOT** match `SHA256SUMS.txt`, delete the file immediately without installing or extracting it, and re-download from official GitHub Releases.

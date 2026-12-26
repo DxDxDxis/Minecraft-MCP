@@ -2,7 +2,7 @@
 
 # Contributing, Development & Community Guide for Minecraft MCP
 
-Thank you for supporting **Minecraft MCP**! Whether you are reporting bugs in English or Chinese, helping other players in GitHub Discussions, sharing AI-built structures and blueprints, improving bilingual documentation, or contributing code to the Fabric / NeoForge mods or Node.js MCP server, your contributions are warmly welcome.
+Thank you for supporting **Minecraft MCP**! We welcome bug reports, examples of AI-built structures, improvements to the bilingual docs, and contributions to the Fabric, NeoForge and Forge mods or the Node.js MCP server.
 
 ---
 
@@ -19,57 +19,73 @@ Thank you for supporting **Minecraft MCP**! Whether you are reporting bugs in En
 
 ## 1. Development Prerequisites
 
-Before building the mods, running MCP tests, or executing release verification scripts locally, install the following tools:
+Choose the tools you need for your change. For MCP server work alone, install Node.js and npm.
 
 | Tool / Runtime | Required Version | Purpose |
 | :--- | :--- | :--- |
-| **JDK (Full 64-bit Java)** | **JDK 21** (including `jdk.httpserver`) | Compiles Fabric / NeoForge 1.21.1 mods and runs shared logic checks; point `JAVA_HOME` to JDK 21 |
-| **Node.js & npm** | **Node.js 20 or newer** | Runs the `mcp/` server (`@modelcontextprotocol/sdk` + `zod`) and local unit tests |
-| **PowerShell (`pwsh`)** | **PowerShell 7.3 or newer** | Runs read-only package verification (`tools/verify-release.ps1`) and shared logic checks (`common/src/test/check-release.ps1`) |
-| **Minecraft Java Edition** | **1.21.1** (live testing only) | Build baseline: Fabric Loader `0.16.9` + Fabric API `0.116.1+1.21.1` (manifest requires `>=0.16.0` / `>=0.115.0+1.21.1`), or NeoForge `21.1.268` (manifest requires `[21.1,21.2)`) |
+| **Python** | **3.11 or newer** | Runs the build, verification and packaging scripts in `tools/matrix/` |
+| **Full JDK** | **JDK 25** | Compiles the mods and runs Java regression tests and static linkage checks. Both `java` and `javac` on `PATH` must come from JDK 25 |
+| **Node.js and npm** | **Node.js 20 or newer** | Runs the `mcp/` server and its unit tests |
+| **PowerShell** | Optional | Runs the Windows verification wrappers via `pwsh` |
 
-> For `mcp/` server or documentation-only changes, **Node.js 20+** alone is sufficient to develop and run `npm --prefix ./mcp test` without launching Minecraft.
+The build sets the Java bytecode target for each release. For live tests, use a full runtime with `jdk.httpserver`. Use Java 17 for Minecraft 1.20.1–1.20.4, Java 21 for 1.20.5–1.21.1, and Java 25 for 26.1–26.4. The [compatibility matrix](COMPATIBILITY.en.md) lists loader versions and test coverage.
 
 ---
 
 ## 2. Project Structure
 
-The repository follows a shared-core multi-loader architecture paired with a single Node.js MCP server:
+All three loaders share a Java core and a single Node.js MCP server.
 
 | Directory | Responsibility & Contents |
 | :--- | :--- |
-| `common/` | Shared Java core for Fabric & NeoForge: localhost bridges (`ServerBridge`, `ClientBridge`, `GameBridge`), build scheduling & safety guards (`BuildQueue`, `BuildBudget`, `BuildGuard`), build motion rendering (`BuildMotion`, `MotionRenderer`, `MotionMesh`), spatial scanning (`WorldSurvey`), request ledger (`RequestLedger`), config & in-game UI (`McpConfig`, `McpConfigScreen`), bilingual lang resources (`en_us.json`, `zh_cn.json`), and shared verification script (`common/src/test/check-release.ps1`). |
-| `fabric/` | Fabric 1.21.1 adapter, entrypoints, Mixin config, Gradle Kotlin DSL + Fabric Loom build (`build.gradle.kts`, `gradle.properties`), and `fabric.mod.json`; distribution task is `remapJar`. |
-| `neoforge/` | NeoForge 1.21.1 adapter, entrypoints, Mixin config, ModDevGradle build (`build.gradle`, `gradle.properties`), and `META-INF/neoforge.mods.toml`; distribution task is `jar`. |
+| `common/` | Local bridges, build queue and budgets, spatial surveys, request ledger, animation, game settings, translations and Java regression tests. `versions/` contains version-specific code. |
+| `fabric/`, `neoforge/` | Loader entrypoints, adapters and manifests. The Gradle projects are for local Minecraft 1.21.1 development and debugging only. |
+| `forge/` | Shared Forge entrypoints and version-specific animation networking for 1.20.1 and 1.21.1. |
 | `mcp/` | Node.js MCP server (`src/`, 36 tools), free geometric program & blueprint/spatial engine, unit tests (`test/`), benchmark & integration scripts (`scripts/`), and reference docs (`README.md`, `README.en.md`, `PROGRAM.md`, `BLUEPRINTS.md`, `SPATIAL.md`, `PERFORMANCE.md`). |
-| `tools/` | Read-only release verification script `verify-release.ps1` checking `mcp/package.json`, lockfile parity, both distribution JARs (version, Java 21 bytecode target, entrypoints, Mixins, and EN/ZH lang key alignment). |
+| `tools/matrix/` | Defines supported targets, prepares dependencies, adapts sources and mappings, builds and checks each JAR, and packages the standalone MCP server. |
+| `release-dist/` | Distribution JARs and MCP server ZIP and TAR.GZ archives. Build caches and temporary check reports go into `.matrix/`. |
 
 ---
 
 ## 3. Build, Test & Verification Commands
 
-Run these commands from the repository root (Windows PowerShell shown; on macOS / Linux replace `.\fabric\gradlew.bat` / `.\neoforge\gradlew.bat` with `./fabric/gradlew` / `./neoforge/gradlew`):
+Run all commands from the repository root. First install the MCP dependencies and run the Node.js unit tests.
 
 ```powershell
-# 1. Build Fabric and NeoForge 1.21.1 distribution JARs
-.\fabric\gradlew.bat -p .\fabric remapJar
-.\neoforge\gradlew.bat -p .\neoforge jar
-
-# 2. Install MCP dependencies and run unit tests (offline, no game required)
-npm --prefix .\mcp ci
-npm --prefix .\mcp test
-
-# 3. Run read-only release package verification (requires PowerShell 7.3+)
-pwsh -File .\tools\verify-release.ps1
-
-# 4. Run shared core checks against the built JARs (requires JAVA_HOME -> JDK 21)
-pwsh -File .\common\src\test\check-release.ps1
+npm --prefix ./mcp ci
+npm --prefix ./mcp test
 ```
 
-### Verification Notes & Safety Rules
-- Both `tools/verify-release.ps1` and `common/src/test/check-release.ps1` are **offline read-only checks**: they never launch Minecraft, never modify saves, and never contact a bridge.
-- `check-release.ps1` locates Gson automatically from local Gradle caches, or accepts `-GsonJar <path>` if your cache lives elsewhere.
-- `npm --prefix ./mcp run benchmark` runs offline simulations. `npm --prefix ./mcp run integration` modifies a real Minecraft world and must **only** be run against an isolated disposable test directory/world—never against a player save, and never commit `.testing/` artifacts or test configs.
+Before a release, build and check the full matrix. Fabric and NeoForge each cover the 14 stable releases in the 1.20.1–1.21.1 and 26.1–26.4 ranges. Forge covers only 1.20.1 and 1.21.1, bringing the total to 30 JARs.
+
+```powershell
+python tools/matrix/pipeline.py --jobs 2
+python tools/matrix/pipeline.py --check-rebuild --jobs 2
+python tools/matrix/verify.py --tests
+python tools/matrix/linkage.py
+python tools/matrix/package_mcp.py
+python tools/matrix/check_mcp.py
+python tools/matrix/check_capture.py
+```
+
+| Command | Scope or output |
+| :--- | :--- |
+| `pipeline.py` | Downloads game and loader dependencies as needed and builds `release-dist/minecraft-mcp-<loader>-<minecraft>-<mod-version>.jar`. |
+| `pipeline.py --check-rebuild` | Compiles into a temporary directory and compares each JAR byte for byte with its tested release file. |
+| `verify.py` | Checks the JAR inventory, duplicate packages, CRCs, mod and lockfile versions, Java bytecode, loader entrypoints, Mixin registrations and bilingual resources offline. |
+| `verify.py --tests` | Performs the static audit, then runs `MotionChecks`, `BudgetChecks` and `LedgerChecks` against each JAR for 90 runs across the full matrix. Downloads missing game metadata and the matching Gson dependency. Writes the full report to `.matrix/checks.json`. |
+| `linkage.py` | Checks class, field and method references and Mixin injection targets against the game and loader mappings. Fetches missing dependencies and writes the full report to `.matrix/linkage.json`. |
+| `package_mcp.py` | Creates `release-dist/minecraft-mcp-server-<version>.zip` and a matching `.tar.gz` archive with identical server sources, dependency manifests and documentation. |
+| `check_mcp.py` | Compares both archives, installs each separately and checks the stdio handshake, tool list and two offline designs. |
+| `check_capture.py` | Tests PNG pixels, busy handling, cancellation and retry in all 12 modern JARs without capturing a live game frame. |
+
+For a single target, pass the same options, such as `--mc 1.20.1 --loader forge`, to `pipeline.py` and `verify.py`. Pass the resulting JAR path to `linkage.py --jar`. Windows users can also run `pwsh -File ./tools/verify-release.ps1` for the static audit or `pwsh -File ./common/src/test/check-release.ps1` for Java regression tests.
+
+### Live testing and save safety
+
+The commands above never launch Minecraft, connect to a game bridge or modify a save. Report automated checks, actual client or dedicated server launches, and untested features separately in your PR. `npm --prefix ./mcp run benchmark` runs offline simulations. `npm --prefix ./mcp run integration` modifies a live world. Run it only in an isolated, disposable test world.
+
+Run `smoke_fabric.py` and `smoke_fml.py` for each target with the corresponding Java executable, an accepted test-server EULA file and the required server installation. See each script's `--help`. Keep the run directories until `python tools/matrix/report.py` compares the tested copies, console logs and rebuild results against the release and generates the report and checksums. For Windows NeoForge 26.x `DebugFile` errors, repeat the NeoForge 26.4 command with `--control` and pass its `console.log` to `report.py --control <path>`. Finish with `python -B tools/matrix/verify.py --checksums`.
 
 ---
 
@@ -100,12 +116,12 @@ Before filing a bug, check [Quickstart & Troubleshooting (QUICKSTART.en.md)](QUI
 1. **Keep PRs Focused**: Target one clear bug fix, enhancement, or documentation update per PR and link related issues (e.g., `Closes #123`).
 2. **Maintain Loader & Bilingual Parity**:
    - When adding or editing in-game UI text, update both `common/src/main/resources/assets/minecraft_mcp/lang/en_us.json` and `zh_cn.json` with identical keys (enforced by CI and `verify-release.ps1`).
-   - When updating user-facing setup, tool behavior, or community guides, keep the Simplified Chinese and English counterparts aligned (`README.md` / `README.en.md`, `QUICKSTART.md` / `QUICKSTART.en.md`, `mcp/README.md` / `mcp/README.en.md`, `CONTRIBUTING.md` / `CONTRIBUTING.en.md`).
+   - When updating user-facing setup, tool behavior, or community guides, keep the Simplified Chinese and English counterparts aligned (`README.md` / `README.en.md`, `QUICKSTART.md` / `QUICKSTART.en.md`, `COMPATIBILITY.md` / `COMPATIBILITY.en.md`, `mcp/README.md` / `mcp/README.en.md`, `CONTRIBUTING.md` / `CONTRIBUTING.en.md`).
 3. **Preserve Version & Manifest Integrity**:
-   - Keep `mcp/package.json`, `mcp/package-lock.json` (including `packages[""].version`), `fabric/build.gradle.kts`, and `neoforge/gradle.properties` synchronized when bumping versions.
-   - Never reintroduce `All Rights Reserved` in `fabric.mod.json` or `neoforge.mods.toml`.
+   - Keep `mcp/package.json`, `mcp/package-lock.json` (including `packages[""].version`), `mcp/src/index.mjs`, `fabric/build.gradle.kts`, `neoforge/gradle.properties`, and the version definitions in `tools/matrix/` (such as `RELEASE` in `tools/matrix/pipeline.py`, `tools/matrix/check_mcp.py`, and related verification scripts) synchronized when bumping versions.
+   - Never reintroduce `All Rights Reserved` in `fabric.mod.json`, `mods.toml` or `neoforge.mods.toml`.
 4. **Keep the Repository Clean & Secret-Free**:
-   - Never commit `MINECRAFT_MCP_TOKEN`, `MCP_SERVER_TOKEN`, `security.token`, `.env`, `.testing/`, `.tmp/`, `node_modules/`, Gradle caches, or stray `build/libs/*.jar` files.
+   - Never commit `MINECRAFT_MCP_TOKEN`, `MCP_SERVER_TOKEN`, `security.token`, `.env`, `.testing/`, `.tmp/`, `.matrix/`, `node_modules/`, Gradle caches, or unrequested artifacts from `release-dist/` or `build/libs/`.
 5. **Pass CI & Complete the PR Template**:
    - Ensure GitHub Actions `CI` (`mcp-test` and `repo-sanity`) passes and complete every relevant checklist item in `.github/PULL_REQUEST_TEMPLATE.md`.
 

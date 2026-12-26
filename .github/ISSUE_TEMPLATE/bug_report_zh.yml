@@ -1,5 +1,5 @@
 name: "Bug 反馈（中文）"
-description: "报告 Minecraft MCP 模组（Fabric / NeoForge 1.21.1）或 Node.js MCP 服务中的缺陷、崩溃或行为异常"
+description: "报告 Minecraft MCP 模组（Fabric / NeoForge / Forge）或 Node.js MCP 服务中的缺陷、崩溃或行为异常"
 title: "[Bug] "
 labels:
   - "bug"
@@ -23,10 +23,11 @@ body:
       label: "加载器与涉及模块"
       description: "请选择最符合当前问题所在的加载器或组件。"
       options:
-        - "Fabric 1.21.1 模组"
-        - "NeoForge 1.21.1 模组"
+        - "Fabric 模组"
+        - "NeoForge 模组"
+        - "Forge 模组（1.20.1 或 1.21.1）"
         - "Node.js MCP 服务（mcp/）"
-        - "双端均受影响（Fabric + NeoForge / common 共享逻辑）"
+        - "多个加载器受影响 / 共享模组逻辑（common/）"
         - "模组与 MCP 服务桥接通信 / 工具协同"
         - "构建脚本、验包工具或文档"
     validations:
@@ -50,13 +51,13 @@ body:
     id: version_info
     attributes:
       label: "环境与版本信息"
-      description: "请尽可能完整地填写以下各项版本，帮助我们快速复现。"
+      description: "请为每个受影响的实例填写确切的游戏和加载器版本。已测试的组合见[兼容性表](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/COMPATIBILITY.md)。"
       value: |
         - Mod 版本（如 0.3.0）：
         - MCP 服务版本（如 0.3.0）：
-        - Minecraft 版本：1.21.1
-        - 加载器与依赖版本（如 Fabric Loader 0.16.9 + Fabric API 0.116.1+1.21.1，或 NeoForge 21.1.268）：
-        - Java 版本（`java -version`，需完整 JDK 21）：
+        - Minecraft Java 版完整版本号（含补丁号，如有）：
+        - 加载器与依赖版本（如 Fabric Loader 0.20.1 + Fabric API 0.116.1+1.21.1、NeoForge 21.1.268 或 Forge 52.1.22）：
+        - 游戏实际使用的 Java 版本（`java -version`，1.20.1–1.20.4 用 17，1.20.5–1.21.1 用 21，26.1–26.4 用 25）：
         - Node.js 版本（`node --version`，需 >= 20）：
         - 操作系统与 MCP 宿主（如 Windows 11 24H2 / macOS / Linux；Codex / 其他宿主）：
     validations:

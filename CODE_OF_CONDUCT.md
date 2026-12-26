@@ -18,7 +18,7 @@
 **Minecraft MCP** 是一个面向中文与英文双语玩家、开发者、服主与 AI 建造爱好者的开源社区。我们致力于为每一位普通用户、测试者与开源贡献者提供**友善、开放、专业、无骚扰**的交流环境（覆盖 GitHub Discussions、GitHub Issues 与 Pull Requests）。
 
 ### 2. 我们提倡的行为
-- **友善与尊重**：尊重不同语言（简体中文 / English）、不同加载器偏好（Fabric / NeoForge）及不同技术背景的社区成员，对事不对人。
+- **友善与尊重**：尊重不同语言（简体中文 / English）、不同加载器偏好（Fabric / NeoForge / Forge）及不同技术背景的社区成员，对事不对人。
 - **高质量、已脱敏的问题反馈**：提交 Bug 反馈时请使用对应的[中文 / 英文 Issue 表单](https://github.com/DxDxDxis/Minecraft-MCP/issues/new/choose)，清楚写明**加载器、部署模式、Mod/MCP/Java/Node.js 版本及最小复现步骤**，并务必隐去 `MINECRAFT_MCP_TOKEN`、`MCP_SERVER_TOKEN`、服务器隐私地址与个人路径。
 - **清晰的分区交流**：
   - 安装配置求助、使用心得、创意提案以及 AI 建造作品/蓝图/几何程序展示，请发至 **[GitHub Discussions 社区交流论坛](https://github.com/DxDxDxis/Minecraft-MCP/discussions)**；
@@ -46,7 +46,7 @@
 **Minecraft MCP** is a bilingual (Chinese & English) open-source community for Minecraft players, server administrators, mod developers, and AI-building enthusiasts. We are committed to providing a **welcoming, respectful, constructive, and harassment-free experience** for every ordinary user, tester, and contributor across GitHub Discussions, GitHub Issues, and Pull Requests.
 
 ### 2. Expected Behavior
-- **Be Respectful & Inclusive**: Communicate courteously across both Chinese and English threads, regardless of loader preference (Fabric / NeoForge) or experience level; keep feedback constructive and focused on technical merit.
+- **Be Respectful & Inclusive**: Communicate courteously across both Chinese and English threads, regardless of loader preference (Fabric / NeoForge / Forge) or experience level; keep feedback constructive and focused on technical merit.
 - **Submit Actionable, Sanitized Reports**: When reporting bugs, use our bilingual [Issue Forms](https://github.com/DxDxDxis/Minecraft-MCP/issues/new/choose) and provide the **mod loader, runtime mode, Mod/MCP/Java/Node.js versions, minimal reproduction steps**, and sanitized logs (never include `MINECRAFT_MCP_TOKEN`, `MCP_SERVER_TOKEN`, private server credentials, or sensitive local paths).
 - **Use the Right Channel**:
   - Setup Q&A, general chat, brainstorming ideas, and Show & Tell (AI-built structures, blueprints, geometric programs, screenshots) belong in **[GitHub Discussions](https://github.com/DxDxDxis/Minecraft-MCP/discussions)**;

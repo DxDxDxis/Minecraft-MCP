@@ -25,9 +25,9 @@ body:
     id: showcase_body
     attributes:
       label: "作品介绍、截图与蓝图片段 / Showcase Details, Screenshots & Blueprints"
-      description: "直接拖入游戏截图或录屏，并欢迎附上使用的加载器（Fabric / NeoForge）、版本号、建造思路或可复用的几何程序 JSON！"
+      description: "欢迎附上游戏截图或录屏、完整游戏版本号、加载器（Fabric / NeoForge / Forge）、建造思路或可复用的几何程序 JSON！"
       placeholder: |
-        版本与加载器 / Version & Loader: Minecraft 1.21.1 + Fabric / NeoForge + Minecraft MCP 0.3.0
+        版本与加载器 / Version & Loader: Minecraft 26.4 + NeoForge 26.4.0.34-beta + Minecraft MCP 0.3.0
         作品亮点 / Highlights: ...
         （欢迎拖入截图或粘贴不含敏感信息的 program JSON / Drag-and-drop screenshots or paste sanitized program JSON）
     validations:

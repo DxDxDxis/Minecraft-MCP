@@ -17,8 +17,9 @@ body:
     attributes:
       label: "游戏加载器 / Mod Loader"
       options:
-        - "Fabric 1.21.1"
-        - "NeoForge 1.21.1"
+        - "Fabric"
+        - "NeoForge"
+        - "Forge (1.20.1 / 1.21.1)"
         - "离线设计（未使用游戏模组 / Offline Design Only）"
         - "尚未安装 / Not Installed Yet"
     validations:
@@ -40,9 +41,9 @@ body:
   - type: input
     id: env_versions
     attributes:
-      label: "版本信息 / Versions (Mod, MCP, Loader, Java, Node.js, OS)"
-      description: "请填写关键版本信息，方便大家快速定位 / Include key versions for faster answers."
-      placeholder: "例如 / e.g.: Mod 0.3.0, MCP 0.3.0, MC 1.21.1, Fabric 0.16.9 + API 0.116.1, JDK 21, Node 20, Win 11"
+      label: "版本信息 / Versions (Minecraft, Mod, MCP, Loader, Java, Node.js, OS)"
+      description: "请写明完整游戏版本号、加载器及依赖版本 / Include the exact Minecraft, loader and dependency versions."
+      placeholder: "Minecraft 1.20.1, Mod 0.3.0, MCP 0.3.0, Forge 47.4.32, Java 17, Node.js 20, Windows 11"
     validations:
       required: true
 

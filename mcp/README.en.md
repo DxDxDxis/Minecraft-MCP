@@ -2,7 +2,7 @@
 
 # Minecraft MCP 0.3.0 Usage Guide
 
-This directory contains the unified MCP server shared by both the Fabric and NeoForge mods, built with **Node.js 20+** and the official TypeScript SDK (`@modelcontextprotocol/sdk`). For Minecraft mod installation, upgrades, and rollback, see the [Root README](../README.en.md).
+This directory contains the unified MCP server shared by the Fabric, NeoForge, and Forge mods, built with **Node.js 20+** and the official TypeScript SDK (`@modelcontextprotocol/sdk`). The MCP service is shared across loaders while the game-side adapters handle version differences. For Minecraft mod installation, upgrades, and rollback, see the [Root README](../README.en.md).
 
 ## Connection
 
@@ -50,6 +50,10 @@ For full geometry specifications, see [Geometry Operations Guide (ZH)](PROGRAM.m
 4. `waitMs` bounds only the current tool call's wait duration. Once an in-flight `taskId` is returned, poll `minecraft_get_task` and pause, resume, or cancel if needed. Canceling preserves already-placed blocks. `minecraft_undo_build` selectively reverts blocks backed by available session history; player modifications or unsafe restorations are reported as conflicts.
 5. `minecraft_build` defaults to `response: "summary"`. Use `details` or call `minecraft_build_report` with `reportId` for sections (`summary`, `design`, `site`, `changes`, `conflicts`, `paths`, `regions`, `timing`, `motion`) and paginate via `nextCursor`. Report IDs cannot be used for mutating controls such as pause or undo.
 6. Inspect task status, actual block changes, already-matching cells, conflicts, unknown cells, and verification coverage separately. A finished task may still have conflicts. Visual checks require a paired client; manual interaction, redstone/mechanism tests, and reference-image comparisons must also be verified separately.
+
+## Versions and Loaders
+
+Game-side distribution covers Minecraft 1.20.1–1.21.1 and 26.1–26.4. Fabric and NeoForge are built for all of these versions. Forge is built only for 1.20.1 and 1.21.1. Java 17, 21, and 25 correspond to 1.20.1–1.20.4, 1.20.5–1.21.1, and 26.1–26.4. See the root [compatibility matrix](../COMPATIBILITY.en.md) for the build, static verification, and live-test scope of each combination.
 
 ## Permissions and Compatibility
 

@@ -2,7 +2,7 @@
 
 # Minecraft MCP 0.3.0 使用说明
 
-本目录提供一套 Fabric 与 NeoForge 共用的 MCP 服务，使用 Node.js 20+ 与官方 TypeScript SDK。游戏端安装、升级和回退见 [根目录说明](../README.md)。
+本目录提供一套 Fabric、NeoForge 与 Forge 共用的 MCP 服务，使用 Node.js 20+ 与官方 TypeScript SDK。游戏端安装、升级和回退见 [根目录说明](../README.md)。MCP 服务本身跨加载器共用，版本差异由游戏端适配层处理。
 
 ## 连接
 
@@ -50,6 +50,10 @@
 4. `waitMs` 仅控制本次等待。收到在途状态后用原 `taskId` 调 `minecraft_get_task`，必要时暂停、恢复或取消。取消不会还原已写入的位置。`minecraft_undo_build` 根据仍可用的历史选择性恢复，玩家后改和不安全的恢复会产生冲突。
 5. 新入口默认 `response: "summary"`。需要详细结果时用 `details`，或按 `reportId` 调 `minecraft_build_report`，章节包括 `summary`、`design`、`site`、`changes`、`conflicts`、`paths`、`regions`、`timing`、`motion`。按 `nextCursor` 翻页。报告编号不能用于暂停、撤销等写操作。
 6. 分开检查任务状态、实际变更、原本正确的格数、冲突、未知位置和验收覆盖。已完成调度的任务仍可能有冲突。没有配对客户端时无法核验画面，实际交互、机械测试或原图比较也需分别确认。
+
+## 版本与加载器
+
+游戏端分发包覆盖 Minecraft 1.20.1–1.21.1 与 26.1–26.4。Fabric 和 NeoForge 构建全部这些版本，Forge 仅构建 1.20.1 与 1.21.1。Java 17、21、25 分别对应 1.20.1–1.20.4、1.20.5–1.21.1、26.1–26.4。各组合的实际构建、静态验包和实机验证范围见根目录 [兼容矩阵](../COMPATIBILITY.md)。
 
 ## 权限与兼容
 

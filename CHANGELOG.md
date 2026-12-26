@@ -7,6 +7,11 @@
 <a id="简体中文"></a>
 ## 简体中文
 
+### [0.3.0 — 多版本与多加载器矩阵] — 2026-12-26
+
+- **全版本矩阵适配**：Fabric 与 NeoForge 各覆盖 14 个正式版（`1.20.1–1.21.1` 与 `26.1–26.4`，跳过 `1.21.2–1.21.11` 与 `26.4.1`），新增 **Forge** 支持（覆盖 `1.20.1` 与 `1.21.1`），共计 **30 份版本专用模组 JAR**，按游戏版本对应 Java 17 / 21 / 25。依赖版本、加载器下限与 Forge 功能说明见 [兼容矩阵](COMPATIBILITY.md)。
+- **30 包独立服全量验收与独立归档**：全部 30 份成品均通过离线结构/字节码/静态链接检查、90 次 Java 回归测试（`MotionChecks`、`BudgetChecks`、`LedgerChecks`）、12 次 26.x 截图测试以及 30 次隔离独立服启动/读写/请求去重/撤销/关服验收；逐包验收记录 `verification.json`、两份独立 MCP 服务端归档与完整 `SHA256SUMS.txt` 随发行提供。下方首发记录描述原有的两份 1.21.1 Gradle 构建，单人世界实测结果仅适用于当时的构建。
+
 ### [0.3.0] — 2026-12-25（正式开源首发 · MITNC）
 
 #### 核心新能力
@@ -35,6 +40,11 @@
 
 <a id="english"></a>
 ## English
+
+### [0.3.0 — Multi-Version & Multi-Loader Matrix] — 2026-12-26
+
+- **Full Version Matrix**: Fabric and NeoForge each cover 14 stable releases (`1.20.1–1.21.1` and `26.1–26.4`, skipping `1.21.2–1.21.11` and `26.4.1`), plus new **Forge** support for `1.20.1` and `1.21.1` — **30 version-specific mod JARs total** targeting Java 17, 21, and 25 as required by Minecraft. See the [compatibility matrix](COMPATIBILITY.en.md) for exact dependencies and Forge feature parity.
+- **30-JAR Dedicated-Server Verification & Bundles**: All 30 JARs passed offline archive/bytecode/static linkage checks, 90 Java regression runs (`MotionChecks`, `BudgetChecks`, `LedgerChecks`), 12 modern capture tests, and 30 isolated dedicated-server startup, read/write, replay, undo, and shutdown checks. Per-JAR evidence (`verification.json`), standalone MCP server archives, and `SHA256SUMS.txt` ship with the release. The original singleplayer results below apply only to the two initial 1.21.1 Gradle builds.
 
 ### [0.3.0] — 2026-12-25 (Initial Open-Source Release · MITNC)
 

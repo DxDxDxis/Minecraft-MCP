@@ -1,5 +1,5 @@
 name: "Bug Report (English)"
-description: "Report a bug, crash, or unexpected behavior in the Minecraft MCP mods (Fabric / NeoForge 1.21.1) or Node.js MCP server"
+description: "Report a bug or crash in the Fabric, NeoForge or Forge mod or the Node.js MCP server"
 title: "[Bug] "
 labels:
   - "bug"
@@ -23,10 +23,11 @@ body:
       label: "Loader & Affected Component"
       description: "Select the mod loader or component closest to the issue."
       options:
-        - "Fabric 1.21.1 Mod"
-        - "NeoForge 1.21.1 Mod"
+        - "Fabric Mod"
+        - "NeoForge Mod"
+        - "Forge Mod (1.20.1 or 1.21.1)"
         - "Node.js MCP Server (mcp/)"
-        - "Both Loaders Affected (Fabric + NeoForge / common)"
+        - "Multiple Loaders / Shared Mod Logic (common/)"
         - "Mod & MCP Bridge Communication / Tool Integration"
         - "Build Scripts, Verification Tools, or Documentation"
     validations:
@@ -50,13 +51,13 @@ body:
     id: version_info
     attributes:
       label: "Environment & Version Details"
-      description: "Provide exact versions to help maintainers reproduce the issue quickly."
+      description: "Give the exact Minecraft and loader versions for each affected installation. See the [compatibility matrix](https://github.com/DxDxDxis/Minecraft-MCP/blob/main/COMPATIBILITY.en.md) for tested combinations."
       value: |
         - Mod version (e.g., 0.3.0):
         - MCP server version (e.g., 0.3.0):
-        - Minecraft version: 1.21.1
-        - Loader & dependency versions (e.g., Fabric Loader 0.16.9 + Fabric API 0.116.1+1.21.1, or NeoForge 21.1.268):
-        - Java version (`java -version`, full JDK 21 required):
+        - Exact Minecraft Java Edition version, including patch number if applicable:
+        - Loader and dependencies (e.g., Fabric Loader 0.20.1 + Fabric API 0.116.1+1.21.1, NeoForge 21.1.268 or Forge 52.1.22):
+        - Game Java runtime (`java -version`, 17 for 1.20.1–1.20.4, 21 for 1.20.5–1.21.1, 25 for 26.1–26.4):
         - Node.js version (`node --version`, >= 20 required):
         - OS & MCP host client (e.g., Windows 11 24H2 / macOS / Linux; Codex / other host):
     validations:

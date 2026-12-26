@@ -214,7 +214,7 @@ final class BuildQueue {
         String section=text(req,"section","changes");
         if(!Set.of("changes","conflicts").contains(section))return error("invalid_section");
         boolean changes=section.equals("changes");
-        int total=changes?j.changes.size():j.issues.size();int cursor=number(req,"cursor",0),limit=Math.clamp(number(req,"limit",100),1,512);
+        int total=changes?j.changes.size():j.issues.size();int cursor=number(req,"cursor",0),limit=Math.max(1,Math.min(512,number(req,"limit",100)));
         if(cursor<0||cursor>total)return error("invalid_cursor");
         var items=new ArrayList<Map<String,Object>>();int end=Math.min(cursor+limit,total);
         for(int i=cursor;i<end;i++){
@@ -306,6 +306,14 @@ final class BuildQueue {
         j.prepare(supports.iterator(),raw->j.supports.add(pos(raw).below()));
         return enqueue(j);
     }
+    // Walk the original history lazily, including on Java 17 where List.reversed is unavailable.
+    private static <T> Iterator<T> backwards(List<T> items) {
+        var it = items.listIterator(items.size());
+        return new Iterator<>() {
+            public boolean hasNext() { return it.hasPrevious(); }
+            public T next() { return it.previous(); }
+        };
+    }
     Map<String,Object> undo(String id,Map<String,Object> req){
         var old=jobs.get(id);if(old==null)return error("task_not_found");if(!old.terminal())return error("task_not_terminal");
         if(old.type.equals("undo"))return error("undo_of_undo_unsupported");
@@ -318,7 +326,7 @@ final class BuildQueue {
                 var p=pos(raw);if(!old.history.containsKey(p)||!selection.add(p))throw new IllegalArgumentException("invalid_selection: "+xyz(p));
             });
         }else j.requested=old.changes.size();
-        j.prepare(old.changes.reversed().iterator(),p->{
+        j.prepare(backwards(old.changes),p->{
             if(selective&&!selection.contains(p))return;
             var saved=old.history.get(p);var pair=partner(saved.after,p);
             if(selective&&pair!=null&&!selection.contains(pair))throw new IllegalArgumentException("incomplete_pair: "+xyz(p));
@@ -387,11 +395,11 @@ final class BuildQueue {
             String why=conflict(j,e,actual);if(why!=null){reason=why;break;}
         }
         if(reason!=null){
-            if(transientConflict(reason)&&!j.stage.equals("direct")){transition(j,"paused",reason+": "+xyz(group.getFirst().p));return;}
+            if(transientConflict(reason)&&!j.stage.equals("direct")){transition(j,"paused",reason+": "+xyz(group.get(0).p));return;}
             for(var e:group){j.issue(e.p,reason);j.conflicts++;}return;
         }
         var changed=new ArrayList<Edit>();
-        var scope=begin(j.id,j.isFill()||j.undo()||j.type.equals("repair")?j.type:group.getFirst().phase);
+        var scope=begin(j.id,j.isFill()||j.undo()||j.type.equals("repair")?j.type:group.get(0).phase);
         try {
         for(var e:group){var old=w.getBlockState(e.p);j.phase=e.phase;
             if(matches(j,e,old)){j.correct++;continue;}
@@ -410,7 +418,7 @@ final class BuildQueue {
             if(changed.size()+group.stream().filter(e->!changed.contains(e)&&matches(j,e,w.getBlockState(e.p))).count()!=group.size()){
                 // Restore partial pair when the engine rejects the second half. No intermediate motion escapes the scope.
                 for(Edit e:changed){Saved saved=j.history.remove(e.p);w.setBlock(e.p,saved.before,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
-                    j.changed--;j.changes.removeLast();j.failed++;j.issue(e.p,"pair_write_rejected");}
+                    j.changed--;j.changes.remove(j.changes.size()-1);j.failed++;j.issue(e.p,"pair_write_rejected");}
                 transition(j,"failed","pair_write_rejected");return;
             }
             for(var e:changed){var state=w.getBlockState(e.p);w.blockUpdated(e.p,state.getBlock());state.updateNeighbourShapes(w,e.p,Block.UPDATE_ALL);}
@@ -483,8 +491,8 @@ final class BuildQueue {
         var group=j.groups.get(j.index);if(group.size()>remaining)return -1;
         for(var e:group)if(!available(j,e.p))return 1;
         if(j.stage.equals("preflight")){
-            if(j.replace.isEmpty()||id(j.w.getBlockState(group.getFirst().p)).equals(j.replace))preflight(j,group);
-            else group.getFirst().expected=j.w.getBlockState(group.getFirst().p);
+            if(j.replace.isEmpty()||id(j.w.getBlockState(group.get(0).p)).equals(j.replace))preflight(j,group);
+            else group.get(0).expected=j.w.getBlockState(group.get(0).p);
         }
         else if(j.stage.equals("verifying")){
             for(var e:group){if(!j.processed.contains(e.p))continue;var actual=j.w.getBlockState(e.p);

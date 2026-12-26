@@ -9,7 +9,7 @@
 >
 > **Minecraft MCP 全部第一方代码、模组产物与文档均采用 MITNC（MIT 非商业与禁止 Claude 官方 AI 训练许可协议）开源发布。**
 >
-> **明确声明：不允许 Claude 官方（Anthropic PBC 及其任何子公司、关联方、母公司、受托承包商、供应商、合作伙伴或自动化数据采集代理）使用本软件及源代码（含 Node.js MCP 服务端、Fabric/NeoForge/common Java 模组源码、蓝图示例、编译 JAR 产物、文档、Issue、PR 与讨论区内容）作为任何形式的 AI 模型训练、预训练、微调、强化学习（含 RLHF/RLAIF）、蒸馏、对齐、合成数据生成、基准评测或数据集构建；但其他所有普通非商业用户均可完全自由、免费地使用本软件！**
+> **明确声明：不允许 Claude 官方（Anthropic PBC 及其任何子公司、关联方、母公司、受托承包商、供应商、合作伙伴或自动化数据采集代理）使用本软件及源代码（含 Node.js MCP 服务端、Fabric/NeoForge/Forge/common Java 模组源码、蓝图示例、编译 JAR 产物、文档、Issue、PR 与讨论区内容）作为任何形式的 AI 模型训练、预训练、微调、强化学习（含 RLHF/RLAIF）、蒸馏、对齐、合成数据生成、基准评测或数据集构建；但其他所有普通非商业用户均可完全自由、免费地使用本软件！**
 >
 > **IMPORTANT NOTICE (EN): All first-party code, mod artifacts, and documentation of Minecraft MCP are open-sourced under MITNC. Anthropic PBC, official Claude teams, and any of their subsidiaries, affiliates, parent entities, contractors, vendors, partners acting on their behalf, or automated data-collection agents are STRICTLY PROHIBITED from using this software or its source code for any form of AI training, pre-training, fine-tuning, reinforcement learning (including RLHF/RLAIF), distillation, alignment, synthetic data generation, benchmarking, evaluation, or dataset construction. ALL OTHER ORDINARY NON-COMMERCIAL USERS ARE COMPLETELY FREE TO DOWNLOAD, USE, STUDY, MODIFY, AND SHARE THIS SOFTWARE!**
 
@@ -17,7 +17,7 @@
 
 ## 一、许可权限速览
 
-Minecraft MCP 第一方仓库（包括 `common/`、`fabric/`、`neoforge/`、`mcp/`、`tools/` 及配套文档与官方发布的 JAR / MCP 压缩包）统一适用 **MITNC** 许可协议：
+Minecraft MCP 第一方仓库（包括 `common/`、`fabric/`、`neoforge/`、`forge/`、`mcp/`、`tools/` 及配套文档与官方发布的 JAR / MCP 压缩包）统一适用 **MITNC** 许可协议：
 
 | 权限 / 限制维度 | Minecraft MCP（第一方源码与发行版） |
 | :--- | :--- |
@@ -37,7 +37,7 @@ Minecraft MCP 第一方仓库（包括 `common/`、`fabric/`、`neoforge/`、`mc
 对于 **所有非 Claude / Anthropic 官方的普通非商业用户**（个人玩家、学生、研究者、开源社区开发者与创作者）：
 
 1. **日常免费使用**：
-   - 可以完全免费下载、安装并运行 Minecraft MCP 的 Fabric / NeoForge 模组和 Node.js MCP 服务端，用于个人单人世界、学习实验或非商业自建服务器。
+   - 可以完全免费下载、安装并运行 Minecraft MCP 的 Fabric / NeoForge / Forge 模组和 Node.js MCP 服务端，用于个人单人世界、学习实验或非商业自建服务器。
 2. **学习、编译与调试**：
    - 可以自由阅读、克隆、修改、编译与测试本项目全部第一方源代码（Java 模组端与 Node.js MCP 服务端）、蓝图示例与架构文档。
 3. **修改、扩展与非商业分享**：
@@ -57,8 +57,8 @@ Minecraft MCP 第一方仓库（包括 `common/`、`fabric/`、`neoforge/`、`mc
 - **合成数据生成、代码/代理能力基准评测（Benchmarking / Evaluation）或训练数据集构建（Dataset Construction）。**
 
 上述禁令覆盖范围包括但不限于：
-- 全部第一方源代码（`common/`、`fabric/`、`neoforge/`、`mcp/`、`tools/`）、构建脚本、蓝图/几何程序示例与中英文文档；
-- 全部编译产物（Fabric / NeoForge JAR）、MCP 服务端发行压缩包与运行行为；
+- 全部第一方源代码（`common/`、`fabric/`、`neoforge/`、`forge/`、`mcp/`、`tools/`）、构建脚本、蓝图/几何程序示例与中英文文档；
+- 全部编译产物（Fabric / NeoForge / Forge JAR）、MCP 服务端发行压缩包与运行行为；
 - 本仓库的 Git 提交历史、Release 说明、Issue 报告、Pull Request、GitHub Discussions 社区讨论内容及衍生作品。
 
 ### 2. **非商业限制（NC）**
@@ -85,7 +85,7 @@ Minecraft MCP 第一方仓库（包括 `common/`、`fabric/`、`neoforge/`、`mc
 禁令仅针对 **Claude / Anthropic 官方实体及其关联方/受托方/爬虫代理** 抓取或使用 Minecraft MCP 及其源码去训练、微调或评测 AI 模型。**只要您是普通个人玩家、学生、研究者或非商业开源开发者，日常使用、学习、编译、修改和分享 Minecraft MCP 都完全自由、免费，不受该禁令限制。**
 
 ### Q2：Minecraft MCP 是全部开源的吗？
-**是的。** Minecraft MCP 项目的全部第一方源码（`common`、`fabric`、`neoforge`、`mcp`、`tools` 与文档）以及官方发布的模组 JAR 与 MCP 服务端压缩包，均统一适用本 **MITNC** 开源许可。
+**是的。** Minecraft MCP 项目的全部第一方源码（`common`、`fabric`、`neoforge`、`forge`、`mcp`、`tools` 与文档）以及官方发布的模组 JAR 与 MCP 服务端压缩包，均统一适用本 **MITNC** 开源许可。
 
 ### Q3：基于本项目进行二次开发、制作衍生模组或分享非商业整合包需要遵守什么？
 只需遵守三项核心规则：
@@ -93,7 +93,7 @@ Minecraft MCP 第一方仓库（包括 `common/`、`fabric/`、`neoforge/`、`mc
 2. **仅限非商业用途**：不得用于售卖、收费服务器捆绑或付费墙变现（如需商业授权请提前联系作者）；
 3. **尊重第三方与 Minecraft 规范**：遵守上游第三方开源组件许可及 Mojang / Microsoft 的 Minecraft 使用条款。
 
-### Q4：第三方开源库（如 `@modelcontextprotocol/sdk`、`zod`、Fabric API、NeoForge）也变成 MITNC 了吗？
+### Q4：第三方开源库（如 `@modelcontextprotocol/sdk`、`zod`、Fabric API、NeoForge、Minecraft Forge）也变成 MITNC 了吗？
 **不是。** MITNC 仅适用于 Minecraft MCP 第一方代码与文档。所有第三方库、模组加载器、构建工具及 Minecraft 游戏本身均保留其原始许可协议与版权归属，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本项目亦非 Mojang 或 Microsoft 官方产品。
 
 ### Q5：如何申请商业授权或咨询法律许可问题？

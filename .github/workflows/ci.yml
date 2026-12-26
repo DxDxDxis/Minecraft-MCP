@@ -38,7 +38,7 @@ jobs:
         run: npm --prefix ./mcp test
 
   repo-sanity:
-    name: Repository Metadata & License Sanity
+    name: Repository Metadata, Multi-Loader & License Sanity
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -49,7 +49,12 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Verify LICENSE, MCP version parity, mod manifests, and lang keys
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify LICENSE, MCP version parity, mod manifests, docs, Forge sources, and lang keys
         run: |
           node -e '
             const fs = require("node:fs");
@@ -121,4 +126,64 @@ jobs:
               fail(`Language key mismatch: en_us.json (${enKeys.length}) vs zh_cn.json (${zhKeys.length}).`);
             }
             console.log("OK: en_us.json and zh_cn.json key parity verified (" + enKeys.length + " keys).");
+
+            // 5. Bilingual compatibility docs & Forge multi-version sources
+            const requiredFiles = [
+              "COMPATIBILITY.md",
+              "COMPATIBILITY.en.md",
+              "forge/src/main/java/com/minecraftmcp/forge/ForgeMinecraftMcp.java",
+              "forge/versions/1.20.1/ForgeMotion.java",
+              "forge/versions/1.21.1/ForgeMotion.java"
+            ];
+            for (const relPath of requiredFiles) {
+              if (!fs.existsSync(relPath)) {
+                fail(`Required file is missing: ${relPath}`);
+              }
+              const content = fs.readFileSync(relPath, "utf8").trim();
+              if (!content.length) {
+                fail(`Required file is empty: ${relPath}`);
+              }
+            }
+            console.log("OK: Compatibility docs and Forge multi-version source files verified (" + requiredFiles.length + " files).");
           '
+
+      - name: Compile-check matrix Python scripts
+        run: python3 -m py_compile tools/matrix/*.py
+
+      - name: Verify matrix script inventory and version parity with mcp/package.json
+        run: |
+          python3 -B - << 'PY'
+          import glob, json, pathlib, re, sys
+
+          root = pathlib.Path(".")
+          py_files = sorted(glob.glob("tools/matrix/*.py"))
+          if len(py_files) < 13:
+              sys.exit(f"Expected at least 13 Python scripts in tools/matrix/, found {len(py_files)}")
+
+          pkg_version = json.loads((root / "mcp/package.json").read_text("utf-8"))["version"]
+
+          sys.path.insert(0, str((root / "tools/matrix").resolve()))
+          import pipeline
+
+          if pipeline.RELEASE != pkg_version:
+              sys.exit(f"pipeline.RELEASE ({pipeline.RELEASE}) != mcp/package.json version ({pkg_version})")
+          if len(pipeline.TARGETS) != 30:
+              sys.exit(f"Expected 30 matrix targets in tools/matrix/pipeline.py, found {len(pipeline.TARGETS)}")
+
+          fabric_gradle = (root / "fabric/build.gradle.kts").read_text("utf-8")
+          m_fabric = re.search(r'(?m)^\s*version\s*=\s*"([^"]+)"', fabric_gradle)
+          if not m_fabric or m_fabric.group(1) != pkg_version:
+              sys.exit(f"fabric/build.gradle.kts version mismatch (expected {pkg_version})")
+
+          neo_props = (root / "neoforge/gradle.properties").read_text("utf-8")
+          m_neo = re.search(r"(?m)^\s*mod_version\s*=\s*([^\s]+)", neo_props)
+          if not m_neo or m_neo.group(1) != pkg_version:
+              sys.exit(f"neoforge/gradle.properties mod_version mismatch (expected {pkg_version})")
+
+          mcp_index = (root / "mcp/src/index.mjs").read_text("utf-8")
+          m_index = re.search(r"""version:\s*['"]([^'"]+)['"]""", mcp_index)
+          if not m_index or m_index.group(1) != pkg_version:
+              sys.exit(f"mcp/src/index.mjs SERVER_INFO.version mismatch (expected {pkg_version})")
+
+          print(f"OK: {len(py_files)} matrix Python scripts verified; pipeline.RELEASE={pipeline.RELEASE} ({len(pipeline.TARGETS)} targets) matches mcp/package.json, fabric/build.gradle.kts, neoforge/gradle.properties, and mcp/src/index.mjs.")
+          PY

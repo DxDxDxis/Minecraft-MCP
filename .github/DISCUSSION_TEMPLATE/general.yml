@@ -24,7 +24,7 @@ body:
     id: content
     attributes:
       label: "讨论内容 / Discussion Content"
-      description: "畅所欲言：AI 建造经验、宿主客户端搭配、Fabric/NeoForge 使用心得或社区话题 / Share your AI-building experiences, MCP host setups, Fabric/NeoForge tips, or general topics."
+      description: "欢迎交流 AI 建造经验、宿主客户端搭配或 Fabric、NeoForge、Forge 使用心得 / Share your AI builds, MCP host setups or tips for Fabric, NeoForge and Forge."
       placeholder: "在这里输入您的想法或话题 / Write your message here..."
     validations:
       required: true

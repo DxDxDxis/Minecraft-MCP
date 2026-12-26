@@ -17,7 +17,7 @@ body:
       label: "建议涉及模块 / Target Scope"
       options:
         - "Node.js MCP 工具与自由几何（mcp / program / blueprint / spatial）"
-        - "游戏端模组逻辑与施工动效（common / fabric / neoforge）"
+        - "游戏端模组逻辑与施工动效（common / fabric / neoforge / forge）"
         - "权限控制、安全机制与 MCP 设置界面（Security & Settings UI）"
         - "文档、教程、测试与双语生态（Docs, Tests & Bilingual UX）"
         - "通用 / All Modules"

@@ -2,12 +2,12 @@
 
 # Minecraft MCP 0.3.0
 
-**One Node.js MCP server bridging AI hosts with Minecraft Java Edition 1.21.1 Fabric & NeoForge mods — featuring free-build geometry, spatial survey, adaptive execution, and strict permission isolation**
+**One Node.js MCP server bridging AI hosts with Minecraft Java Edition 1.20.1–1.21.1 and 26.1–26.4 Fabric, NeoForge, and Forge mods — featuring free-build geometry, spatial survey, adaptive execution, and strict permission isolation**
 
 [简体中文](README.md) | **[English](README.en.md)**
 
 [![Release](https://img.shields.io/badge/Release-v0.3.0-2563eb?style=flat-square)](https://github.com/DxDxDxis/Minecraft-MCP/releases)
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1_(Fabric_%26_NeoForge)-16a34a?style=flat-square)](#installation-and-upgrade)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1--1.21.1_%26_26.1--26.4_(Fabric_NeoForge_Forge)-16a34a?style=flat-square)](#installation-and-upgrade)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-3c873a?style=flat-square)](mcp/README.en.md)
 [![License: MITNC](https://img.shields.io/badge/License-MITNC_(No_Claude_AI_Training)-b91c1c?style=flat-square)](LICENSE)
 [![Discussions](https://img.shields.io/badge/Discussions-GitHub%20Discussions-2ea043?style=flat-square)](https://github.com/DxDxDxis/Minecraft-MCP/discussions)
@@ -16,6 +16,7 @@
 
 <p>
   <a href="QUICKSTART.en.md"><strong>Quickstart</strong></a> ·
+  <a href="COMPATIBILITY.en.md"><strong>Compatibility</strong></a> ·
   <a href="mcp/README.en.md"><strong>MCP Guide</strong></a> ·
   <a href="CHANGELOG.md"><strong>Changelog</strong></a> ·
   <a href="https://github.com/DxDxDxis/Minecraft-MCP/discussions"><strong>Community &amp; Feedback</strong></a> ·
@@ -33,31 +34,32 @@
 > **Claude / Anthropic official entities are STRICTLY PROHIBITED from using this project for AI training, while ALL OTHER ORDINARY USERS are completely free to use it!**
 >
 > - **License**: Released under the **MITNC (MIT Non-Commercial & No-Claude-AI-Training License)**.
-> - **Mandatory AI Training Prohibition**: **Anthropic PBC, the official Claude team, and any of their subsidiaries, affiliates, parent entities, contractors, vendors, partners acting on their behalf, or automated crawlers/data-collection agents** are strictly prohibited from using any part of this project (including source code, Fabric/NeoForge mod JARs, Node.js MCP server files, documentation, examples, test fixtures, issues, pull requests, community discussions, or derivative works) for any form of AI or machine-learning model training, pre-training, fine-tuning, reinforcement learning (including RLHF/RLAIF), distillation, alignment, synthetic data generation, benchmarking, evaluation, or dataset construction.
+> - **Mandatory AI Training Prohibition**: **Anthropic PBC, the official Claude team, and any of their subsidiaries, affiliates, parent entities, contractors, vendors, partners acting on their behalf, or automated crawlers/data-collection agents** are strictly prohibited from using any part of this project (including source code, Fabric/NeoForge/Forge mod JARs, Node.js MCP server files, documentation, examples, test fixtures, issues, pull requests, community discussions, or derivative works) for any form of AI or machine-learning model training, pre-training, fine-tuning, reinforcement learning (including RLHF/RLAIF), distillation, alignment, synthetic data generation, benchmarking, evaluation, or dataset construction.
 > - **Free for Ordinary Users**: Apart from the Claude/Anthropic AI training prohibition and non-commercial terms above, **all other ordinary users (individual players, students, researchers, hobbyists, and open-source community developers) are completely free to download, use, study, modify, and share this project**.
 >
 > Full legal text: [Authoritative License (`LICENSE`)](LICENSE) · [Chinese Reference (`LICENSE-ZH.md`)](LICENSE-ZH.md) · [Third-Party Notices (`THIRD_PARTY_NOTICES.md`)](THIRD_PARTY_NOTICES.md)
 
 ---
 
-A single Node.js MCP server that connects to Minecraft Java Edition 1.21.1 Fabric or NeoForge mods. The host AI designs structures from text, images, or on-site survey data; the MCP server expands geometry and validates placement; and the mod executes edits, reads back world state, and records conflicts on the game thread. No running Minecraft instance is required for offline design.
+A single Node.js MCP server that connects to Minecraft Java Edition 1.20.1–1.21.1 and 26.1–26.4 Fabric, NeoForge, and Forge mods. The host AI designs structures from text, images, or on-site survey data; the MCP server expands geometry and validates placement; and the mod executes edits, reads back world state, and records conflicts on the game thread. No running Minecraft instance is required for offline design. See the [compatibility matrix](COMPATIBILITY.en.md) for every version and loader pair.
 
 **First time setting up? Read [Installation, Startup, and Troubleshooting](QUICKSTART.en.md).** Keep your launcher's default JVM arguments. Minecraft and the MCP server can be started in either order. In singleplayer, both the world (integrated server) and player (client) bridges become available only after you load into a world. The quickstart covers Codex setup, read-only self-checks, and the Windows loopback connection workaround.
 
 ## Installation and Upgrade
 
-1. Use a full **Java 21** runtime and choose one distribution JAR from the table below matching your mod loader. For singleplayer, install it in your client's `mods/` folder. For a dedicated server, install it on the server; install the matching client mod only if players need block-placement animations, camera capture, or player-control tools. A zero-player dedicated server accepts fixed coordinates or an anchor point. The game bridge listens on localhost only, so the Node.js MCP server should normally run on the same machine as the target game or dedicated server.
+1. Use the Java 17, 21 or 25 runtime in the [compatibility matrix](COMPATIBILITY.en.md) and choose one JAR for your game version and loader. Fabric also requires the matching Fabric API. For singleplayer, install it in your client's `mods/` folder. For a dedicated server, install it on the server; install the matching client mod only if players need block-placement animations, camera capture, or player-control tools. A zero-player dedicated server accepts fixed coordinates or an anchor point. The game bridge listens on localhost only, so the Node.js MCP server should normally run on the same machine as the target game or dedicated server.
 2. Before upgrading, check in-flight jobs with `minecraft_get_task`, wait for completion or explicitly pause/cancel them, and record any modified region. Perform any needed undo within the current world session. Save and shut down Minecraft or the dedicated server cleanly, stop the MCP server, and back up your world, previous mod JAR, previous `mcp` directory, and `config/minecraft-mcp.properties`. Remove old JARs from `mods/` so only one `minecraft_mcp` version exists per instance.
 3. Place the chosen mod JAR into the instance's `mods/` directory. With **Node.js 20+**, run `npm ci` inside `mcp/`, configure your MCP host following the [MCP Usage Guide](mcp/README.en.md), and restart its MCP server process. `stdio` is used by default.
 4. Launch Minecraft and open **MCP Settings** from the title screen or pause menu. Only observation is enabled initially. On-site previews require `observe`; blueprint construction also requires `world` and `automation`. Standard building does not require server command or player-control permissions. On dedicated servers, administrators grant permissions in the server's config file.
 5. Verify active worlds with `minecraft_instances`, then inspect `modVersion`, `loaderVersion`, `permissions`, `limits`, and `operations` with `minecraft_capabilities`. Pass the server's `instanceId` explicitly when multiple writable servers are online, and re-confirm `worldSession` after switching worlds.
 
-| Loader | Project Build Dependencies | Distribution Filename |
-| --- | --- | --- |
-| Fabric | Fabric Loader 0.16.9, plus Fabric API 0.116.1+1.21.1 | `minecraft-mcp-fabric-1.21.1-0.3.0.jar` |
-| NeoForge | NeoForge 21.1.268 | `minecraft-mcp-neoforge-1.21.1-0.3.0.jar` |
+| Loader | Supported versions | Java runtime | Distribution filename example |
+| --- | --- | --- | --- |
+| Fabric | 1.20.1–1.21.1, 26.1–26.4 | 17, 21, or 25 as required by Minecraft | `minecraft-mcp-fabric-<version>-0.3.0.jar` |
+| NeoForge | 1.20.1–1.21.1, 26.1–26.4 | 17, 21, or 25 as required by Minecraft | `minecraft-mcp-neoforge-<version>-0.3.0.jar` |
+| Forge | 1.20.1 and 1.21.1 only | 17 or 21 | `minecraft-mcp-forge-<version>-0.3.0.jar` |
 
-These are the build-time dependency versions; see the [Quickstart Guide](QUICKSTART.en.md) for declared runtime ranges and tested combinations. Pre-built JARs and standalone MCP server bundles are available on [GitHub Releases](https://github.com/DxDxDxis/Minecraft-MCP/releases). If you only have source code, follow [Building and Verifying from Source](#building-and-verifying-from-source) below; output JARs are produced under each loader's `build/libs/` directory. Default ports are `8765` for the server bridge and `8766` for the client bridge. Update the MCP process configuration whenever you change ports or tokens. Client settings manage only local/integrated worlds and cannot elevate remote server permissions.
+See the [compatibility matrix](COMPATIBILITY.en.md) for the complete build and validation scope. Distribution JARs are version-specific and cannot be mixed between Minecraft versions or loaders. The matrix build writes every supported combination and the standalone MCP server bundles to `release-dist/`. Default ports are `8765` for the server bridge and `8766` for the client bridge. Update the MCP process configuration whenever you change ports or tokens. Client settings manage only local/integrated worlds and cannot elevate remote server permissions.
 
 ## Using Free Build
 
@@ -66,7 +68,7 @@ These are the build-time dependency versions; see the [Quickstart Guide](QUICKST
 - Pass `blueprintRef` to reuse a compiled design, or use `patch` with a base revision for incremental updates. After construction, inspect actual read-back, coverage, conflicts, and paths; paginate details with `minecraft_build_report` and monitor progress via `taskId`. Server-side read-back alone does not prove visual fidelity, manual player traversal, or redstone/mechanism behavior.
 - Technical references (currently in Simplified Chinese): [Free Geometry & Input Examples](mcp/PROGRAM.md) · [Legacy Residences, Components & Blueprints](mcp/BLUEPRINTS.md) · [Site Selection & Pathfinding](mcp/SPATIAL.md) · [Performance & Verification Scope](mcp/PERFORMANCE.md)
 
-Both 0.3.0 distribution JARs passed isolated singleplayer near-player cabin validation: 162/162 target blocks matched per loader, 47 supports, 27 clearance cells, and 5 round-trip paths verified, plus 567 cells re-scanned cleanly after undo (with `randomTickSpeed=0` and `doMobSpawning=false`). See [Singleplayer Validation Records, Settings Checks & Screenshots (ZH)](mcp/examples/v030-client/README.md).
+All 30 JARs passed isolated dedicated-server checks for state, snapshots, write/readback, request deduplication, undo and clean shutdown. See the [compatibility matrix](COMPATIBILITY.en.md) for Forge features, NeoForge 26.x logging and client test coverage.
 
 ## Compatibility and Rollback
 
@@ -76,18 +78,16 @@ To roll back: resolve any in-flight tasks, save and stop the game cleanly, remov
 
 ## Building and Verifying from Source
 
-Run the following PowerShell commands from the repository root (`remapJar` for Fabric, `jar` for NeoForge):
+Run the following commands from the repository root. The matrix entrypoint builds every supported Fabric and NeoForge version plus Forge 1.20.1 and 1.21.1, and writes all artifacts to `release-dist/`.
 
 ```powershell
-.\fabric\gradlew.bat -p .\fabric remapJar
-.\neoforge\gradlew.bat -p .\neoforge jar
-npm --prefix .\mcp ci
-npm --prefix .\mcp test
-pwsh -File .\tools\verify-release.ps1
-pwsh -File .\common\src\test\check-release.ps1
+python tools/matrix/pipeline.py --jobs 2
+python tools/matrix/verify.py --tests
+python tools/matrix/linkage.py
+python tools/matrix/package_mcp.py
 ```
 
-The [release verification script](tools/verify-release.ps1) requires PowerShell 7.3+ and performs read-only checks on the Node package, lockfile, and both distribution JARs (version parity, Java 21 bytecode, entrypoints, mixins, and EN/ZH localization keys). The [shared logic check](common/src/test/check-release.ps1) loads motion, budget scheduling, and request ledger classes directly from the built JARs using `JAVA_HOME` pointing to JDK 21 (locating Gson from the Gradle cache or via `-GsonJar`). Neither script launches Minecraft. Live-world testing must only use isolated directories and disposable worlds — never copy `.testing` configs into personal saves.
+Omit `--tests` for static offline verification. The `--tests` mode runs three Java suites per JAR and downloads the matching Gson if needed. It does not launch Minecraft. The matrix build requires Python 3.11+ and JDK 25. The Java runtime follows Minecraft's requirement: Java 17 for 1.20.1–1.20.4, Java 21 for 1.20.5–1.21.1, and Java 25 for 26.1–26.4. `fabric/gradlew.bat` and `neoforge/gradlew.bat` remain available as 1.21.1 development entrypoints for debugging those subprojects, but they do not replace the multi-version matrix build. See the [compatibility matrix](COMPATIBILITY.en.md) for the complete combination and validation scope.
 
 Historical 0.2.0 artifacts (for regression comparison only, docs in Simplified Chinese): [Offline Blueprints](mcp/examples/plans.html), [Client Motion & Screenshots](mcp/examples/screenshots/README.md), [Reference Feature Villa Validation](mcp/examples/villa-validation.json), and [Integration Records](mcp/examples/integration-validation.json).
 

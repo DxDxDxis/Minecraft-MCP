@@ -48,7 +48,7 @@ public final class BuildMotion {
         @Override public Type<Batch> type() { return TYPE; }
 
         // Max wire size < 16 KiB even with two distinct 5-byte state ids per block.
-        private static void write(RegistryFriendlyByteBuf b, Batch packet) {
+        public static void write(RegistryFriendlyByteBuf b, Batch packet) {
             b.writeUtf(packet.session, 64); b.writeUtf(packet.dimension, 256);
             b.writeLong(packet.section); b.writeVarLong(packet.sequence);
             b.writeUtf(packet.task, MAX_LABEL); b.writeUtf(packet.phase, MAX_LABEL);
@@ -65,7 +65,7 @@ public final class BuildMotion {
             }
         }
 
-        private static Batch read(RegistryFriendlyByteBuf b) {
+        public static Batch read(RegistryFriendlyByteBuf b) {
             String session = b.readUtf(64), dimension = b.readUtf(256);
             long section = b.readLong(), seq = b.readVarLong();
             String task = b.readUtf(MAX_LABEL), phase = b.readUtf(MAX_LABEL);
@@ -89,9 +89,13 @@ public final class BuildMotion {
     /** An intent carries no authority. The game must still see a matching, normal player interaction. */
     public record Intent(UUID id, BlockPos hit, String face, String action) implements CustomPacketPayload {
         public static final Type<Intent> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("minecraft_mcp", "intent_v2"));
-        public static final StreamCodec<RegistryFriendlyByteBuf,Intent> CODEC = StreamCodec.of((b,v) -> {
+        public static final StreamCodec<RegistryFriendlyByteBuf,Intent> CODEC = StreamCodec.of(Intent::write, Intent::read);
+        public static void write(RegistryFriendlyByteBuf b, Intent v) {
             b.writeUUID(v.id); b.writeBlockPos(v.hit); b.writeUtf(v.face, 12); b.writeUtf(v.action, 12);
-        }, b -> new Intent(b.readUUID(), b.readBlockPos(), b.readUtf(12), b.readUtf(12)));
+        }
+        public static Intent read(RegistryFriendlyByteBuf b) {
+            return new Intent(b.readUUID(), b.readBlockPos(), b.readUtf(12), b.readUtf(12));
+        }
         @Override public Type<Intent> type() { return TYPE; }
         public void handle(ServerPlayer player) {
             if ((action.equals("place") || action.equals("break")) && net.minecraft.core.Direction.byName(face) != null)

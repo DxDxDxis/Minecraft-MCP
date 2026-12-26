@@ -249,11 +249,11 @@ public final class McpConfig {
         public static final Options DEFAULT = new Options(true, 8, 1, false, false, true, true, true, 700, 75, 50, true, true, true);
 
         public Options {
-            tickBudgetMs = Math.clamp(tickBudgetMs, 1, 45);
-            scanStep = Math.clamp(scanStep, 1, 16);
-            duration = Math.clamp(duration, 300, 1200);
-            damping = Math.clamp(damping, 50, 99);
-            interval = Math.clamp(interval, 0, 150);
+            tickBudgetMs = Math.max(1, Math.min(45, tickBudgetMs));
+            scanStep = Math.max(1, Math.min(16, scanStep));
+            duration = Math.max(300, Math.min(1200, duration));
+            damping = Math.max(50, Math.min(99, damping));
+            interval = Math.max(0, Math.min(150, interval));
         }
 
         static Options load(Properties p) {

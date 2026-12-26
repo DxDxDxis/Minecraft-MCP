@@ -239,7 +239,7 @@ export async function assessFree(s, b, d, { players = [], base, verify = false, 
         /:(tall_grass|large_fern|sunflower|rose_bush|peony|lilac|pitcher_plant)$/.test(c.block)
       )
         reason = 'occupied';
-      else if (c.block === 'minecraft:short_grass') grass++;
+      else if (c.block === 'minecraft:short_grass' || c.block === 'minecraft:grass') grass++;
     }
     if (edit.replaceExpected && !s.capabilities.buildFeatures?.perEditExpected)
       reason = 'per_edit_expected_unsupported';

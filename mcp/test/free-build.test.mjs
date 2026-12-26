@@ -295,6 +295,21 @@ async function game(options = {}) {
   return { ...h, cells, jobs, run: async (args, name = 'build') => (await h.tool(name, args)).structuredContent };
 }
 const grass = { ...air, air: false, block: 'minecraft:short_grass' };
+test('1.20.1 and 1.20.2 count legacy grass only with the exact replacement permission', async () => {
+  const h = await game();
+  try {
+    h.cells.set('2,64,3', { ...grass, block: 'minecraft:grass' });
+    const preview = (id) => h.run({ program: program(put()), placement: { ...fixed, replaceAtWrites: [id] } });
+    assert.equal((await preview('minecraft:short_grass')).error, 'preflight_conflict');
+    const allowed = await preview('minecraft:grass');
+    assert.equal(allowed.status, 'previewed');
+    assert.equal(allowed.replaceAtWritesCount, 1);
+    assert.equal(h.cells.get('2,64,3').block, 'minecraft:grass');
+    assert.equal(h.jobs.size, 0);
+  } finally {
+    await h.close();
+  }
+});
 test('S01/S02 short grass at planned positions only, strict clearance and no global overwrite', async () => {
   const h = await game();
   try {

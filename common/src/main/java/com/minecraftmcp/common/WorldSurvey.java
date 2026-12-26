@@ -159,7 +159,7 @@ public final class WorldSurvey {
                     }
                     known++;
                 } catch (Missing ignored) { /* unknown, even when the planned edit is air */ }
-                if (!runs.isEmpty() && runs.getLast()[0] == index) runs.getLast()[1]++;
+                if (!runs.isEmpty() && runs.get(runs.size()-1)[0] == index) runs.get(runs.size()-1)[1]++;
                 else runs.add(new int[]{index, 1});
             }
             var result = r.result(world, count);

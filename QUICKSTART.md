@@ -1,4 +1,4 @@
-**简体中文** | [English](QUICKSTART.en.md) · [项目主页](README.md) · [MCP 使用说明](mcp/README.md)
+**简体中文** | [English](QUICKSTART.en.md) · [项目主页](README.md) · [兼容矩阵](COMPATIBILITY.md) · [MCP 使用说明](mcp/README.md)
 
 # Minecraft MCP 0.3.0 安装与启动指南
 
@@ -19,17 +19,18 @@
 
 ## 2. 安装游戏端
 
-使用 **Minecraft Java 版 1.21.1**。建议让启动器为该实例选择完整的 **64 位 Java 21**，含 `jdk.httpserver`。使用现成模组无需编译器或 Gradle。按当前加载器只选一行。
+支持 Minecraft Java 版 **1.20.1–1.21.1 与 26.1–26.4**。使用完整的 64 位 Java，按游戏版本选择 Java 17、21 或 25，并确保包含 `jdk.httpserver`。使用现成模组无需编译器或 Gradle。按当前加载器选择对应行，完整组合见 [兼容矩阵](COMPATIBILITY.md)。
 
-| 加载器 | 0.3.0 模组声明的要求 | 放入同一实例 `mods/` 的文件 |
-| --- | --- | --- |
-| Fabric | Loader ≥ 0.16.0，Fabric API ≥ 0.115.0+1.21.1，Java ≥ 21 | `minecraft-mcp-fabric-1.21.1-0.3.0.jar` 和适配 1.21.1 的 Fabric API |
-| NeoForge | NeoForge 21.1.x，版本范围 `[21.1,21.2)`，JavaFML 4+ 由加载器提供 | `minecraft-mcp-neoforge-1.21.1-0.3.0.jar`，无需 Fabric API |
+| 加载器 | 支持版本 | Java | 放入同一实例 `mods/` 的文件 |
+| --- | --- | --- | --- |
+| Fabric | 1.20.1–1.21.1、26.1–26.4 | 17、21、25，按游戏版本 | `minecraft-mcp-fabric-<版本>-0.3.0.jar`，另加对应版本 Fabric API |
+| NeoForge | 1.20.1–1.21.1、26.1–26.4 | 17、21、25，按游戏版本 | `minecraft-mcp-neoforge-<版本>-0.3.0.jar` |
+| Forge | 1.20.1、1.21.1 | 17、21 | `minecraft-mcp-forge-<版本>-0.3.0.jar` |
 
-已验证的组合包括单人 Fabric Loader 0.19.3 + Fabric API 0.116.1+1.21.1、NeoForge 21.1.252，以及独立服 Fabric Loader 0.16.9 + Fabric API 0.116.1+1.21.1、NeoForge 21.1.268。版本范围来自两份模组清单，未逐个测试范围内的所有版本。第三方模组可能有更高的加载器要求。
+发行 JAR 按 Minecraft 版本和加载器分别构建，不能跨版本或跨加载器复用。客户端和独立服都使用同一版本对应的模组。未配对客户端时，MCP 只能报告服务端验证结果。
 
 1. 关闭要安装的游戏或独立服。启用了版本隔离时，从启动器打开**该实例的游戏目录**。将上表所需文件放进 `mods/`，移出旧版及另一加载器的同名模组。
-2. 如果手里只有源码，按[根目录构建说明](README.md#从源码构建与验包)生成所需 JAR。Fabric 用 `remapJar`，NeoForge 用 `jar`，从相应的 `build/libs/` 取成品。
+2. 如果手里只有源码，按[根目录构建说明](README.md#从源码构建与验包)运行矩阵构建和验包命令。成品 JAR 统一从 `release-dist/` 取用。
 3. 用原有加载器启动。单人游戏可在标题画面或暂停菜单打开 **MCP 设置**。先保留默认权限，进入存档并恢复游戏运行。独立服按原有方式启动，等待世界就绪。无需单独运行模组 JAR。
 
 ## 3. 连接 Codex
@@ -113,14 +114,14 @@ MINECRAFT_MCP_BRIDGE_URLS = "http://127.0.0.1:18765,http://127.0.0.1:18766"
 
 | 现象 | 优先检查 |
 | --- | --- |
-| 游戏里没有 MCP 设置 | 是否启动了正确的 1.21.1 实例，是否错装加载器、漏装 Fabric API、放错 `mods/` 或保留了旧包。看 `logs/latest.log` 是否加载 `minecraft_mcp 0.3.0` |
+| 游戏里没有 MCP 设置 | 是否启动了正确的 Minecraft 版本和加载器实例，是否漏装 Fabric API、放错 `mods/` 或保留了旧包。看 `logs/latest.log` 是否加载 `minecraft_mcp 0.3.0` |
 | Codex 没有 Minecraft 工具 | 核对 Node.js 版本、入口绝对路径、`npm ci` 是否成功。`ERR_MODULE_NOT_FOUND` 常见于只复制了入口脚本或遗漏依赖。默认 stdio 不要设置 `MCP_TRANSPORT=http` |
 | `bridge_unreachable` 或 `no_game_instance` | 进入存档或等专服就绪。查看游戏日志或控制台的 `bridge listening on 127.0.0.1`。若出现 `Address already in use`，给不同实例分配不冲突的端口并同步修改 MCP 地址 |
 | `unauthorized` 或 HTTP 401 | 检查目标端口和两端桥接令牌是否一致。改完重新启动使用该令牌的进程 |
 | `instance_required` 或 `instance_not_found` | 重新列出实例，显式传入对应端的 `instanceId`。同一单人存档也可能有两个在线实例 |
 | `permission_denied` | 查看目标端实际权限。普通建造确认三个权限都开了。只改本机菜单不会影响远程服 |
 | 能连接但任务不推进 | 退出单人暂停菜单，确认游戏刻在运行。`chunk_not_loaded` 表示目标区块未加载。已有任务先查原 `taskId`，避免重复提交 |
-| 缺少 `com.sun.net.httpserver` 或 `jdk.httpserver` | 核对启动器实际选用的 Java。使用完整 Java 21，保留加载器自动生成的模块参数。通常无需额外添加 `--add-modules jdk.httpserver` |
+| 缺少 `com.sun.net.httpserver` 或 `jdk.httpserver` | 核对启动器实际选用的 Java。使用与游戏版本对应的完整 Java 17、21 或 25，保留加载器自动生成的模块参数。通常无需额外添加 `--add-modules jdk.httpserver` |
 
 ### Windows 报错 `Unable to establish loopback connection`
 
@@ -134,4 +135,4 @@ MINECRAFT_MCP_BRIDGE_URLS = "http://127.0.0.1:18765,http://127.0.0.1:18766"
 
 这里刻意指向一个**不存在的目录**，请勿创建它。测试所用的 Windows JDK 21 在创建内部 Unix 域套接字监听器失败后会回退到本机 TCP。该设置影响整个 Java 进程，仅建议用于对应报错，恢复默认时移除此行。请勿全局设置 `JAVA_TOOL_OPTIONS`。
 
-在一台 Windows 测试机上，单独执行 Java `Selector.open()` 也复现了同一错误。两种 0.3.0 隔离专服在默认条件下均于网络初始化阶段失败，加入此参数后均能启动，`/health`、`/v1/capabilities` 和只读世界查询均通过，随后正常保存退出。此结果仅覆盖该测试环境。日常启动正常时无需添加此参数。
+在一台 Windows 测试机上，单独执行 Java `Selector.open()` 也复现了同一错误。在 1.21.1 双端专服实测中，Fabric 与 NeoForge 两份 0.3.0 隔离专服在默认条件下均于网络初始化阶段失败，加入此参数后均能启动，`/health`、`/v1/capabilities` 和只读世界查询均通过，随后正常保存退出。此结果仅覆盖该测试环境。日常启动正常时无需添加此参数。
